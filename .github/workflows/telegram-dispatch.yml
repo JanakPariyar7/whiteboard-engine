@@ -120,6 +120,14 @@ jobs:
           TG_TOPIC: ${{ github.event.client_payload.topic }}
           TG_SCRIPT: ${{ github.event.client_payload.script }}
           TG_YOUTUBE: ${{ github.event.client_payload.youtube }}
+          TG_VIDEO_TYPE: ${{ github.event.client_payload.videoType }}
+          TG_VIDEO_FORMAT: ${{ github.event.client_payload.videoFormat }}
+          TG_DURATION: ${{ github.event.client_payload.targetDurationSec }}
+          TG_LANGUAGE: ${{ github.event.client_payload.language }}
+          TG_VOICE: ${{ github.event.client_payload.ttsVoice }}
+          TG_STYLE: ${{ github.event.client_payload.presentationStyle }}
+          TG_TONE: ${{ github.event.client_payload.tonePreset }}
+          TG_OPEN_MEDIA: ${{ github.event.client_payload.allowOpenMedia }}
           TG_JOB_ID: ${{ github.event.client_payload.jobId }}
           TG_TARGETS: ${{ github.event.client_payload.targets }}
           TG_MODE: ${{ github.event.client_payload.mode }}
@@ -140,6 +148,14 @@ jobs:
             if [ -n "$TG_TOPIC" ]; then ARGS+=(--topic "$TG_TOPIC"); fi
             if [ -n "$TG_SCRIPT" ]; then ARGS+=(--script "$TG_SCRIPT"); fi
             if [ -n "$TG_YOUTUBE" ]; then ARGS+=(--youtube "$TG_YOUTUBE"); fi
+            if [ -n "$TG_VIDEO_TYPE" ]; then ARGS+=(--video-type "$TG_VIDEO_TYPE"); fi
+            if [ -n "$TG_VIDEO_FORMAT" ]; then ARGS+=(--format "$TG_VIDEO_FORMAT"); fi
+            if [ -n "$TG_DURATION" ]; then ARGS+=(--duration "$TG_DURATION"); fi
+            if [ -n "$TG_LANGUAGE" ]; then ARGS+=(--language "$TG_LANGUAGE"); fi
+            if [ -n "$TG_VOICE" ]; then ARGS+=(--voice "$TG_VOICE"); fi
+            if [ -n "$TG_STYLE" ]; then ARGS+=(--style "$TG_STYLE"); fi
+            if [ -n "$TG_TONE" ]; then ARGS+=(--tone "$TG_TONE"); fi
+            if [ -n "$TG_OPEN_MEDIA" ]; then ARGS+=(--open-media "$TG_OPEN_MEDIA"); fi
             npm run auto -- "${ARGS[@]}"
           fi
 

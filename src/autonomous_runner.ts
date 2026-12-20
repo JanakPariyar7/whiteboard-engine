@@ -3,7 +3,19 @@ import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fetchYouTubeContext } from './0_youtube_ingestor.js';
 import { planStoryboard } from './1_script_planner.js';
-import { alignVoiceover } from './2_tts_aligner.js';
+import { alignVoiceover, GEMINI_TTS_VOICE_IDS, LOCAL_NEPALI_VOICE_IDS } from './2_tts_aligner.js';
+import { TONE_PRESETS, type TonePresetId } from './prompt_config.js';
+import {
+  PRESENTATION_STYLES,
+  VIDEO_FORMATS,
+  VIDEO_LANGUAGES,
+  VIDEO_TYPES,
+  type PresentationStyle,
+  type TtsProviderChoice,
+  type VideoFormat,
+  type VideoLanguage,
+  type VideoType,
+} from './types.js';
 import { buildExcalimateProject } from './3_scene_builder.js';
 import { renderProjectFrames } from './4_headless_renderer.js';
 import { renderKineticInfoFrames } from './4b_kinetic_renderer.js';
@@ -80,6 +92,27 @@ export interface RunChannelResult {
  *   -> Render (Kinetic Info w/ Open Media + ECharts OR Whiteboard Excalimate)
  *   -> FFmpeg Mux -> Stage Public URL -> Autopilot Publish OR 1-Tap Telegram Approval!
  */
+export interface ChannelRunOverrides {
+  videoType?: VideoType;
+  videoFormat?: VideoFormat;
+  targetDurationSec?: number;
+  language?: VideoLanguage;
+  presentationStyle?: PresentationStyle | 'auto';
+  ttsVoice?: string;
+  ttsProvider?: TtsProviderChoice;
+  tonePreset?: TonePresetId;
+  allowOpenMedia?: boolean;
+}
+
+function inferProviderForVoice(voice: string, fallback: TtsProviderChoice): TtsProviderChoice {
+  const clean = voice.replace(/^(local-ne:|gemini:)/i, '').trim();
+  if (!clean) return fallback;
+  if (LOCAL_NEPALI_VOICE_IDS.has(clean)) return 'local-nepali';
+  if (GEMINI_TTS_VOICE_IDS.has(clean)) return 'gemini';
+  if (/Neural$/i.test(clean)) return 'edge';
+  return fallback;
+}
+
 export async function runAutonomousChannel(options: {
   channel: ChannelConfig;
   manualTopic?: string;
@@ -88,8 +121,32 @@ export async function runAutonomousChannel(options: {
   sourceKind?: ChannelJobRecord['sourceKind'];
   forceAutopilot?: boolean;
   skipPublish?: boolean;
+  overrides?: ChannelRunOverrides;
 }): Promise<RunChannelResult> {
-  const { channel } = options;
+  const ov = options.overrides ?? {};
+  const effectiveVoice = ov.ttsVoice?.trim() || options.channel.video.ttsVoice;
+  const effectiveTtsProvider =
+    ov.ttsProvider ||
+    (ov.ttsVoice?.trim()
+      ? inferProviderForVoice(ov.ttsVoice, options.channel.video.ttsProvider)
+      : options.channel.video.ttsProvider);
+
+  const channel: ChannelConfig = {
+    ...options.channel,
+    video: {
+      ...options.channel.video,
+      videoType: ov.videoType ?? options.channel.video.videoType,
+      videoFormat: ov.videoFormat ?? options.channel.video.videoFormat,
+      targetDurationSec: ov.targetDurationSec ?? options.channel.video.targetDurationSec,
+      language: ov.language ?? options.channel.video.language,
+      presentationStyle:
+        ov.presentationStyle && ov.presentationStyle !== 'auto'
+          ? ov.presentationStyle
+          : options.channel.video.presentationStyle,
+      ttsProvider: effectiveTtsProvider,
+      ttsVoice: effectiveVoice,
+    },
+  };
   const jobId = makeShortJobId();
 
   let candidate: IngestedTopicCandidate | null = null;
@@ -148,11 +205,13 @@ export async function runAutonomousChannel(options: {
     userScript,
     preserveScript: Boolean(userScript),
     youtubeContext,
-    presentationStyle: channel.video.presentationStyle,
+    presentationStyle: ov.presentationStyle ?? channel.video.presentationStyle,
     videoType: channel.video.videoType,
     videoFormat: channel.video.videoFormat,
     language: channel.video.language,
     targetDurationSec: channel.video.targetDurationSec,
+    tonePreset: ov.tonePreset,
+    allowOpenMedia: ov.allowOpenMedia,
     useDynamicAssets: channel.video.useDynamicAssets,
     brandKit: channel.video.useBrandKit
       ? { theme: channelToBrandTheme(channel), logo: null, activeAssets: [] }
@@ -538,6 +597,36 @@ async function main() {
     );
   }
 
+  // Parse optional per-run creative overrides (from Telegram Control Card or CLI flags)
+  const overrides: ChannelRunOverrides = {};
+  if (typeof args['video-type'] === 'string' && (VIDEO_TYPES as readonly string[]).includes(args['video-type'])) {
+    overrides.videoType = args['video-type'] as VideoType;
+  }
+  if (typeof args.format === 'string' && (VIDEO_FORMATS as readonly string[]).includes(args.format)) {
+    overrides.videoFormat = args.format as VideoFormat;
+  }
+  if (typeof args.duration === 'string') {
+    const dur = Number.parseInt(args.duration, 10);
+    if (Number.isFinite(dur) && dur >= 20 && dur <= 180) overrides.targetDurationSec = dur;
+  }
+  if (typeof args.language === 'string' && (VIDEO_LANGUAGES as readonly string[]).includes(args.language)) {
+    overrides.language = args.language as VideoLanguage;
+  }
+  if (typeof args.style === 'string') {
+    if (args.style === 'auto' || (PRESENTATION_STYLES as readonly string[]).includes(args.style)) {
+      overrides.presentationStyle = args.style as PresentationStyle | 'auto';
+    }
+  }
+  if (typeof args.voice === 'string' && args.voice.trim()) {
+    overrides.ttsVoice = args.voice.trim();
+  }
+  if (typeof args.tone === 'string' && args.tone in TONE_PRESETS) {
+    overrides.tonePreset = args.tone as TonePresetId;
+  }
+  if (typeof args['open-media'] === 'string') {
+    overrides.allowOpenMedia = args['open-media'].toLowerCase() !== 'false' && args['open-media'] !== '0';
+  }
+
   const res = await runAutonomousChannel({
     channel,
     manualTopic: typeof args.topic === 'string' ? args.topic : undefined,
@@ -546,6 +635,7 @@ async function main() {
     sourceKind: args['telegram-source'] ? 'telegram' : 'manual',
     forceAutopilot: Boolean(args['force-autopilot']),
     skipPublish: Boolean(args['skip-publish']),
+    overrides,
   });
   console.log(`\n✓ Finished @${res.channelId} | jobId=${res.jobId} | status=${res.status} | video=${res.videoPath}`);
 }

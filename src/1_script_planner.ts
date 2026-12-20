@@ -39,6 +39,7 @@ import {
   CRITIC_SYSTEM_PROMPT,
   loadPromptConfig,
   type PromptConfig,
+  type TonePresetId,
 } from './prompt_config.js';
 import {
   ALLOWED_STROKE_COLORS,
@@ -3917,6 +3918,10 @@ export interface PlanStoryboardOptions {
   videoFormat?: VideoFormat;
   language?: VideoLanguage;
   targetDurationSec?: number;
+  /** Optional per-run Tone preset override (e.g. from Telegram Control Card) */
+  tonePreset?: TonePresetId;
+  /** Enable Openverse/Wikimedia free stock photos, short B-roll videos & unDraw (defaults to true) */
+  allowOpenMedia?: boolean;
   /** Enable the Dynamic SVG & Animated Asset Sub-Engine (defaults to true) */
   useDynamicAssets?: boolean;
 }
@@ -3929,7 +3934,10 @@ export async function planStoryboard(
   mkdirSync(outputDir, { recursive: true });
   const outputRoot = path.dirname(outputDir);
   const recentProductions = loadRecentProductions(outputRoot);
-  const promptConfig = loadPromptConfig(outputRoot);
+  const loadedPromptConfig = loadPromptConfig(outputRoot);
+  const promptConfig: PromptConfig = options?.tonePreset
+    ? { ...loadedPromptConfig, tonePreset: options.tonePreset }
+    : loadedPromptConfig;
   const language: VideoLanguage = options?.language || 'en';
   const videoType: VideoType = options?.videoType || 'whiteboard';
   const videoFormat: VideoFormat = options?.videoFormat || '16:9';
@@ -4205,7 +4213,7 @@ export async function planStoryboard(
         language,
         videoType,
         allowCustomCreator: options?.useDynamicAssets !== false,
-        allowOpenMedia: true,
+        allowOpenMedia: options?.allowOpenMedia !== false,
       });
 
       healedDraft = {
