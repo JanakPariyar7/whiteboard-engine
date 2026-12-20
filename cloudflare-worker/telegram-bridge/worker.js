@@ -194,8 +194,10 @@ async function fetchChannelDefaults(env, channelId, threadId) {
       language: lang,
       voice: cfg.video?.ttsVoice || voiceDefault,
       style: STYLE_CYCLE.includes(cfg.video?.presentationStyle) ? cfg.video.presentationStyle : 'auto',
-      tone: 'youtube-storyteller',
-      media: 'on',
+      tone: TONE_CYCLE.includes(cfg.promptTuning?.tonePreset)
+        ? cfg.promptTuning.tonePreset
+        : 'youtube-storyteller',
+      media: cfg.video?.allowOpenMedia === false ? 'off' : 'on',
     };
   } catch {
     return fallback;

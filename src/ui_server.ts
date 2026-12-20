@@ -49,9 +49,11 @@ import {
   countPostsPublishedToday,
   deleteChannel,
   getChannel,
+  getChannelsRoot,
   listChannels,
   loadChannelHistory,
   saveChannel,
+  saveChannelLogo,
   type AutonomyMode,
   type ChannelConfig,
 } from './channels_store.js';
@@ -1235,7 +1237,7 @@ export function createUiServer() {
         return;
       }
 
-      const chMatch = /^\/api\/channels\/([^/]+)(?:\/(toggle-mode|test-feeds|run))?$/.exec(pathname);
+      const chMatch = /^\/api\/channels\/([^/]+)(?:\/(toggle-mode|test-feeds|run|logo))?$/.exec(pathname);
       if (chMatch) {
         const chId = decodeURIComponent(chMatch[1]);
         const action = chMatch[2];
@@ -1243,6 +1245,45 @@ export function createUiServer() {
         if (method === 'DELETE' && !action) {
           const deleted = deleteChannel(chId);
           sendJson(res, deleted ? 200 : 404, deleted ? { ok: true } : { error: 'Channel not found' });
+          return;
+        }
+
+        if ((method === 'GET' || method === 'HEAD') && action === 'logo') {
+          const ch = getChannel(chId);
+          const chDir = path.join(getChannelsRoot(), chId);
+          const logoFile = ch?.brand?.logoFile || 'logo.png';
+          const abs = path.join(chDir, logoFile);
+          if (!existsSync(abs)) {
+            sendJson(res, 404, { error: 'Channel logo not found' });
+            return;
+          }
+          const ext = path.extname(abs).toLowerCase();
+          const mime =
+            ext === '.jpg' || ext === '.jpeg'
+              ? 'image/jpeg'
+              : ext === '.webp'
+                ? 'image/webp'
+                : ext === '.svg'
+                  ? 'image/svg+xml'
+                  : 'image/png';
+          const stat = statSync(abs);
+          res.writeHead(200, { 'Content-Type': mime, 'Content-Length': stat.size });
+          if (method === 'HEAD') {
+            res.end();
+            return;
+          }
+          createReadStream(abs).pipe(res);
+          return;
+        }
+
+        if (method === 'POST' && action === 'logo') {
+          const body = await readJsonBody<{ dataUrl?: string }>(req);
+          if (!body.dataUrl) {
+            sendJson(res, 400, { error: 'Missing dataUrl' });
+            return;
+          }
+          const saved = saveChannelLogo(chId, body.dataUrl);
+          sendJson(res, 200, { ok: true, ...saved, logoUrl: `/api/channels/${encodeURIComponent(chId)}/logo?t=${Date.now()}` });
           return;
         }
 

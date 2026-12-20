@@ -865,25 +865,36 @@ Multitask: 24</textarea>
                 <button id="btn-ch-refresh" type="button" class="btn btn-secondary">↻ Refresh Channels</button>
               </div>
 
+              <!-- Crystal-Clear Cloud Sync & Deployment Banner -->
+              <div class="al-run-summary" style="border-left:4px solid var(--primary);margin-bottom:4px">
+                <strong>☁️ How Channel Settings Sync to Your 24/7 Cloud Bot (GitHub Actions + Telegram):</strong>
+                <div class="toolbar-sub" style="margin-top:4px;line-height:1.5">
+                  1. Each channel has its <strong>own dedicated video style, voice, prompt tone, brand kit, logo, feeds &amp; schedule</strong> saved in <code>channels/&lt;id&gt;/</code> (zero secrets stored — 100% safe for your public repo).<br />
+                  2. After saving a new or edited channel here, push it live with: <code>git pull --rebase origin main &amp;&amp; git add channels/ &amp;&amp; git commit -m "Update channels" &amp;&amp; git push</code>.<br />
+                  3. Add that page’s Facebook / Instagram / TikTok / YouTube tokens to GitHub Secret <code>CHANNELS_SECRETS_JSON</code> (click <strong>📋 Secrets Template</strong> on any channel card below). Once pushed, you can close Studio UI &amp; turn off your PC — Telegram &amp; cron run 24/7!
+                </div>
+              </div>
+
               <div class="publish-grid">
-                <!-- Left: Create / Edit Niche Channel -->
+                <!-- Left: Dedicated Per-Channel Settings Form -->
                 <div class="publish-card">
                   <div class="publish-card-head">
                     <div>
-                      <h3>Create / Edit Niche Channel</h3>
-                      <p class="toolbar-sub">Saved to <code>channels/&lt;id&gt;/channel.json</code> (zero secrets stored — safe for public GitHub repo!).</p>
+                      <h3>Dedicated Channel Setup</h3>
+                      <p class="toolbar-sub">Independent from the left sidebar — configures this page’s exact cloud &amp; Telegram defaults.</p>
                     </div>
-                    <button id="btn-ch-reset" type="button" class="btn btn-ghost">＋ New</button>
+                    <button id="btn-ch-reset" type="button" class="btn btn-ghost">＋ New Channel</button>
                   </div>
 
                   <form id="channel-form" class="create-form">
+                    <div class="toolbar-sub" style="font-weight:700;text-transform:uppercase;letter-spacing:0.04em;margin-top:2px">1. Identity &amp; Telegram Routing</div>
                     <div class="settings-two-col">
                       <label class="field">
                         <span class="field-label">Channel ID (kebab-case)</span>
                         <input id="ch-id" type="text" placeholder="nepal-news-pulse" required />
                       </label>
                       <label class="field">
-                        <span class="field-label">Display Name</span>
+                        <span class="field-label">Page / Channel Name</span>
                         <input id="ch-name" type="text" placeholder="Nepal News Pulse" required />
                       </label>
                     </div>
@@ -891,68 +902,169 @@ Multitask: 24</textarea>
                     <div class="settings-two-col">
                       <label class="field">
                         <span class="field-label">Niche / Tagline</span>
-                        <input id="ch-niche" type="text" placeholder="Nepali Tech &amp; Daily News" />
+                        <input id="ch-niche" type="text" placeholder="Nepali Tech, Economy &amp; Daily News" />
                       </label>
                       <label class="field">
-                        <span class="field-label">Telegram Forum Topic ID (optional)</span>
-                        <input id="ch-tg-topic" type="number" placeholder="Run /topicid in group" />
+                        <span class="field-label">Telegram Forum Topic ID (run <code>/topicid</code> in topic)</span>
+                        <input id="ch-tg-topic" type="number" placeholder="e.g., 4" />
                       </label>
                     </div>
 
                     <div class="settings-two-col">
                       <label class="field">
-                        <span class="field-label">Autonomy Mode (Toggleable)</span>
+                        <span class="field-label">Autonomy Mode (also toggleable via <code>/auto on|off</code>)</span>
                         <select id="ch-mode">
-                          <option value="approval" selected>✋ 1-Tap Telegram Approval</option>
-                          <option value="autopilot">🤖 Full Autopilot (Auto-Publish)</option>
+                          <option value="approval" selected>✋ 1-Tap Telegram Approval (Recommended)</option>
+                          <option value="autopilot">🤖 Full Autopilot (Auto-Publish on Cron)</option>
                         </select>
                       </label>
+                      <label class="toggle-item" style="align-self:end;padding-bottom:8px">
+                        <input id="ch-enabled" type="checkbox" checked />
+                        <span><strong>Channel Enabled</strong> (active in hourly cron)</span>
+                      </label>
+                    </div>
+
+                    <div class="toolbar-sub" style="font-weight:700;text-transform:uppercase;letter-spacing:0.04em;margin-top:8px">2. Dedicated Video, Style &amp; Voice Defaults</div>
+                    <div class="settings-two-col">
                       <label class="field">
                         <span class="field-label">Video Type &amp; Format</span>
                         <div style="display:flex;gap:6px">
                           <select id="ch-vtype" style="flex:1">
-                            <option value="kinetic-info" selected>⚡ Kinetic Info</option>
-                            <option value="whiteboard">✏️ Whiteboard</option>
+                            <option value="kinetic-info" selected>⚡ Kinetic Info (Big Text + Subtitles)</option>
+                            <option value="whiteboard">✏️ Whiteboard (Excalidraw Sketch)</option>
                           </select>
-                          <select id="ch-vformat" style="width:92px">
+                          <select id="ch-vformat" style="width:90px">
                             <option value="9:16" selected>9:16</option>
                             <option value="16:9">16:9</option>
                             <option value="1:1">1:1</option>
                             <option value="4:5">4:5</option>
+                            <option value="4:3">4:3</option>
                           </select>
                         </div>
+                      </label>
+                      <label class="field">
+                        <span class="field-label">Presentation Style</span>
+                        <select id="ch-style">
+                          <option value="chalkboard-lecture" selected>🌙 Dark Midnight Editorial</option>
+                          <option value="infographic-magazine">📰 Clean Vox Infographic</option>
+                          <option value="editorial-sketch">✏️ Warm Editorial Sketch</option>
+                          <option value="blueprint-architect">📐 Cyber Tech Blueprint</option>
+                          <option value="comic-storyboard">💥 Bold Pop Creator</option>
+                          <option value="mindmap-organic">🌿 Emerald Studio</option>
+                        </select>
                       </label>
                     </div>
 
                     <div class="settings-two-col">
                       <label class="field">
-                        <span class="field-label">Language &amp; Duration</span>
+                        <span class="field-label">Language, Length (sec) &amp; FPS</span>
                         <div style="display:flex;gap:6px">
                           <select id="ch-lang" style="flex:1">
                             <option value="en">English (EN)</option>
                             <option value="ne">नेपाली (NE)</option>
                           </select>
-                          <input id="ch-dur" type="number" value="60" min="20" max="180" style="width:74px" title="Target seconds" />
+                          <input id="ch-dur" type="number" value="60" min="20" max="180" style="width:68px" title="Target duration in seconds" />
+                          <select id="ch-fps" style="width:74px" title="Frames per second">
+                            <option value="15">15fps</option>
+                            <option value="24" selected>24fps</option>
+                            <option value="30">30fps</option>
+                          </select>
                         </div>
                       </label>
                       <label class="field">
-                        <span class="field-label">Narrator Voice (TTS)</span>
-                        <input id="ch-voice" type="text" placeholder="piper-kala or en-US-AndrewNeural" />
+                        <span class="field-label">Narrator Voice (Free Unlimited CPU / Edge)</span>
+                        <input id="ch-voice" type="text" list="ch-voice-suggestions" placeholder="piper-kala or en-US-AndrewNeural" />
+                        <datalist id="ch-voice-suggestions">
+                          <option value="piper-kala">🇳🇵 Kala (Kathmandu Nepali — Free Local CPU)</option>
+                          <option value="piper-kala-barsha">🇳🇵 Kala Barsha (Nepali Female — Free Local CPU)</option>
+                          <option value="piper-chitwan">🇳🇵 Piper Chitwan (Nepali Male — Free Local CPU)</option>
+                          <option value="piper-seto-bagh">🇳🇵 Piper Seto Bagh (Nepali — Free Local CPU)</option>
+                          <option value="ne-NP-SagarNeural">🇳🇵 Sagar (Edge Neural Nepali Male)</option>
+                          <option value="ne-NP-HemkalaNeural">🇳🇵 Hemkala (Edge Neural Nepali Female)</option>
+                          <option value="en-US-AndrewNeural">🇺🇸 Andrew (US Male Explainer)</option>
+                          <option value="en-US-AriaNeural">🇺🇸 Aria (US Female Expressive)</option>
+                          <option value="en-GB-RyanNeural">🇬🇧 Ryan (UK Male Presenter)</option>
+                        </datalist>
                       </label>
                     </div>
 
+                    <div style="display:flex;gap:14px;flex-wrap:wrap">
+                      <label class="toggle-item"><input id="ch-open-media" type="checkbox" checked /><span>🌐 Free Open Photos, Videos &amp; ECharts</span></label>
+                      <label class="toggle-item"><input id="ch-dynamic-assets" type="checkbox" checked /><span>✨ Custom SVG Assets</span></label>
+                      <label class="toggle-item"><input id="ch-cursor" type="checkbox" /><span>✏️ Pen Cursor (Whiteboard)</span></label>
+                    </div>
+
+                    <div class="toolbar-sub" style="font-weight:700;text-transform:uppercase;letter-spacing:0.04em;margin-top:8px">3. Dedicated Prompt Tuning &amp; Script Rules</div>
+                    <div class="settings-two-col">
+                      <label class="field">
+                        <span class="field-label">Narrative Tone Preset</span>
+                        <select id="ch-tone">
+                          <option value="youtube-storyteller" selected>Natural Explainer (Clear &amp; Engaging)</option>
+                          <option value="high-energy-breakdown">Sharp Viral Breakdown (Punchy Hooks)</option>
+                          <option value="deep-educator">Visual Educator (Intuition-First)</option>
+                          <option value="executive-brief">Executive Strategist (High-Signal)</option>
+                          <option value="witty-sketch">Witty Sketch (Warm &amp; Clever)</option>
+                        </select>
+                      </label>
+                      <label class="toggle-item" style="align-self:end;padding-bottom:8px">
+                        <input id="ch-critic" type="checkbox" checked />
+                        <span>Enable Pass-2 Editorial Critic Review</span>
+                      </label>
+                    </div>
+                    <label class="field">
+                      <span class="field-label">Per-Channel Custom Script Instructions (travels to GitHub Actions!)</span>
+                      <textarea id="ch-custom-instructions" rows="2" placeholder="e.g., Use crisp everyday Nepali journalism tone, explain impact on youth and economy, avoid fluff…"></textarea>
+                    </label>
+
+                    <div class="toolbar-sub" style="font-weight:700;text-transform:uppercase;letter-spacing:0.04em;margin-top:8px">4. Dedicated Channel Brand Kit &amp; Logo</div>
+                    <div class="settings-two-col">
+                      <label class="field">
+                        <span class="field-label">Brand Watermark / Outro Name</span>
+                        <input id="ch-brand-name" type="text" placeholder="Defaults to Channel Name" />
+                      </label>
+                      <label class="field">
+                        <span class="field-label">Channel Logo (saved to <code>channels/&lt;id&gt;/logo.png</code>)</span>
+                        <div style="display:flex;gap:8px;align-items:center">
+                          <input id="ch-logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="font-size:11px;flex:1" />
+                          <img id="ch-logo-preview" class="hidden" alt="Logo preview" style="width:34px;height:34px;object-fit:contain;border-radius:6px;border:1px solid var(--border);background:#fff" />
+                        </div>
+                      </label>
+                    </div>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+                      <label class="field" style="flex:0 0 auto"><span class="field-label">Accent</span><input id="ch-accent" type="color" value="#38bdf8" style="height:34px;width:48px;padding:2px" /></label>
+                      <label class="field" style="flex:0 0 auto"><span class="field-label">Primary</span><input id="ch-primary" type="color" value="#0f172a" style="height:34px;width:48px;padding:2px" /></label>
+                      <label class="field" style="flex:0 0 auto"><span class="field-label">Highlight</span><input id="ch-highlight" type="color" value="#fbbf24" style="height:34px;width:48px;padding:2px" /></label>
+                      <label class="field" style="flex:0 0 auto"><span class="field-label">Canvas BG</span><input id="ch-bg" type="color" value="#0b1120" style="height:34px;width:48px;padding:2px" /></label>
+                      <label class="toggle-item" style="margin-top:14px"><input id="ch-promo-outro" type="checkbox" checked /><span>Promo Outro Card</span></label>
+                    </div>
+
+                    <div class="toolbar-sub" style="font-weight:700;text-transform:uppercase;letter-spacing:0.04em;margin-top:8px">5. Content Feeds, Staggered Schedule &amp; Platforms</div>
                     <label class="field">
                       <span class="field-label">Hugging Face / Custom News GET API URL (optional)</span>
                       <input id="ch-api-url" type="url" placeholder="https://your-space.hf.space/api/news" />
                     </label>
                     <div class="settings-two-col">
                       <label class="field">
-                        <span class="field-label">JSON Array Path (blank = auto)</span>
+                        <span class="field-label">JSON Array Path (blank = auto-detect)</span>
                         <input id="ch-api-path" type="text" placeholder="e.g., articles or data.items" />
                       </label>
                       <label class="field">
-                        <span class="field-label">Auth Token Env Var (optional)</span>
+                        <span class="field-label">Auth Token Env Var (set in GitHub Secrets)</span>
                         <input id="ch-api-auth" type="text" placeholder="HF_NEWS_API_TOKEN" />
+                      </label>
+                    </div>
+                    <div class="settings-two-col">
+                      <label class="field">
+                        <span class="field-label">API Item Mode</span>
+                        <select id="ch-api-ingest-as">
+                          <option value="topic" selected>Summarize as Topic Prompt</option>
+                          <option value="script">Use Body as Exact Script</option>
+                          <option value="youtube">Treat URL as YouTube Link</option>
+                        </select>
+                      </label>
+                      <label class="field">
+                        <span class="field-label">News Prompt Framing (optional)</span>
+                        <input id="ch-api-prefix" type="text" placeholder="Explain key facts &amp; why it matters…" />
                       </label>
                     </div>
 
@@ -963,24 +1075,17 @@ Multitask: 24</textarea>
 
                     <div class="settings-two-col">
                       <label class="field">
-                        <span class="field-label">Staggered UTC Hours (comma-sep)</span>
+                        <span class="field-label">Staggered UTC Hours (comma-sep, 0–23)</span>
                         <input id="ch-hours" type="text" value="6, 14" placeholder="e.g., 3, 12" />
                       </label>
                       <label class="field">
-                        <span class="field-label">Max Posts / Day &amp; Accent</span>
-                        <div style="display:flex;gap:6px;align-items:center">
-                          <input id="ch-ppd" type="number" value="1" min="1" max="6" style="width:68px" />
-                          <input id="ch-accent" type="color" value="#38bdf8" style="height:36px;width:54px;padding:2px" />
-                          <label class="toggle-item" style="font-size:12px">
-                            <input id="ch-enabled" type="checkbox" checked />
-                            <span>Enabled</span>
-                          </label>
-                        </div>
+                        <span class="field-label">Max Posts / Day</span>
+                        <input id="ch-ppd" type="number" value="1" min="1" max="6" />
                       </label>
                     </div>
 
                     <div class="field">
-                      <span class="field-label">Target Platforms</span>
+                      <span class="field-label">Target Platforms (tokens stored in GitHub Secret <code>CHANNELS_SECRETS_JSON</code>)</span>
                       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px">
                         <label class="toggle-item"><input type="checkbox" class="ch-plat-cb" value="facebook" checked /><span>Facebook</span></label>
                         <label class="toggle-item"><input type="checkbox" class="ch-plat-cb" value="instagram" checked /><span>Instagram Reels</span></label>
@@ -990,9 +1095,10 @@ Multitask: 24</textarea>
                     </div>
 
                     <button type="submit" class="btn btn-primary" style="width:100%">
-                      💾 Save Niche Channel Config
+                      💾 Save Dedicated Channel Settings
                     </button>
                   </form>
+                  <div id="ch-deploy-reminder" class="al-run-summary hidden" style="margin-top:10px"></div>
                 </div>
 
                 <!-- Right: Configured Channels Network & Live Feed Tester -->
@@ -1000,7 +1106,7 @@ Multitask: 24</textarea>
                   <div class="publish-card-head">
                     <div>
                       <h3>Active Multi-Channel Network</h3>
-                      <p class="toolbar-sub">Toggle Approval ↔ Autopilot, test Hugging Face / RSS feeds live, or trigger an immediate run.</p>
+                      <p class="toolbar-sub">Each card is an isolated niche page with its own brand, voice, tone, schedule &amp; tokens.</p>
                     </div>
                   </div>
                   <div id="channels-list" class="pub-queue-list">

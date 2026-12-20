@@ -21,11 +21,11 @@ import { renderProjectFrames } from './4_headless_renderer.js';
 import { renderKineticInfoFrames } from './4b_kinetic_renderer.js';
 import { muxVideoAndAudio } from './5_video_muxer.js';
 import {
-  channelToBrandTheme,
   countPostsPublishedToday,
   findChannelByTelegramTopic,
   getChannel,
   listChannels,
+  loadChannelBrandKit,
   loadChannelHistory,
   recordChannelJob,
   resolveChannelSecrets,
@@ -210,12 +210,12 @@ export async function runAutonomousChannel(options: {
     videoFormat: channel.video.videoFormat,
     language: channel.video.language,
     targetDurationSec: channel.video.targetDurationSec,
-    tonePreset: ov.tonePreset,
-    allowOpenMedia: ov.allowOpenMedia,
+    tonePreset: ov.tonePreset ?? channel.promptTuning?.tonePreset,
+    customInstructions: channel.promptTuning?.customInstructions?.trim() || undefined,
+    enableCriticPass: channel.promptTuning?.enableCriticPass,
+    allowOpenMedia: ov.allowOpenMedia ?? channel.video.allowOpenMedia,
     useDynamicAssets: channel.video.useDynamicAssets,
-    brandKit: channel.video.useBrandKit
-      ? { theme: channelToBrandTheme(channel), logo: null, activeAssets: [] }
-      : undefined,
+    brandKit: channel.video.useBrandKit ? loadChannelBrandKit(channel) : undefined,
   });
   writeFileSync(path.join(outputDir, 'storyboard.json'), JSON.stringify(storyboard, null, 2), 'utf8');
 

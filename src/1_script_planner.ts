@@ -3918,8 +3918,12 @@ export interface PlanStoryboardOptions {
   videoFormat?: VideoFormat;
   language?: VideoLanguage;
   targetDurationSec?: number;
-  /** Optional per-run Tone preset override (e.g. from Telegram Control Card) */
+  /** Optional per-run / per-channel Tone preset override */
   tonePreset?: TonePresetId;
+  /** Optional per-channel custom writing / director instructions */
+  customInstructions?: string;
+  /** Optional per-channel override for Pass-2 Editorial Critic review */
+  enableCriticPass?: boolean;
   /** Enable Openverse/Wikimedia free stock photos, short B-roll videos & unDraw (defaults to true) */
   allowOpenMedia?: boolean;
   /** Enable the Dynamic SVG & Animated Asset Sub-Engine (defaults to true) */
@@ -3935,9 +3939,16 @@ export async function planStoryboard(
   const outputRoot = path.dirname(outputDir);
   const recentProductions = loadRecentProductions(outputRoot);
   const loadedPromptConfig = loadPromptConfig(outputRoot);
-  const promptConfig: PromptConfig = options?.tonePreset
-    ? { ...loadedPromptConfig, tonePreset: options.tonePreset }
-    : loadedPromptConfig;
+  const promptConfig: PromptConfig = {
+    ...loadedPromptConfig,
+    ...(options?.tonePreset ? { tonePreset: options.tonePreset } : {}),
+    ...(options?.customInstructions !== undefined
+      ? { customInstructions: options.customInstructions }
+      : {}),
+    ...(options?.enableCriticPass !== undefined
+      ? { enableCriticPass: options.enableCriticPass }
+      : {}),
+  };
   const language: VideoLanguage = options?.language || 'en';
   const videoType: VideoType = options?.videoType || 'whiteboard';
   const videoFormat: VideoFormat = options?.videoFormat || '16:9';

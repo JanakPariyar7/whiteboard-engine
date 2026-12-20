@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
+import type { ResolvedBrandKit } from './brand_kit.js';
 import {
   PRESENTATION_STYLES,
   TTS_PROVIDERS,
@@ -9,6 +10,15 @@ import {
   VIDEO_TYPES,
   type BrandTheme,
 } from './types.js';
+
+export const CHANNEL_TONE_PRESETS = [
+  'youtube-storyteller',
+  'high-energy-breakdown',
+  'deep-educator',
+  'executive-brief',
+  'witty-sketch',
+] as const;
+export type ChannelTonePreset = (typeof CHANNEL_TONE_PRESETS)[number];
 
 export const AUTONOMY_MODES = ['approval', 'autopilot'] as const;
 export type AutonomyMode = (typeof AUTONOMY_MODES)[number];
@@ -65,6 +75,7 @@ export const ChannelConfigSchema = z.object({
       ttsVoice: z.string().default(''),
       enableCursor: z.boolean().default(true),
       useDynamicAssets: z.boolean().default(true),
+      allowOpenMedia: z.boolean().default(true),
       useBrandKit: z.boolean().default(true),
     })
     .default({
@@ -78,7 +89,19 @@ export const ChannelConfigSchema = z.object({
       ttsVoice: '',
       enableCursor: true,
       useDynamicAssets: true,
+      allowOpenMedia: true,
       useBrandKit: true,
+    }),
+  promptTuning: z
+    .object({
+      tonePreset: z.enum(CHANNEL_TONE_PRESETS).default('youtube-storyteller'),
+      customInstructions: z.string().default(''),
+      enableCriticPass: z.boolean().default(true),
+    })
+    .default({
+      tonePreset: 'youtube-storyteller',
+      customInstructions: '',
+      enableCriticPass: true,
     }),
   brand: z
     .object({
@@ -91,6 +114,7 @@ export const ChannelConfigSchema = z.object({
       highlightColor: z.string().default('#fbbf24'),
       backgroundColor: z.string().default('#ffffff'),
       includePromoOutro: z.boolean().default(false),
+      logoFile: z.string().optional(),
     })
     .default({
       brandName: '',
@@ -259,6 +283,7 @@ export function saveChannel(
     ...input,
     id,
     video: { ...(existing?.video ?? {}), ...(input.video ?? {}) },
+    promptTuning: { ...(existing?.promptTuning ?? {}), ...(input.promptTuning ?? {}) },
     brand: { ...(existing?.brand ?? {}), ...(input.brand ?? {}) },
     sources: { ...(existing?.sources ?? {}), ...(input.sources ?? {}) },
     schedule: { ...(existing?.schedule ?? {}), ...(input.schedule ?? {}) },
@@ -395,7 +420,84 @@ export function channelToBrandTheme(channel: ChannelConfig): BrandTheme {
     brandName: channel.brand.brandName || channel.name,
     tagline: channel.brand.tagline || channel.niche,
     includePromoOutro: channel.brand.includePromoOutro,
-    logoAssetId: null,
+    logoAssetId: channel.brand.logoFile ? `ch_logo_${channel.id}` : null,
     activeAssetIds: [],
   };
+}
+
+/**
+ * Saves an uploaded channel logo image into channels/<id>/logo.<ext> so it travels in Git
+ * and renders automatically on GitHub Actions!
+ */
+export function saveChannelLogo(
+  channelId: string,
+  dataUrl: string,
+  workspaceRoot = process.cwd(),
+): { logoFile: string; logoPath: string } {
+  const id = normalizeChannelId(channelId);
+  const match = /^data:(image\/(?:png|jpeg|webp|svg\+xml));base64,(.+)$/i.exec(dataUrl.trim());
+  if (!match) {
+    throw new Error('Logo must be a valid base64 PNG, JPEG, WebP, or SVG image data URL');
+  }
+  const mime = match[1].toLowerCase();
+  const ext = mime === 'image/jpeg' ? 'jpg' : mime === 'image/webp' ? 'webp' : mime === 'image/svg+xml' ? 'svg' : 'png';
+  const buf = Buffer.from(match[2], 'base64');
+  if (buf.length < 32 || buf.length > 4 * 1024 * 1024) {
+    throw new Error('Channel logo must be between 32 bytes and 4 MB');
+  }
+  const chDir = path.join(getChannelsRoot(workspaceRoot), id);
+  mkdirSync(chDir, { recursive: true });
+  const logoFile = `logo.${ext}`;
+  const logoPath = path.join(chDir, logoFile);
+  writeFileSync(logoPath, buf);
+
+  const existing = getChannel(id, workspaceRoot);
+  if (existing) {
+    saveChannel({ ...existing, brand: { ...existing.brand, logoFile } }, workspaceRoot);
+  }
+  return { logoFile, logoPath };
+}
+
+/**
+ * Resolves a channel's dedicated Brand Kit including its committed logo file (if present).
+ */
+export function loadChannelBrandKit(
+  channel: ChannelConfig,
+  workspaceRoot = process.cwd(),
+): ResolvedBrandKit {
+  const theme = channelToBrandTheme(channel);
+  const chDir = path.join(getChannelsRoot(workspaceRoot), channel.id);
+  const candidates = [channel.brand.logoFile, 'logo.png', 'logo.jpg', 'logo.webp', 'logo.svg'].filter(
+    (x): x is string => Boolean(x),
+  );
+
+  for (const fileName of candidates) {
+    const abs = path.join(chDir, fileName);
+    if (!existsSync(abs)) continue;
+    const ext = path.extname(fileName).toLowerCase();
+    const mimeType =
+      ext === '.jpg' || ext === '.jpeg'
+        ? 'image/jpeg'
+        : ext === '.webp'
+          ? 'image/webp'
+          : ext === '.svg'
+            ? 'image/svg+xml'
+            : 'image/png';
+    const dataUrl = `data:${mimeType};base64,${readFileSync(abs).toString('base64')}`;
+    return {
+      theme,
+      logo: {
+        id: `ch_logo_${channel.id}`,
+        name: `${channel.name} Logo`,
+        role: 'logo',
+        mimeType,
+        fileName,
+        createdAt: channel.updatedAt,
+        dataUrl,
+      },
+      activeAssets: [],
+    };
+  }
+
+  return { theme, logo: null, activeAssets: [] };
 }

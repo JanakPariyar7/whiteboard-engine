@@ -71,3 +71,10 @@ whiteboard-engine/
         ├── project.excalimate.json
         └── final_video.mp4
 
+
+
+curl -X POST "https://api.telegram.org/bot<9111993357:AAFgJK0AKZoQ0Ry8HCeKrog89wblFk_M6ys>/setWebhook" \                                                                
+      -H "Content-Type: application/json" \                                                                                                 
+      -d '{"url":"https://whiteboard-engine-telegram-bridge.tungdung-studio.workers.dev","secret_token":"<Ohmytelegrambot@123>"}' 
+
+      curl "https://whiteboard-engine-telegram-bridge.tungdung-studio.workers.dev/setup-webhook?secret=Ohmytelegrambot@123"

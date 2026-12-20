@@ -3619,20 +3619,41 @@ function resetChannelForm() {
   $('ch-mode').value = 'approval';
   $('ch-vtype').value = 'kinetic-info';
   $('ch-vformat').value = '9:16';
+  if ($('ch-style')) $('ch-style').value = 'chalkboard-lecture';
   $('ch-lang').value = 'en';
   $('ch-dur').value = '60';
+  if ($('ch-fps')) $('ch-fps').value = '24';
   $('ch-voice').value = '';
+  if ($('ch-open-media')) $('ch-open-media').checked = true;
+  if ($('ch-dynamic-assets')) $('ch-dynamic-assets').checked = true;
+  if ($('ch-cursor')) $('ch-cursor').checked = false;
+  if ($('ch-tone')) $('ch-tone').value = 'youtube-storyteller';
+  if ($('ch-critic')) $('ch-critic').checked = true;
+  if ($('ch-custom-instructions')) $('ch-custom-instructions').value = '';
+  if ($('ch-brand-name')) $('ch-brand-name').value = '';
+  if ($('ch-logo-file')) $('ch-logo-file').value = '';
+  if ($('ch-logo-preview')) {
+    $('ch-logo-preview').src = '';
+    $('ch-logo-preview').classList.add('hidden');
+  }
+  $('ch-accent').value = '#38bdf8';
+  if ($('ch-primary')) $('ch-primary').value = '#0f172a';
+  if ($('ch-highlight')) $('ch-highlight').value = '#fbbf24';
+  if ($('ch-bg')) $('ch-bg').value = '#0b1120';
+  if ($('ch-promo-outro')) $('ch-promo-outro').checked = true;
   $('ch-api-url').value = '';
   $('ch-api-path').value = '';
   $('ch-api-auth').value = '';
+  if ($('ch-api-ingest-as')) $('ch-api-ingest-as').value = 'topic';
+  if ($('ch-api-prefix')) $('ch-api-prefix').value = '';
   $('ch-rss').value = '';
   $('ch-hours').value = '6, 14';
   $('ch-ppd').value = '1';
-  $('ch-accent').value = '#38bdf8';
   $('ch-enabled').checked = true;
   document.querySelectorAll('.ch-plat-cb').forEach((cb) => {
     cb.checked = cb.value !== 'youtube';
   });
+  $('ch-deploy-reminder')?.classList.add('hidden');
 }
 
 function populateChannelForm(ch) {
@@ -3643,17 +3664,41 @@ function populateChannelForm(ch) {
   $('ch-mode').value = ch.autonomyMode || 'approval';
   $('ch-vtype').value = ch.video?.videoType || 'kinetic-info';
   $('ch-vformat').value = ch.video?.videoFormat || '9:16';
+  if ($('ch-style')) $('ch-style').value = ch.video?.presentationStyle || 'chalkboard-lecture';
   $('ch-lang').value = ch.video?.language || 'en';
   $('ch-dur').value = ch.video?.targetDurationSec || 60;
+  if ($('ch-fps')) $('ch-fps').value = String(ch.video?.fps || 24);
   $('ch-voice').value = ch.video?.ttsVoice || '';
+  if ($('ch-open-media')) $('ch-open-media').checked = ch.video?.allowOpenMedia !== false;
+  if ($('ch-dynamic-assets')) $('ch-dynamic-assets').checked = ch.video?.useDynamicAssets !== false;
+  if ($('ch-cursor')) $('ch-cursor').checked = Boolean(ch.video?.enableCursor);
+  if ($('ch-tone')) $('ch-tone').value = ch.promptTuning?.tonePreset || 'youtube-storyteller';
+  if ($('ch-critic')) $('ch-critic').checked = ch.promptTuning?.enableCriticPass !== false;
+  if ($('ch-custom-instructions')) $('ch-custom-instructions').value = ch.promptTuning?.customInstructions || '';
+  if ($('ch-brand-name')) $('ch-brand-name').value = ch.brand?.brandName || ch.name || '';
+  if ($('ch-logo-file')) $('ch-logo-file').value = '';
+  if ($('ch-logo-preview')) {
+    if (ch.brand?.logoFile) {
+      $('ch-logo-preview').src = `/api/channels/${encodeURIComponent(ch.id)}/logo?t=${Date.now()}`;
+      $('ch-logo-preview').classList.remove('hidden');
+    } else {
+      $('ch-logo-preview').classList.add('hidden');
+    }
+  }
+  $('ch-accent').value = ch.brand?.accentColor || '#38bdf8';
+  if ($('ch-primary')) $('ch-primary').value = ch.brand?.primaryColor || '#0f172a';
+  if ($('ch-highlight')) $('ch-highlight').value = ch.brand?.highlightColor || '#fbbf24';
+  if ($('ch-bg')) $('ch-bg').value = ch.brand?.backgroundColor || '#0b1120';
+  if ($('ch-promo-outro')) $('ch-promo-outro').checked = Boolean(ch.brand?.includePromoOutro);
   const api0 = ch.sources?.apiEndpoints?.[0];
   $('ch-api-url').value = api0?.url && !api0.url.includes('YOUR-SPACE-NAME') ? api0.url : '';
   $('ch-api-path').value = api0?.itemsPath || '';
   $('ch-api-auth').value = api0?.authHeaderEnv || '';
+  if ($('ch-api-ingest-as')) $('ch-api-ingest-as').value = api0?.ingestAs || 'topic';
+  if ($('ch-api-prefix')) $('ch-api-prefix').value = api0?.promptPrefix || '';
   $('ch-rss').value = (ch.sources?.rssFeeds || []).join('\n');
   $('ch-hours').value = (ch.schedule?.utcHours || [6]).join(', ');
   $('ch-ppd').value = ch.schedule?.postsPerDay || 1;
-  $('ch-accent').value = ch.brand?.accentColor || '#38bdf8';
   $('ch-enabled').checked = Boolean(ch.enabled);
   const plats = new Set(ch.platforms || []);
   document.querySelectorAll('.ch-plat-cb').forEach((cb) => {
@@ -3676,7 +3721,7 @@ async function loadChannelsNetwork() {
     }
     const tgPill = $('ch-tg-pill');
     if (tgPill) {
-      tgPill.textContent = data.telegramConfigured ? '✈️ Telegram Bot Ready' : '✈️ Telegram: Set token in Settings';
+      tgPill.textContent = data.telegramConfigured ? '✈️ Telegram Bot Ready' : '✈️ Telegram: Managed via GitHub Secrets';
       tgPill.className = `status-pill${data.telegramConfigured ? ' active-cloud' : ''}`;
     }
 
@@ -3692,15 +3737,19 @@ async function loadChannelsNetwork() {
       const isAuto = ch.autonomyMode === 'autopilot';
       const apiCount = (ch.sources?.apiEndpoints || []).filter((a) => a.enabled).length;
       const rssCount = (ch.sources?.rssFeeds || []).length;
+      const logoImg = ch.brand?.logoFile
+        ? `<img src="/api/channels/${encodeURIComponent(ch.id)}/logo?t=${Date.now()}" alt="" style="width:22px;height:22px;object-fit:contain;border-radius:4px;vertical-align:middle;margin-right:6px;background:#fff" />`
+        : '';
       card.innerHTML = `
         <div class="pub-queue-head">
           <div>
-            <strong>${escapeHtml(ch.name)}</strong> <code style="font-size:11px">@${escapeHtml(ch.id)}</code>
+            ${logoImg}<strong>${escapeHtml(ch.name)}</strong> <code style="font-size:11px">@${escapeHtml(ch.id)}</code>
             ${ch.enabled ? '<span class="badge success">Active</span>' : '<span class="badge">Paused</span>'}
             <span class="badge ${isAuto ? 'warn' : 'info'}">${isAuto ? '🤖 Autopilot' : '✋ Approval'}</span>
           </div>
           <div style="display:flex;gap:4px;flex-wrap:wrap">
             <button type="button" class="btn btn-ghost btn-sm btn-ch-toggle">${isAuto ? '→ Approval' : '→ Autopilot'}</button>
+            <button type="button" class="btn btn-ghost btn-sm btn-ch-secrets" title="Copy JSON block for GitHub Secret CHANNELS_SECRETS_JSON">📋 Secrets</button>
             <button type="button" class="btn btn-ghost btn-sm btn-ch-test">🔍 Feeds</button>
             <button type="button" class="btn btn-secondary btn-sm btn-ch-run">▶ Run</button>
             <button type="button" class="btn btn-ghost btn-sm btn-ch-edit">✏️</button>
@@ -3708,19 +3757,45 @@ async function loadChannelsNetwork() {
           </div>
         </div>
         <div class="toolbar-sub" style="margin-top:4px">
-          ${escapeHtml(ch.video?.videoType)} • ${escapeHtml(ch.video?.videoFormat)} • ${escapeHtml((ch.video?.language || 'en').toUpperCase())} • ${ch.video?.targetDurationSec || 60}s • Voice: <code>${escapeHtml(ch.video?.ttsVoice || 'auto')}</code>
+          ${escapeHtml(ch.video?.videoType)} • ${escapeHtml(ch.video?.videoFormat)} • ${escapeHtml(ch.video?.presentationStyle || 'auto')} • ${escapeHtml((ch.video?.language || 'en').toUpperCase())} • ${ch.video?.targetDurationSec || 60}s • Voice: <code>${escapeHtml(ch.video?.ttsVoice || 'auto')}</code>
         </div>
         <div class="toolbar-sub">
-          Sources: ${apiCount} API, ${rssCount} RSS, Telegram${ch.telegramTopicId ? ` (Topic #${ch.telegramTopicId})` : ''} • Platforms: ${(ch.platforms || []).join(', ')} • Today: ${ch.stats?.postsToday || 0}/${ch.schedule?.postsPerDay || 1}
+          Tone: <code>${escapeHtml(ch.promptTuning?.tonePreset || 'youtube-storyteller')}</code> • Sources: ${apiCount} API, ${rssCount} RSS, Telegram${ch.telegramTopicId ? ` (Topic #${ch.telegramTopicId})` : ' (unlinked)'} • Today: ${ch.stats?.postsToday || 0}/${ch.schedule?.postsPerDay || 1}
         </div>
       `;
 
       card.querySelector('.btn-ch-edit')?.addEventListener('click', () => populateChannelForm(ch));
+      card.querySelector('.btn-ch-secrets')?.addEventListener('click', async () => {
+        const snippet = JSON.stringify(
+          {
+            [ch.id]: {
+              META_ACCESS_TOKEN: 'PASTE_PAGE_NEVER_EXPIRING_TOKEN',
+              META_FB_PAGE_ID: 'PASTE_FB_PAGE_ID',
+              META_IG_USER_ID: 'PASTE_IG_BUSINESS_ID',
+              TIKTOK_CLIENT_KEY: 'PASTE_TIKTOK_CLIENT_KEY',
+              TIKTOK_CLIENT_SECRET: 'PASTE_TIKTOK_CLIENT_SECRET',
+              TIKTOK_REFRESH_TOKEN: 'PASTE_TIKTOK_REFRESH_TOKEN',
+            },
+          },
+          null,
+          2,
+        );
+        try {
+          await navigator.clipboard.writeText(snippet);
+          showToast(`Copied GitHub CHANNELS_SECRETS_JSON template for @${ch.id}!`, 'success');
+        } catch {
+          const box = $('ch-feed-preview');
+          if (box) {
+            box.classList.remove('hidden');
+            box.innerHTML = `<strong>Add this entry inside GitHub Secret <code>CHANNELS_SECRETS_JSON</code>:</strong><pre style="margin-top:6px;font-size:11px;overflow:auto">${escapeHtml(snippet)}</pre>`;
+          }
+        }
+      });
       card.querySelector('.btn-ch-toggle')?.addEventListener('click', async () => {
         try {
           await api(`/api/channels/${encodeURIComponent(ch.id)}/toggle-mode`, { method: 'POST', body: '{}' });
           await loadChannelsNetwork();
-          showToast(`Toggled @${ch.id} autonomy mode!`, 'success');
+          showToast(`Toggled @${ch.id} autonomy mode! Remember to git push so Cloud cron uses it.`, 'success');
         } catch (err) {
           showToast(err.message, 'error');
         }
@@ -3769,7 +3844,7 @@ async function loadChannelsNetwork() {
         try {
           await api(`/api/channels/${encodeURIComponent(ch.id)}`, { method: 'DELETE' });
           await loadChannelsNetwork();
-          showToast(`Deleted @${ch.id}`, 'info');
+          showToast(`Deleted @${ch.id} locally (push git to remove from Cloud).`, 'info');
         } catch (err) {
           showToast(err.message, 'error');
         }
@@ -3816,15 +3891,30 @@ async function handleSaveChannel(event) {
     video: {
       videoType: $('ch-vtype').value,
       videoFormat: $('ch-vformat').value,
+      presentationStyle: $('ch-style')?.value || 'chalkboard-lecture',
       language: lang,
       targetDurationSec: Number.parseInt($('ch-dur').value, 10) || 60,
+      fps: Number.parseInt($('ch-fps')?.value || '24', 10) || 24,
       ttsProvider,
       ttsVoice: voice,
+      allowOpenMedia: $('ch-open-media') ? $('ch-open-media').checked : true,
+      useDynamicAssets: $('ch-dynamic-assets') ? $('ch-dynamic-assets').checked : true,
+      enableCursor: $('ch-cursor') ? $('ch-cursor').checked : false,
+      useBrandKit: true,
+    },
+    promptTuning: {
+      tonePreset: $('ch-tone')?.value || 'youtube-storyteller',
+      customInstructions: $('ch-custom-instructions')?.value.trim() || '',
+      enableCriticPass: $('ch-critic') ? $('ch-critic').checked : true,
     },
     brand: {
-      brandName: name,
+      brandName: $('ch-brand-name')?.value.trim() || name,
       tagline: $('ch-niche').value.trim(),
       accentColor: $('ch-accent').value || '#38bdf8',
+      primaryColor: $('ch-primary')?.value || '#0f172a',
+      highlightColor: $('ch-highlight')?.value || '#fbbf24',
+      backgroundColor: $('ch-bg')?.value || '#0b1120',
+      includePromoOutro: $('ch-promo-outro') ? $('ch-promo-outro').checked : true,
     },
     sources: {
       apiEndpoints: apiUrl
@@ -3836,6 +3926,8 @@ async function handleSaveChannel(event) {
               method: 'GET',
               itemsPath: $('ch-api-path').value.trim(),
               authHeaderEnv: $('ch-api-auth').value.trim() || undefined,
+              ingestAs: $('ch-api-ingest-as')?.value || 'topic',
+              promptPrefix: $('ch-api-prefix')?.value.trim() || '',
               enabled: true,
             },
           ]
@@ -3855,8 +3947,30 @@ async function handleSaveChannel(event) {
 
   try {
     await api('/api/channels', { method: 'POST', body: JSON.stringify(payload) });
+
+    // Optional dedicated channel logo upload -> channels/<id>/logo.<ext>
+    const logoInput = $('ch-logo-file');
+    if (logoInput?.files?.[0]) {
+      const { dataUrl } = await readImageFileWithDimensions(logoInput.files[0]);
+      const upRes = await api(`/api/channels/${encodeURIComponent(id)}/logo`, {
+        method: 'POST',
+        body: JSON.stringify({ dataUrl }),
+      });
+      if ($('ch-logo-preview') && upRes.logoUrl) {
+        $('ch-logo-preview').src = upRes.logoUrl;
+        $('ch-logo-preview').classList.remove('hidden');
+      }
+      logoInput.value = '';
+    }
+
     await loadChannelsNetwork();
-    showToast(`Saved channel @${id}!`, 'success');
+    showToast(`Saved dedicated settings for @${id}!`, 'success');
+
+    const reminder = $('ch-deploy-reminder');
+    if (reminder) {
+      reminder.classList.remove('hidden');
+      reminder.innerHTML = `<strong>✅ Saved to <code>channels/${escapeHtml(id)}/</code>!</strong> To make this live on your 24/7 Cloud Bot (GitHub Actions + Telegram), push it:<br /><code>git pull --rebase origin main &amp;&amp; git add channels/ &amp;&amp; git commit -m "Configure @${escapeHtml(id)}" &amp;&amp; git push</code><br />Then add <code>"${escapeHtml(id)}"</code> page tokens in GitHub Secret <code>CHANNELS_SECRETS_JSON</code> (click <strong>📋 Secrets</strong> on the card).`;
+    }
   } catch (err) {
     showToast(err.message, 'error');
   }
