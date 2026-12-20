@@ -3,8 +3,9 @@
   "name": "Nepal News Pulse",
   "niche": "Nepali Tech, Economy & Daily News Breakdowns",
   "description": "Automated Nepali 9:16 kinetic-info news explainers powered by your Hugging Face GET News API + free local Piper Kala Nepali voice.",
-  "enabled": false,
+  "enabled": true,
   "autonomyMode": "approval",
+  "telegramTopicId": 4,
   "video": {
     "videoType": "kinetic-info",
     "videoFormat": "9:16",

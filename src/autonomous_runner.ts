@@ -525,6 +525,14 @@ async function main() {
   }
   if (!channel) {
     const all = listChannels();
+    const avail = all.map((c) => `<code>@${c.id}</code>`).join(', ') || 'none';
+    if (typeof args['telegram-topic'] === 'string') {
+      const tid = Number.parseInt(args['telegram-topic'], 10);
+      await sendTelegramMessage({
+        topicId: Number.isFinite(tid) ? tid : undefined,
+        text: `⚠️ Forum Topic <b>#${tid}</b> isn't linked to a channel yet.\n\nSet <code>"telegramTopicId": ${tid}</code> in <b>Studio UI → 📡 Channels</b> (and push to GitHub), OR run:\n<code>/make @nepal-news-pulse Your topic here</code>\n\nAvailable channels: ${avail}`,
+      });
+    }
     throw new Error(
       `Specify --channel <id> (available: ${all.map((c) => c.id).join(', ') || 'none'}) or --cron / --list`,
     );
