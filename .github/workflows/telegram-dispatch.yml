@@ -18,6 +18,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          submodules: true
 
       - name: Setup Node.js 20
         uses: actions/setup-node@v4
@@ -25,8 +27,28 @@ jobs:
           node-version: '20'
           cache: 'npm'
 
-      - name: Install Node dependencies
-        run: npm ci
+      - name: Cache vendor/excalimate build
+        uses: actions/cache@v4
+        id: excalimate-cache
+        with:
+          path: |
+            vendor/excalimate/node_modules
+            vendor/excalimate/dist
+            vendor/excalimate/packages/project-schema/dist
+            vendor/excalimate/packages/animation-core/dist
+            vendor/excalimate/packages/player-runtime/dist
+            vendor/excalimate/packages/export-runtime/dist
+          key: excalimate-${{ runner.os }}-${{ hashFiles('vendor/excalimate/package-lock.json') }}
+
+      - name: Build vendor/excalimate packages
+        if: steps.excalimate-cache.outputs.cache-hit != 'true'
+        working-directory: vendor/excalimate
+        run: |
+          npm ci --legacy-peer-deps || npm install --legacy-peer-deps
+          npm run build
+
+      - name: Install root Node dependencies
+        run: npm ci || npm install
 
       # Heavy browser / TTS deps are only needed when generating a new video!
       - name: Setup FFmpeg, Playwright & Local Nepali TTS (Generate only)

@@ -1,0 +1,3 @@
+[submodule "vendor/excalimate"]
+	path = vendor/excalimate
+	url = https://github.com/excalimate/excalimate.git
