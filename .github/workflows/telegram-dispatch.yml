@@ -45,7 +45,11 @@ jobs:
         working-directory: vendor/excalimate
         run: |
           npm ci --legacy-peer-deps || npm install --legacy-peer-deps
-          npm run build
+          npm run build --workspace @excalimate/project-schema
+          npm run build --workspace @excalimate/animation-core
+          npm run build --workspace @excalimate/player-runtime
+          npm run build --workspace @excalimate/export-runtime
+          npx vite build
 
       - name: Install root Node dependencies
         run: npm ci || npm install
