@@ -1,3 +1,12 @@
 name = "whiteboard-engine-telegram-bridge"
 main = "worker.js"
 compatibility_date = "2025-01-01"
+
+# Free Cloudflare KV namespace for conversational /start -> /make video studio sessions:
+# Run once:
+#   npx wrangler kv namespace create WIZARD_KV
+# Then uncomment the 3 lines below and paste your returned `id`:
+#
+[[kv_namespaces]]
+binding = "WIZARD_KV"
+id = "e21e7073d9ce411b8baf697def771886"

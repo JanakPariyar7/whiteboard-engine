@@ -96,11 +96,14 @@ export interface ChannelRunOverrides {
   videoType?: VideoType;
   videoFormat?: VideoFormat;
   targetDurationSec?: number;
+  fps?: number;
   language?: VideoLanguage;
   presentationStyle?: PresentationStyle | 'auto';
   ttsVoice?: string;
   ttsProvider?: TtsProviderChoice;
   tonePreset?: TonePresetId;
+  /** Per-topic one-off prompt instructions (used ONLY for this single video, never saved to channel.json) */
+  customPrompt?: string;
   allowOpenMedia?: boolean;
 }
 
@@ -138,6 +141,7 @@ export async function runAutonomousChannel(options: {
       videoType: ov.videoType ?? options.channel.video.videoType,
       videoFormat: ov.videoFormat ?? options.channel.video.videoFormat,
       targetDurationSec: ov.targetDurationSec ?? options.channel.video.targetDurationSec,
+      fps: ov.fps ?? options.channel.video.fps,
       language: ov.language ?? options.channel.video.language,
       presentationStyle:
         ov.presentationStyle && ov.presentationStyle !== 'auto'
@@ -201,6 +205,13 @@ export async function runAutonomousChannel(options: {
   console.log(
     `[Auto:${channel.id}] Module 1: Planning ${channel.video.videoType} (${channel.video.videoFormat}, ${channel.video.language}, ${channel.video.targetDurationSec}s)...`,
   );
+  const combinedCustomInstructions = [
+    channel.promptTuning?.customInstructions?.trim(),
+    ov.customPrompt?.trim() ? `[THIS VIDEO ONLY]: ${ov.customPrompt.trim()}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n\n') || undefined;
+
   const storyboard = await planStoryboard(effectiveTopic, outputDir, {
     userScript,
     preserveScript: Boolean(userScript),
@@ -211,7 +222,7 @@ export async function runAutonomousChannel(options: {
     language: channel.video.language,
     targetDurationSec: channel.video.targetDurationSec,
     tonePreset: ov.tonePreset ?? channel.promptTuning?.tonePreset,
-    customInstructions: channel.promptTuning?.customInstructions?.trim() || undefined,
+    customInstructions: combinedCustomInstructions,
     enableCriticPass: channel.promptTuning?.enableCriticPass,
     allowOpenMedia: ov.allowOpenMedia ?? channel.video.allowOpenMedia,
     useDynamicAssets: channel.video.useDynamicAssets,
@@ -608,6 +619,19 @@ async function main() {
   if (typeof args.duration === 'string') {
     const dur = Number.parseInt(args.duration, 10);
     if (Number.isFinite(dur) && dur >= 20 && dur <= 180) overrides.targetDurationSec = dur;
+  }
+  if (typeof args.fps === 'string') {
+    const fps = Number.parseInt(args.fps, 10);
+    if (Number.isFinite(fps) && fps >= 15 && fps <= 60) overrides.fps = fps;
+  }
+  if (typeof args['tts-provider'] === 'string' && args['tts-provider'].trim()) {
+    const p = args['tts-provider'].trim().toLowerCase();
+    if (['auto', 'local-nepali', 'edge', 'gemini', 'openai', 'elevenlabs', 'local'].includes(p)) {
+      overrides.ttsProvider = p as TtsProviderChoice;
+    }
+  }
+  if (typeof args['custom-prompt'] === 'string' && args['custom-prompt'].trim()) {
+    overrides.customPrompt = args['custom-prompt'].trim();
   }
   if (typeof args.language === 'string' && (VIDEO_LANGUAGES as readonly string[]).includes(args.language)) {
     overrides.language = args.language as VideoLanguage;

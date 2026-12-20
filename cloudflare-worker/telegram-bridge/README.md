@@ -8,10 +8,12 @@ This tiny worker receives commands & 1-tap approval button clicks from your Tele
    - Create a new private Telegram Group -> Group Settings -> enable **Topics**.
    - Add your bot as an Admin (with Manage Topics & Post Messages enabled).
    - Create one topic thread per niche channel (e.g., `#nepal-news-pulse`, `#global-tech-shorts`).
-3. **Deploy Worker (Free Cloudflare Account):**
+3. **Create Free KV Namespace & Deploy Worker (Free Cloudflare Account):**
    ```bash
    cd cloudflare-worker/telegram-bridge
    npx wrangler login
+   npx wrangler kv namespace create WIZARD_KV
+   # Paste the returned `id` into `wrangler.toml` under [[kv_namespaces]] (binding = "WIZARD_KV")
    npx wrangler secret put TELEGRAM_BOT_TOKEN
    npx wrangler secret put TELEGRAM_WEBHOOK_SECRET
    npx wrangler secret put ALLOWED_CHAT_IDS
