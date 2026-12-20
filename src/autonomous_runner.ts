@@ -197,11 +197,11 @@ export async function runAutonomousChannel(options: {
   }
 
   // 5. Mux Final Video
-  const finalVideoPath = path.join(outputDir, 'final_video.mp4');
-  await muxVideoAndAudio(framesDir, path.join(outputDir, 'voiceover.mp3'), finalVideoPath, {
+  const muxRes = await muxVideoAndAudio(framesDir, path.join(outputDir, 'voiceover.mp3'), outputDir, {
     fps: channel.video.fps,
     keepFrames: false,
   });
+  const finalVideoPath = muxRes.videoPath;
 
   // 6. Generate Social Captions & Hashtags
   const captions = await generateSocialCaption(timedStoryboard, channel.platforms);
