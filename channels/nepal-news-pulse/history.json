@@ -1,0 +1,36 @@
+{
+  "channelId": "nepal-news-pulse",
+  "seenKeys": [],
+  "jobs": [
+    {
+      "jobId": "jxvu1jvuafg",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-why-hydropower-is-the-future-of-nepal-jxvu1jvuafg",
+      "title": "नेपालमा जलविद्युतको भविष्य र आर्थिक समृद्धिको मार्गचित्र #Shorts",
+      "topic": "Why hydropower is the future of Nepal",
+      "sourceKind": "telegram",
+      "status": "pending_approval",
+      "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/nepal-news-pulse_jxvu1jvuafg.mp4",
+      "stagedAssetId": 910632910,
+      "caption": "नेपालको जलस्रोत र ४२ हजार मेगावाट आर्थिक सम्भाव्यताले देशको भविष्य कसरी फेर्दैछ? \nछिमेकी देशमा बिजुली निर्यात र परनिर्भरता अन्त्यको यो कथा जान्न भिडियो पूरा हेर्नुहोस्।\nतपाईंको विचारमा नेपालमा जलविद्युत विकासको मुख्य चुनौती के हो?",
+      "hashtags": [
+        "#NepalHydropower",
+        "#GreenEnergy",
+        "#NepalEconomy",
+        "#ElectricityExport",
+        "#CleanEnergy",
+        "#NepalNewsPulse",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "instagram",
+        "tiktok_draft",
+        "youtube"
+      ],
+      "platformResults": [],
+      "telegramMessageId": 27,
+      "createdAt": "2026-12-20T12:43:49.890Z"
+    }
+  ]
+}
