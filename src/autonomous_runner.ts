@@ -586,6 +586,59 @@ async function main() {
     return;
   }
 
+  if (typeof args['telegram-payload-env'] === 'string') {
+    const rawJson = process.env[args['telegram-payload-env']]?.trim() || '';
+    if (!rawJson) throw new Error(`Missing env payload in ${args['telegram-payload-env']}`);
+    const p = JSON.parse(rawJson) as {
+      channelId?: string;
+      telegramTopicId?: number | string;
+      topic?: string;
+      script?: string;
+      youtube?: string;
+      input?: { mode?: string; text?: string };
+      options?: {
+        videoType?: string;
+        videoFormat?: string;
+        targetDurationSec?: number | string;
+        fps?: number | string;
+        language?: string;
+        ttsProvider?: string;
+        ttsVoice?: string;
+        presentationStyle?: string;
+        tonePreset?: string;
+        customPrompt?: string;
+        allowOpenMedia?: boolean | string;
+      };
+    };
+
+    if (p.channelId) args.channel = String(p.channelId);
+    if (p.telegramTopicId) args['telegram-topic'] = String(p.telegramTopicId);
+
+    const inputText = (p.input?.text || '').trim();
+    const inputMode = (p.input?.mode || '').toLowerCase();
+    if (p.topic) args.topic = p.topic;
+    else if (p.script) args.script = p.script;
+    else if (p.youtube) args.youtube = p.youtube;
+    else if (inputText) {
+      if (inputMode === 'youtube') args.youtube = inputText;
+      else if (inputMode === 'script') args.script = inputText;
+      else args.topic = inputText;
+    }
+
+    const opt = p.options ?? {};
+    if (opt.videoType) args['video-type'] = String(opt.videoType);
+    if (opt.videoFormat) args.format = String(opt.videoFormat);
+    if (opt.targetDurationSec !== undefined) args.duration = String(opt.targetDurationSec);
+    if (opt.fps !== undefined) args.fps = String(opt.fps);
+    if (opt.language) args.language = String(opt.language);
+    if (opt.ttsProvider) args['tts-provider'] = String(opt.ttsProvider);
+    if (opt.ttsVoice) args.voice = String(opt.ttsVoice);
+    if (opt.presentationStyle) args.style = String(opt.presentationStyle);
+    if (opt.tonePreset) args.tone = String(opt.tonePreset);
+    if (opt.customPrompt) args['custom-prompt'] = String(opt.customPrompt);
+    if (opt.allowOpenMedia !== undefined) args['open-media'] = String(opt.allowOpenMedia);
+  }
+
   // On-demand single channel run (by --channel <id> OR --telegram-topic <threadId>)
   let channel: ChannelConfig | null = null;
   if (typeof args.channel === 'string') {

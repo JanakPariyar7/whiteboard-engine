@@ -115,22 +115,9 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           CHANNELS_SECRETS_JSON: ${{ secrets.CHANNELS_SECRETS_JSON }}
           TG_ACTION: ${{ github.event.action }}
+          TG_PAYLOAD_JSON: ${{ toJSON(github.event.client_payload) }}
           TG_CHANNEL_ID: ${{ github.event.client_payload.channelId }}
           TG_TOPIC_ID: ${{ github.event.client_payload.telegramTopicId }}
-          TG_TOPIC: ${{ github.event.client_payload.topic }}
-          TG_SCRIPT: ${{ github.event.client_payload.script }}
-          TG_YOUTUBE: ${{ github.event.client_payload.youtube }}
-          TG_VIDEO_TYPE: ${{ github.event.client_payload.videoType }}
-          TG_VIDEO_FORMAT: ${{ github.event.client_payload.videoFormat }}
-          TG_DURATION: ${{ github.event.client_payload.targetDurationSec }}
-          TG_FPS: ${{ github.event.client_payload.fps }}
-          TG_LANGUAGE: ${{ github.event.client_payload.language }}
-          TG_TTS_PROVIDER: ${{ github.event.client_payload.ttsProvider }}
-          TG_VOICE: ${{ github.event.client_payload.ttsVoice }}
-          TG_STYLE: ${{ github.event.client_payload.presentationStyle }}
-          TG_TONE: ${{ github.event.client_payload.tonePreset }}
-          TG_CUSTOM_PROMPT: ${{ github.event.client_payload.customPrompt }}
-          TG_OPEN_MEDIA: ${{ github.event.client_payload.allowOpenMedia }}
           TG_JOB_ID: ${{ github.event.client_payload.jobId }}
           TG_TARGETS: ${{ github.event.client_payload.targets }}
           TG_MODE: ${{ github.event.client_payload.mode }}
@@ -145,24 +132,7 @@ jobs:
             if [ -n "$TG_TOPIC_ID" ]; then TOGGLE_ARGS+=(--telegram-topic "$TG_TOPIC_ID"); fi
             npm run auto -- "${TOGGLE_ARGS[@]}"
           elif [ "$TG_ACTION" = "telegram_generate" ]; then
-            ARGS=(--telegram-source)
-            if [ -n "$TG_CHANNEL_ID" ]; then ARGS+=(--channel "$TG_CHANNEL_ID"); fi
-            if [ -n "$TG_TOPIC_ID" ]; then ARGS+=(--telegram-topic "$TG_TOPIC_ID"); fi
-            if [ -n "$TG_TOPIC" ]; then ARGS+=(--topic "$TG_TOPIC"); fi
-            if [ -n "$TG_SCRIPT" ]; then ARGS+=(--script "$TG_SCRIPT"); fi
-            if [ -n "$TG_YOUTUBE" ]; then ARGS+=(--youtube "$TG_YOUTUBE"); fi
-            if [ -n "$TG_VIDEO_TYPE" ]; then ARGS+=(--video-type "$TG_VIDEO_TYPE"); fi
-            if [ -n "$TG_VIDEO_FORMAT" ]; then ARGS+=(--format "$TG_VIDEO_FORMAT"); fi
-            if [ -n "$TG_DURATION" ]; then ARGS+=(--duration "$TG_DURATION"); fi
-            if [ -n "$TG_FPS" ]; then ARGS+=(--fps "$TG_FPS"); fi
-            if [ -n "$TG_LANGUAGE" ]; then ARGS+=(--language "$TG_LANGUAGE"); fi
-            if [ -n "$TG_TTS_PROVIDER" ]; then ARGS+=(--tts-provider "$TG_TTS_PROVIDER"); fi
-            if [ -n "$TG_VOICE" ]; then ARGS+=(--voice "$TG_VOICE"); fi
-            if [ -n "$TG_STYLE" ]; then ARGS+=(--style "$TG_STYLE"); fi
-            if [ -n "$TG_TONE" ]; then ARGS+=(--tone "$TG_TONE"); fi
-            if [ -n "$TG_CUSTOM_PROMPT" ]; then ARGS+=(--custom-prompt "$TG_CUSTOM_PROMPT"); fi
-            if [ -n "$TG_OPEN_MEDIA" ]; then ARGS+=(--open-media "$TG_OPEN_MEDIA"); fi
-            npm run auto -- "${ARGS[@]}"
+            npm run auto -- --telegram-source --telegram-payload-env TG_PAYLOAD_JSON
           fi
 
       - name: Commit updated channel history & config
