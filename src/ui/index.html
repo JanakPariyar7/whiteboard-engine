@@ -1,0 +1,1645 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>whiteboard-engine Studio</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+              <rect x="3" y="4" width="22" height="17" rx="3" stroke="currentColor" stroke-width="2" />
+              <path d="M8 12.5 L12.5 9.5 L16 14 L20.5 10" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M9 24 L14 21 L19 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">whiteboard-engine</h1>
+            <p class="brand-sub">Excalidraw &amp; Excalimate Explainer Studio</p>
+          </div>
+        </div>
+
+        <div class="topbar-meta">
+          <span id="pill-llm" class="status-pill" title="Active Script Planner">LLM: checking…</span>
+          <span id="pill-tts" class="status-pill" title="Active Voiceover Synthesizer">TTS: checking…</span>
+          <button id="btn-active-job" class="job-pill hidden" type="button">
+            <span class="pulse-dot"></span>
+            <span id="btn-active-job-text">Rendering…</span>
+          </button>
+          <button id="btn-prompt-tuning" class="btn btn-ghost" type="button">🎛 Prompt Tuning</button>
+          <button id="btn-brand-kit" class="btn btn-ghost" type="button">
+            <span id="brand-kit-dot" class="brand-dot" style="background:#1971c2"></span>
+            Brand Kit &amp; Assets
+          </button>
+          <button id="btn-settings" class="btn btn-ghost" type="button">⚙ API Keys &amp; Settings</button>
+        </div>
+      </header>
+
+      <!-- LLM Not Configured Banner -->
+      <div id="llm-setup-banner" class="setup-banner hidden">
+        <div class="setup-banner-text">
+          <strong>⚠ No AI Script &amp; Design Model configured yet.</strong>
+          Add a <strong>Gemini</strong> (free tier), <strong>OpenAI</strong>, <strong>Groq</strong>, <strong>OpenRouter</strong> API key — or start local <strong>Ollama</strong> — so the system generates custom scripts, custom Excalidraw designs, and Excalimate files for any topic.
+        </div>
+        <button id="btn-banner-settings" class="btn btn-primary" type="button">⚙ Configure AI Model</button>
+      </div>
+
+      <!-- Main Workspace -->
+      <div class="workspace">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+          <section class="panel create-panel">
+            <div class="panel-header">
+              <h2>New Explainer Video</h2>
+            </div>
+            <form id="create-form" class="create-form">
+              <!-- Video Generation Type Selector -->
+              <div class="field">
+                <span class="field-label">Video Generation Type</span>
+                <div class="vtype-grid" role="radiogroup" aria-label="Video Generation Type">
+                  <button type="button" class="vtype-card active" data-video-type="whiteboard" aria-checked="true">
+                    <span class="vtype-title">✎ Whiteboard Sketch</span>
+                    <span class="vtype-sub">Excalidraw canvas &amp; SVGs</span>
+                  </button>
+                  <button type="button" class="vtype-card" data-video-type="kinetic-info" aria-checked="false">
+                    <span class="vtype-title">⚡ Big-Text Info</span>
+                    <span class="vtype-sub">Subtitles &amp; GitHub Icons</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Creation Mode Switcher -->
+              <div class="mode-switcher mode-switcher-3" role="tablist" aria-label="Creation Mode">
+                <button type="button" class="mode-btn active" data-create-mode="topic" aria-selected="true">
+                  ✎ Topic
+                </button>
+                <button type="button" class="mode-btn" data-create-mode="script" aria-selected="false">
+                  📜 My Script
+                </button>
+                <button type="button" class="mode-btn" data-create-mode="youtube" aria-selected="false">
+                  ▶ YouTube
+                </button>
+              </div>
+
+              <!-- Mode 1: Topic Prompt -->
+              <div id="mode-topic-fields" class="mode-fields">
+                <label class="field">
+                  <span class="field-label">Topic or Prompt</span>
+                  <textarea
+                    id="topic-input"
+                    rows="3"
+                    placeholder="e.g., How an Email Spam Filter Works"
+                  ></textarea>
+                </label>
+
+                <div class="preset-chips" aria-label="Example topics">
+                  <button type="button" class="chip" data-topic="How an Email Spam Filter Works">Spam Filter</button>
+                  <button type="button" class="chip" data-topic="Why Good SEO is Essential for Business Websites">Good SEO</button>
+                  <button type="button" class="chip" data-topic="The Four-Stage Wealth-Building Flywheel">Wealth Flywheel</button>
+                </div>
+              </div>
+
+              <!-- Mode 2: User-Written Script (Preserved Verbatim) -->
+              <div id="mode-script-fields" class="mode-fields hidden">
+                <label class="field">
+                  <span class="field-label">Working Title (optional)</span>
+                  <input
+                    id="script-title-input"
+                    type="text"
+                    placeholder="e.g., Why Sleep Locks In Memory"
+                  />
+                </label>
+
+                <label class="field">
+                  <div class="beat-word-meta">
+                    <span class="field-label">Your Narration Script</span>
+                    <span id="script-word-count">0 words</span>
+                  </div>
+                  <textarea
+                    id="user-script-input"
+                    rows="5"
+                    placeholder="Paste your finished narration script here. The system will design visuals and beat boundaries directly around your exact words…"
+                  ></textarea>
+                </label>
+
+                <label class="toggle-item">
+                  <input id="opt-preserve-script" type="checkbox" checked />
+                  <span>Preserve exact wording (do not rewrite script)</span>
+                </label>
+              </div>
+
+              <!-- Mode 3: YouTube Video Breakdown -->
+              <div id="mode-youtube-fields" class="mode-fields hidden">
+                <label class="field">
+                  <span class="field-label">YouTube Video URL</span>
+                  <div class="yt-url-row">
+                    <input
+                      id="yt-url-input"
+                      type="url"
+                      placeholder="https://www.youtube.com/watch?v=..."
+                    />
+                    <button id="btn-fetch-yt" type="button" class="btn btn-ghost">Fetch</button>
+                  </div>
+                </label>
+
+                <div id="yt-preview-card" class="yt-preview-card hidden">
+                  <img id="yt-preview-thumb" class="yt-preview-thumb" alt="Video thumbnail" />
+                  <div class="yt-preview-meta">
+                    <div id="yt-preview-title" class="yt-preview-title"></div>
+                    <div id="yt-preview-channel" class="yt-preview-channel"></div>
+                    <span id="yt-preview-badge" class="badge info"></span>
+                  </div>
+                </div>
+
+                <label class="field">
+                  <span class="field-label">Breakdown Focus / Angle (optional)</span>
+                  <input
+                    id="yt-focus-input"
+                    type="text"
+                    placeholder="e.g., Key lessons for founders, or leave blank"
+                  />
+                </label>
+
+                <details class="yt-manual-details">
+                  <summary>Optional: Paste transcript manually (if captions are off)</summary>
+                  <textarea
+                    id="yt-manual-transcript"
+                    rows="3"
+                    placeholder="Paste video transcript or summary notes here…"
+                  ></textarea>
+                </details>
+              </div>
+
+              <!-- Brand Kit Quick Toggle -->
+              <div class="brand-strip">
+                <label class="toggle-item">
+                  <input id="opt-use-brand-kit" type="checkbox" checked />
+                  <span>Apply Brand Kit</span>
+                </label>
+                <div class="brand-strip-right">
+                  <div id="brand-strip-swatches" class="brand-mini-swatches"></div>
+                  <button id="btn-open-brand-strip" type="button" class="link-btn">Customize</button>
+                </div>
+              </div>
+
+              <div class="options-grid">
+                <label class="field">
+                  <span class="field-label">Video Format</span>
+                  <select id="opt-format">
+                    <option value="16:9" selected>16:9 YouTube (1920×1080)</option>
+                    <option value="9:16">9:16 Reels / Shorts (1080×1920)</option>
+                    <option value="1:1">1:1 Square (1080×1080)</option>
+                    <option value="4:5">4:5 Portrait (1080×1350)</option>
+                    <option value="4:3">4:3 Classic (1440×1080)</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span class="field-label">Language</span>
+                  <select id="opt-language">
+                    <option value="en" selected>English (EN)</option>
+                    <option value="ne">नेपाली (Nepali)</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="options-grid">
+                <label class="field">
+                  <span class="field-label">Target Length</span>
+                  <select id="opt-duration">
+                    <option value="30">30 sec (Short Hook)</option>
+                    <option value="60">60 sec (1 Min Reels)</option>
+                    <option value="90" selected>90 sec (Standard)</option>
+                    <option value="120">120 sec (2 Min Explainer)</option>
+                    <option value="180">180 sec (3 Min Deep Dive)</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span class="field-label">Presentation Style</span>
+                  <select id="opt-style">
+                    <option value="auto" selected>✨ Auto — Unique</option>
+                    <option value="editorial-sketch">Editorial Sketch</option>
+                    <option value="comic-storyboard">Comic Panels</option>
+                    <option value="infographic-magazine">Vox Infographic</option>
+                    <option value="blueprint-architect">Tech Blueprint</option>
+                    <option value="chalkboard-lecture">Dark Chalkboard</option>
+                    <option value="mindmap-organic">Organic Mindmap</option>
+                  </select>
+                </label>
+              </div>
+              <div id="duration-density-hint" class="helper-hint" style="margin-top:-4px">
+                Target: 90s → ~15 continuous visual beats (~210 words)
+              </div>
+
+              <div class="voice-picker-row">
+                <label class="field">
+                  <span class="field-label">Narrator Voice</span>
+                  <select id="opt-voice">
+                    <option value="">Default (Configured)</option>
+                  </select>
+                </label>
+                <button id="btn-test-voice" type="button" class="btn btn-ghost" title="Play spoken voice preview">
+                  🔊 Test
+                </button>
+              </div>
+
+              <div class="options-grid">
+                <label class="field">
+                  <span class="field-label">Frame Rate</span>
+                  <select id="opt-fps">
+                    <option value="15">15 fps (Fast)</option>
+                    <option value="24">24 fps (Cinema)</option>
+                    <option value="30" selected>30 fps (Standard)</option>
+                    <option value="60">60 fps (Smooth)</option>
+                  </select>
+                </label>
+
+                <div class="toggle-group">
+                  <label class="toggle-item">
+                    <input id="opt-cursor" type="checkbox" checked />
+                    <span>Pen &amp; Hand Cursor</span>
+                  </label>
+                  <label class="toggle-item" title="Auto-craft &amp; reuse bespoke hand-drawn SVGs and 3-frame animated stickers from the script">
+                    <input id="opt-dynamic-assets" type="checkbox" checked />
+                    <span>✨ Dynamic SVG Assets</span>
+                  </label>
+                  <label class="toggle-item">
+                    <input id="opt-keep-frames" type="checkbox" />
+                    <span>Keep PNG Frames</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="create-actions">
+                <button id="btn-plan-only" type="button" class="btn btn-secondary">
+                  1. Plan Draft
+                </button>
+                <button id="btn-generate-full" type="submit" class="btn btn-primary">
+                  ▶ Generate Video
+                </button>
+              </div>
+              <p class="helper-hint">
+                Tip: Click <strong>Plan Storyboard</strong> first to review &amp; edit beats in 2s before rendering frames.
+              </p>
+            </form>
+          </section>
+
+          <section class="panel library-panel">
+            <div class="panel-header">
+              <h2>Projects</h2>
+              <button id="btn-refresh-projects" class="btn-icon" type="button" title="Refresh projects">↻</button>
+            </div>
+            <div id="project-list" class="project-list">
+              <div class="empty-mini">Loading projects…</div>
+            </div>
+          </section>
+        </aside>
+
+        <!-- Right Main Stage -->
+        <main class="stage">
+          <!-- Stage Header & Tabs -->
+          <div class="stage-bar">
+            <div class="stage-title-wrap">
+              <h2 id="stage-project-title">Select or Create a Project</h2>
+              <div id="stage-project-badges" class="badge-row"></div>
+            </div>
+
+            <nav class="tabs" role="tablist">
+              <button class="tab active" data-tab="storyboard" role="tab" aria-selected="true">
+                Storyboard &amp; Canvas
+              </button>
+              <button class="tab" data-tab="player" role="tab" aria-selected="false">
+                Video &amp; Audio
+              </button>
+              <button class="tab" data-tab="asset-lab" role="tab" aria-selected="false">
+                ✨ Asset Lab
+              </button>
+              <button class="tab" data-tab="batch" role="tab" aria-selected="false">
+                📦 Batch Excel
+              </button>
+              <button class="tab" data-tab="publish" role="tab" aria-selected="false">
+                🚀 Publish &amp; Schedule
+              </button>
+              <button class="tab" data-tab="channels" role="tab" aria-selected="false">
+                📡 Channels
+              </button>
+              <button class="tab" data-tab="pipeline" role="tab" aria-selected="false">
+                Pipeline &amp; Logs
+              </button>
+            </nav>
+          </div>
+
+          <!-- Tab 1: Storyboard Editor & Live Whiteboard Map -->
+          <section id="tab-storyboard" class="tab-pane active">
+            <div id="storyboard-empty" class="empty-state">
+              <div class="empty-illustration">✎</div>
+              <h3>No storyboard loaded</h3>
+              <p>Enter any topic on the left and click <strong>Plan Storyboard</strong> or pick an existing project.</p>
+            </div>
+
+            <div id="storyboard-content" class="storyboard-layout hidden">
+              <!-- Pass-0 Viral Content Brief & Major Takeaways Inspector -->
+              <details id="viral-brief-card" class="viral-brief-card hidden" open>
+                <summary class="viral-brief-summary">
+                  <span>🧠 Viral Content Analysis &amp; Major Takeaways</span>
+                  <span id="viral-brief-badge" class="badge info"></span>
+                </summary>
+                <div id="viral-brief-body" class="viral-brief-body"></div>
+              </details>
+
+              <!-- Visual Serpentine Canvas Preview -->
+              <div class="canvas-card">
+                <div class="canvas-toolbar">
+                  <div>
+                    <span id="canvas-toolbar-title" class="toolbar-title">Whiteboard Spatial Map</span>
+                    <span id="canvas-toolbar-sub" class="toolbar-sub">Click any node to jump to its beat editor</span>
+                  </div>
+                  <div class="canvas-stats" id="canvas-stats"></div>
+                </div>
+                <div id="canvas-preview-wrap" class="canvas-preview-wrap">
+                  <svg id="canvas-preview-svg" class="canvas-svg" viewBox="0 0 2400 1200"></svg>
+                  <div id="kinetic-preview-grid" class="kinetic-preview-grid hidden"></div>
+                </div>
+              </div>
+
+              <!-- Storyboard Metadata & Actions -->
+              <div class="editor-toolbar">
+                <div class="editor-title-group">
+                  <label class="inline-label" for="edit-project-title">Whiteboard Title</label>
+                  <input id="edit-project-title" type="text" class="title-input" />
+                </div>
+                <div class="editor-cta-group">
+                  <button id="btn-add-beat" class="btn btn-ghost" type="button">+ Add Beat</button>
+                  <button id="btn-save-storyboard" class="btn btn-secondary" type="button">Save &amp; Re-layout</button>
+                  <button id="btn-compile-excalimate" class="btn btn-secondary" type="button" title="Generate voiceover.mp3 + project.excalimate.json with embedded audio">
+                    ✦ Build Excalimate (.json)
+                  </button>
+                  <button id="btn-render-storyboard" class="btn btn-primary" type="button">▶ Render Video</button>
+                </div>
+              </div>
+
+              <!-- Beat Cards List -->
+              <div id="beat-editor-list" class="beat-editor-list"></div>
+            </div>
+          </section>
+
+          <!-- Tab 2: Video & Audio Player -->
+          <section id="tab-player" class="tab-pane">
+            <div id="player-empty" class="empty-state">
+              <div class="empty-illustration">▶</div>
+              <h3>Video not rendered yet</h3>
+              <p>Click <strong>Render Video</strong> from the Storyboard tab or generate a new project to watch it here.</p>
+            </div>
+
+            <div id="player-content" class="player-layout hidden">
+              <div class="video-column">
+                <div class="video-frame">
+                  <video id="video-player" controls playsinline preload="metadata"></video>
+                </div>
+
+                <div class="media-bar">
+                  <div class="audio-box">
+                    <span class="field-label">Voiceover Track (voiceover.mp3)</span>
+                    <audio id="audio-player" controls preload="metadata"></audio>
+                  </div>
+                  <div class="download-box">
+                    <span class="field-label">Artifacts &amp; Publishing</span>
+                    <div id="download-links" class="download-links"></div>
+                    <button id="btn-jump-publish" type="button" class="btn btn-primary" style="margin-top:8px;align-self:flex-start">
+                      🚀 Publish / Schedule This Video
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="chapters-column">
+                <div class="chapters-header">
+                  <h3>Beat Chapters</h3>
+                  <span class="toolbar-sub">Click a beat to seek</span>
+                </div>
+                <div id="chapter-list" class="chapter-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tab 2.5: Dynamic Vector & Animated Asset Sub-Engine (Asset Lab) -->
+          <section id="tab-asset-lab" class="tab-pane">
+            <div class="asset-lab-layout">
+              <div class="publish-conn-bar">
+                <div id="asset-lab-stats" class="publish-conn-pills">
+                  <span class="status-pill active-cloud">✨ Dynamic Vector Asset Sub-Engine</span>
+                  <span id="al-stat-count" class="status-pill">0 stored assets</span>
+                  <span id="al-stat-reuses" class="status-pill">0 total uses</span>
+                </div>
+                <div class="asset-theme-preview-bar" title="Preview how stored SVGs automatically re-theme for any video">
+                  <span class="toolbar-sub">Preview Ink:</span>
+                  <button type="button" class="al-theme-btn active" data-al-theme="blue" title="Editorial Blue">Blue</button>
+                  <button type="button" class="al-theme-btn" data-al-theme="emerald" title="Emerald Green">Green</button>
+                  <button type="button" class="al-theme-btn" data-al-theme="crimson" title="Crimson Red">Red</button>
+                  <button type="button" class="al-theme-btn" data-al-theme="amber" title="Warm Amber">Amber</button>
+                  <button type="button" class="al-theme-btn" data-al-theme="chalkboard" title="Dark Chalkboard">Chalkboard</button>
+                </div>
+              </div>
+
+              <div class="asset-lab-grid">
+                <!-- Left: Asset Generator Sub-Engine -->
+                <div class="publish-card">
+                  <div class="publish-card-head">
+                    <div>
+                      <h3>Dynamic Asset Generator</h3>
+                      <p class="toolbar-sub">Crafts hand-drawn SVGs &amp; 3-frame animated stickers stored in <code>output/_asset_library/</code> for reuse across all videos.</p>
+                    </div>
+                  </div>
+
+                  <div class="mode-switcher" role="tablist" aria-label="Asset Generator Mode">
+                    <button type="button" class="mode-btn al-mode-btn active" data-al-mode="script">
+                      📜 From Video Script
+                    </button>
+                    <button type="button" class="mode-btn al-mode-btn" data-al-mode="single">
+                      🎨 Single SVG / Animated
+                    </button>
+                  </div>
+
+                  <!-- Mode A: Generate from Script / Project -->
+                  <form id="al-script-form" class="create-form">
+                    <label class="field">
+                      <span class="field-label">Use Existing Project Script (optional)</span>
+                      <select id="al-project-select">
+                        <option value="">— Paste custom script below —</option>
+                      </select>
+                    </label>
+
+                    <label class="field" id="al-raw-script-wrap">
+                      <span class="field-label">Or Paste Video Script / Narration</span>
+                      <textarea id="al-raw-script" rows="5" placeholder="Paste any narration or topic notes… The sub-engine extracts key visual objects, reuses matching library assets, and draws new hand-drawn SVGs + animated flipbooks!"></textarea>
+                    </label>
+
+                    <div class="settings-two-col">
+                      <label class="field">
+                        <span class="field-label">Target Assets</span>
+                        <select id="al-max-assets">
+                          <option value="2">2 assets</option>
+                          <option value="3">3 assets</option>
+                          <option value="4" selected>4 assets (Recommended)</option>
+                          <option value="5">5 assets</option>
+                          <option value="6">6 assets</option>
+                        </select>
+                      </label>
+                      <label class="toggle-item" style="align-self:end;padding-bottom:6px">
+                        <input id="al-apply-project" type="checkbox" checked />
+                        <span>Apply directly to selected project</span>
+                      </label>
+                    </div>
+
+                    <button id="btn-al-gen-script" type="submit" class="btn btn-primary" style="width:100%">
+                      ✨ Extract &amp; Generate Assets from Script
+                    </button>
+                  </form>
+
+                  <!-- Mode B: Generate Single Custom Asset -->
+                  <form id="al-single-form" class="create-form hidden">
+                    <label class="field">
+                      <span class="field-label">What Should the Sub-Engine Draw?</span>
+                      <input id="al-concept" type="text" placeholder="e.g., Steaming Nepali Chiya Cup, Himalayan Server Rack, Spinning Gear…" />
+                    </label>
+
+                    <label class="field">
+                      <span class="field-label">Style / Visual Context (optional)</span>
+                      <input id="al-context" type="text" placeholder="e.g., Warm traditional clay cup with rising aroma swirls" />
+                    </label>
+
+                    <div class="settings-two-col">
+                      <label class="field">
+                        <span class="field-label">Asset Type</span>
+                        <select id="al-animated">
+                          <option value="false">Static Sketch SVG</option>
+                          <option value="true" selected>Animated Flipbook SVG (3-Frame GIF-style)</option>
+                        </select>
+                      </label>
+                      <label class="field">
+                        <span class="field-label">Motion Preset</span>
+                        <select id="al-motion">
+                          <option value="float" selected>Float (Gentle Bob)</option>
+                          <option value="pulse">Pulse (Breathing Pop)</option>
+                          <option value="wiggle">Wiggle (Sketch Rock)</option>
+                          <option value="bounce">Bounce (Energetic)</option>
+                          <option value="spin">Spin (Continuous)</option>
+                          <option value="none">None (Static)</option>
+                        </select>
+                      </label>
+                    </div>
+
+                    <label class="toggle-item">
+                      <input id="al-force-new" type="checkbox" checked />
+                      <span>Always draw fresh variation (skip library reuse match)</span>
+                    </label>
+
+                    <button id="btn-al-gen-single" type="submit" class="btn btn-primary" style="width:100%">
+                      🎨 Draw &amp; Save Vector Asset
+                    </button>
+                  </form>
+
+                  <div id="al-last-run-summary" class="al-run-summary hidden"></div>
+                </div>
+
+                <!-- Right: Reusable System Asset Library -->
+                <div class="publish-card">
+                  <div class="publish-card-head">
+                    <div>
+                      <h3>Reusable System Asset Library</h3>
+                      <p class="toolbar-sub">Automatically reused in future videos &amp; selectable in every beat editor.</p>
+                    </div>
+                    <button id="btn-al-refresh" type="button" class="btn-icon" title="Refresh asset library">↻</button>
+                  </div>
+
+                  <div class="al-filter-bar">
+                    <input id="al-search" type="search" placeholder="Search assets by name or tag…" />
+                    <select id="al-category-filter">
+                      <option value="">All categories</option>
+                    </select>
+                  </div>
+
+                  <div id="al-library-grid" class="al-library-grid">
+                    <div class="empty-mini">No custom SVG assets yet. Generate from a video script or draw one on the left!</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Open-Source Free Media Finder & GitHub Graph Studio (Apache ECharts + Rough.js) -->
+              <div class="publish-grid" style="margin-top:16px">
+                <div class="publish-card">
+                  <div class="publish-card-head">
+                    <div>
+                      <h3>🌐 Free Open-Source Media Finder</h3>
+                      <p class="toolbar-sub">Search free CC photos (Openverse / Wikimedia), short looping video B-roll, &amp; 1,000+ GitHub unDraw SVGs — zero API key required.</p>
+                    </div>
+                  </div>
+                  <form id="om-search-form" class="al-filter-bar" style="margin-bottom:12px">
+                    <input id="om-query" type="search" placeholder="e.g., Himalayas sunrise, ocean waves, data analytics, coffee…" value="mountain sunrise" />
+                    <select id="om-kind" style="max-width:165px">
+                      <option value="all" selected>All Open Media</option>
+                      <option value="image">📷 Photos (CC)</option>
+                      <option value="video">🎬 Short Videos</option>
+                      <option value="undraw">🎨 GitHub unDraw</option>
+                    </select>
+                    <button id="btn-om-search" type="submit" class="btn btn-primary">Search</button>
+                  </form>
+                  <div id="om-results-grid" class="open-media-grid">
+                    <div class="empty-mini">Search any subject above to browse free open-source photos, short videos &amp; GitHub unDraw scenes. The AI Visual Director also picks from these automatically!</div>
+                  </div>
+                </div>
+
+                <div class="publish-card">
+                  <div class="publish-card-head">
+                    <div>
+                      <h3>📊 GitHub Graph Studio (Apache ECharts + Rough.js)</h3>
+                      <p class="toolbar-sub">Test interactive &amp; hand-sketched charts used automatically on data/stat beats in both Kinetic Info &amp; Whiteboard videos.</p>
+                    </div>
+                  </div>
+                  <form id="graph-preview-form" class="create-form">
+                    <div class="settings-two-col">
+                      <label class="field">
+                        <span class="field-label">Chart Library &amp; Type</span>
+                        <select id="gp-type">
+                          <option value="bar" selected>Apache ECharts — Vertical Bars</option>
+                          <option value="rough-bar">Rough.js — Hand-Sketched Bars</option>
+                          <option value="horizontal-bar">Apache ECharts — Ranking Bars</option>
+                          <option value="area">Apache ECharts — Growth Area Curve</option>
+                          <option value="line">Apache ECharts — Trend Line</option>
+                          <option value="donut">Apache ECharts — Donut Share</option>
+                          <option value="radar">Apache ECharts — Radar / Spider</option>
+                          <option value="gauge">Apache ECharts — Impact Gauge</option>
+                          <option value="funnel">Apache ECharts — Conversion Funnel</option>
+                        </select>
+                      </label>
+                      <label class="field">
+                        <span class="field-label">Theme &amp; Unit</span>
+                        <div style="display:flex;gap:6px">
+                          <select id="gp-theme" style="flex:1">
+                            <option value="dark" selected>Dark Kinetic</option>
+                            <option value="light">Light Whiteboard</option>
+                          </select>
+                          <input id="gp-unit" type="text" value="%" placeholder="Unit" style="width:68px" />
+                        </div>
+                      </label>
+                    </div>
+                    <label class="field">
+                      <span class="field-label">Chart Title</span>
+                      <input id="gp-title" type="text" value="Focus Retention by Habit" />
+                    </label>
+                    <label class="field">
+                      <span class="field-label">Data Points (one per line: Label: Number)</span>
+                      <textarea id="gp-data" rows="3">No Phone: 88
+90-Min Block: 76
+Batch Email: 64
+Multitask: 24</textarea>
+                    </label>
+                    <button id="btn-gp-render" type="submit" class="btn btn-secondary" style="width:100%">
+                      📊 Render Live Graph SVG
+                    </button>
+                  </form>
+                  <div id="gp-preview-stage" class="graph-preview-stage">
+                    <div class="empty-mini">Click “Render Live Graph SVG” to preview Apache ECharts / Rough.js output.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tab 2.75: Excel Batch Video Processor -->
+          <section id="tab-batch" class="tab-pane">
+            <div class="batch-layout">
+              <div class="publish-conn-bar">
+                <div class="publish-conn-pills">
+                  <span class="status-pill active-cloud">📦 Excel Batch Video Engine</span>
+                  <span id="batch-stat-active" class="status-pill">Idle</span>
+                  <span id="batch-stat-total" class="status-pill">0 batch runs</span>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <a href="/api/batch/template" class="btn btn-secondary" download="whiteboard_batch_template.xlsx">
+                    ⬇ Download Excel Template (.xlsx)
+                  </a>
+                </div>
+              </div>
+
+              <!-- Upload & Preview Card -->
+              <div class="publish-card">
+                <div class="publish-card-head">
+                  <div>
+                    <h3>1. Upload Excel (.xlsx / .xls) or CSV Sheet</h3>
+                    <p class="toolbar-sub">
+                      Works with a minimal single-column sheet (<code>topic</code> only, <code>script</code> only, or <code>youtube_url</code> only) OR mix all 3 modes in one spreadsheet with per-row format, language, duration, style, voice, Brand Kit &amp; dynamic SVG assets.
+                    </p>
+                  </div>
+                </div>
+
+                <div id="batch-dropzone" class="batch-dropzone">
+                  <input id="batch-file-input" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
+                  <div class="batch-drop-icon">📊</div>
+                  <div class="batch-drop-text">
+                    <strong>Drop your Excel (.xlsx / .xls / .csv) file here</strong> or
+                    <button id="btn-batch-browse" type="button" class="link-btn">browse from computer</button>
+                  </div>
+                  <div class="toolbar-sub">
+                    All quality columns optional with smart defaults • Download the template above for ready-made Topic, Script &amp; YouTube examples
+                  </div>
+                </div>
+
+                <!-- Parsed Preview Panel -->
+                <div id="batch-preview-wrap" class="batch-preview-wrap hidden">
+                  <div class="batch-preview-head">
+                    <div>
+                      <strong id="batch-preview-title">Parsed Spreadsheet</strong>
+                      <span id="batch-preview-counts" class="toolbar-sub" style="margin-left:8px"></span>
+                    </div>
+                    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+                      <label class="toggle-item" style="font-size:12px">
+                        <input id="batch-override-plan-only" type="checkbox" />
+                        <span>Plan storyboards only (skip MP4 render)</span>
+                      </label>
+                      <button id="btn-batch-clear-preview" type="button" class="btn btn-ghost">✕ Clear</button>
+                    </div>
+                  </div>
+
+                  <div class="batch-table-scroll">
+                    <table class="batch-table">
+                      <thead>
+                        <tr>
+                          <th style="width:32px"><input id="batch-select-all" type="checkbox" checked title="Select all valid rows" /></th>
+                          <th style="width:52px">Row</th>
+                          <th style="width:92px">Mode</th>
+                          <th>Title / Source</th>
+                          <th>Video Settings</th>
+                          <th style="width:120px">Output</th>
+                        </tr>
+                      </thead>
+                      <tbody id="batch-preview-tbody"></tbody>
+                    </table>
+                  </div>
+
+                  <div class="batch-launch-bar">
+                    <input id="batch-run-name" type="text" placeholder="Optional batch name (e.g., Week 1 Shorts Batch)…" style="max-width:340px" />
+                    <button id="btn-batch-start" type="button" class="btn btn-primary">
+                      🚀 Start Batch Processing
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Batch Runs & History -->
+              <div class="publish-card">
+                <div class="publish-card-head">
+                  <div>
+                    <h3>2. Batch Runs &amp; Live Row Monitor</h3>
+                    <p class="toolbar-sub">Each row runs sequentially as a full Pipeline job — click <strong>📡 Live Logs</strong> on any running row to watch real-time stages &amp; frame FPS, or open finished videos immediately.</p>
+                  </div>
+                  <button id="btn-batch-refresh" type="button" class="btn-icon" title="Refresh batch runs">↻</button>
+                </div>
+                <div id="batch-runs-list" class="batch-runs-list">
+                  <div class="empty-mini">No batch runs yet. Upload an Excel or CSV file above to process multiple videos automatically.</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tab 3: Publish & Schedule (Hybrid Social Distribution) -->
+          <section id="tab-publish" class="tab-pane">
+            <div class="publish-layout">
+              <!-- Connections Status Strip -->
+              <div class="publish-conn-bar">
+                <div id="publish-conn-pills" class="publish-conn-pills">
+                  <span class="status-pill">Checking social connectors…</span>
+                </div>
+                <button id="btn-open-social-conn" type="button" class="btn btn-secondary">
+                  ⚙ Connect Social Accounts
+                </button>
+              </div>
+
+              <div class="publish-grid">
+                <!-- Left: Composer -->
+                <div class="publish-card">
+                  <div class="publish-card-head">
+                    <div>
+                      <h3>Publish Composer</h3>
+                      <p id="pub-selected-project" class="toolbar-sub">Select a rendered project on the left to publish.</p>
+                    </div>
+                    <button id="btn-gen-caption" type="button" class="btn btn-secondary">
+                      ✨ Auto-Generate Caption
+                    </button>
+                  </div>
+
+                  <form id="publish-form" class="create-form">
+                    <div class="field">
+                      <span class="field-label">Target Platforms</span>
+                      <div id="pub-platform-grid" class="pub-platform-grid"></div>
+                    </div>
+
+                    <label class="field">
+                      <span class="field-label">Post / Video Title (YouTube &amp; LinkedIn)</span>
+                      <input id="pub-title" type="text" placeholder="Enter punchy title…" required />
+                    </label>
+
+                    <label class="field">
+                      <span class="field-label">Social Caption (Instagram Reels, TikTok, Facebook, X)</span>
+                      <textarea id="pub-caption" rows="4" placeholder="Write or click Auto-Generate Caption…"></textarea>
+                    </label>
+
+                    <details class="yt-manual-details">
+                      <summary>YouTube Description &amp; Beat Chapters (optional)</summary>
+                      <textarea id="pub-description" rows="4" placeholder="Full description with chapters…"></textarea>
+                    </details>
+
+                    <div class="settings-two-col">
+                      <label class="field">
+                        <span class="field-label">Hashtags (space separated)</span>
+                        <input id="pub-hashtags" type="text" placeholder="#WhiteboardExplainer #Shorts" />
+                      </label>
+                      <label class="field">
+                        <span class="field-label">Visibility (YouTube)</span>
+                        <select id="pub-visibility">
+                          <option value="public" selected>Public</option>
+                          <option value="unlisted">Unlisted</option>
+                          <option value="private">Private</option>
+                        </select>
+                      </label>
+                    </div>
+
+                    <div class="pub-schedule-box">
+                      <div class="mode-switcher" role="tablist" aria-label="Publish Timing">
+                        <button type="button" class="mode-btn pub-mode-btn active" data-pub-mode="now">
+                          ⚡ Publish Now
+                        </button>
+                        <button type="button" class="mode-btn pub-mode-btn" data-pub-mode="scheduled">
+                          🗓 Schedule Custom Time
+                        </button>
+                      </div>
+                      <div id="pub-schedule-picker-wrap" class="hidden" style="margin-top:8px">
+                        <label class="field">
+                          <span class="field-label">Schedule Date &amp; Local Time</span>
+                          <input id="pub-schedule-datetime" type="datetime-local" />
+                        </label>
+                        <p class="helper-hint">
+                          YouTube Direct &amp; Ayrshare schedule natively in the cloud (publishes even if your PC is off). Local webhooks &amp; direct IG fire automatically while Studio UI is running.
+                        </p>
+                      </div>
+                    </div>
+
+                    <button id="btn-submit-publish" type="submit" class="btn btn-primary" style="width:100%">
+                      🚀 Publish Now
+                    </button>
+                  </form>
+                </div>
+
+                <!-- Right: Queue & History -->
+                <div class="publish-card">
+                  <div class="publish-card-head">
+                    <div>
+                      <h3>Scheduled Queue &amp; History</h3>
+                      <p class="toolbar-sub">Auto-checks every 15s while Studio is open</p>
+                    </div>
+                    <button id="btn-refresh-queue" type="button" class="btn-icon" title="Refresh queue">↻</button>
+                  </div>
+                  <div id="pub-queue-list" class="pub-queue-list">
+                    <div class="empty-mini">No scheduled or published posts yet.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tab 3.5: Multi-Channel Autonomous Network (GitHub Actions + Telegram + Feeds) -->
+          <section id="tab-channels" class="tab-pane">
+            <div class="publish-layout">
+              <div class="publish-conn-bar">
+                <div id="channels-status-pills" class="publish-conn-pills">
+                  <span class="status-pill active-cloud">📡 Multi-Channel Network ($0 GitHub Actions + Telegram)</span>
+                  <span id="ch-llm-chain-pill" class="status-pill">LLM Chain: loading…</span>
+                  <span id="ch-tg-pill" class="status-pill">Telegram: checking…</span>
+                </div>
+                <button id="btn-ch-refresh" type="button" class="btn btn-secondary">↻ Refresh Channels</button>
+              </div>
+
+              <div class="publish-grid">
+                <!-- Left: Create / Edit Niche Channel -->
+                <div class="publish-card">
+                  <div class="publish-card-head">
+                    <div>
+                      <h3>Create / Edit Niche Channel</h3>
+                      <p class="toolbar-sub">Saved to <code>channels/&lt;id&gt;/channel.json</code> (zero secrets stored — safe for public GitHub repo!).</p>
+                    </div>
+                    <button id="btn-ch-reset" type="button" class="btn btn-ghost">＋ New</button>
+                  </div>
+
+                  <form id="channel-form" class="create-form">
+                    <div class="settings-two-col">
+                      <label class="field">
+                        <span class="field-label">Channel ID (kebab-case)</span>
+                        <input id="ch-id" type="text" placeholder="nepal-news-pulse" required />
+                      </label>
+                      <label class="field">
+                        <span class="field-label">Display Name</span>
+                        <input id="ch-name" type="text" placeholder="Nepal News Pulse" required />
+                      </label>
+                    </div>
+
+                    <div class="settings-two-col">
+                      <label class="field">
+                        <span class="field-label">Niche / Tagline</span>
+                        <input id="ch-niche" type="text" placeholder="Nepali Tech &amp; Daily News" />
+                      </label>
+                      <label class="field">
+                        <span class="field-label">Telegram Forum Topic ID (optional)</span>
+                        <input id="ch-tg-topic" type="number" placeholder="Run /topicid in group" />
+                      </label>
+                    </div>
+
+                    <div class="settings-two-col">
+                      <label class="field">
+                        <span class="field-label">Autonomy Mode (Toggleable)</span>
+                        <select id="ch-mode">
+                          <option value="approval" selected>✋ 1-Tap Telegram Approval</option>
+                          <option value="autopilot">🤖 Full Autopilot (Auto-Publish)</option>
+                        </select>
+                      </label>
+                      <label class="field">
+                        <span class="field-label">Video Type &amp; Format</span>
+                        <div style="display:flex;gap:6px">
+                          <select id="ch-vtype" style="flex:1">
+                            <option value="kinetic-info" selected>⚡ Kinetic Info</option>
+                            <option value="whiteboard">✏️ Whiteboard</option>
+                          </select>
+                          <select id="ch-vformat" style="width:92px">
+                            <option value="9:16" selected>9:16</option>
+                            <option value="16:9">16:9</option>
+                            <option value="1:1">1:1</option>
+                            <option value="4:5">4:5</option>
+                          </select>
+                        </div>
+                      </label>
+                    </div>
+
+                    <div class="settings-two-col">
+                      <label class="field">
+                        <span class="field-label">Language &amp; Duration</span>
+                        <div style="display:flex;gap:6px">
+                          <select id="ch-lang" style="flex:1">
+                            <option value="en">English (EN)</option>
+                            <option value="ne">नेपाली (NE)</option>
+                          </select>
+                          <input id="ch-dur" type="number" value="60" min="20" max="180" style="width:74px" title="Target seconds" />
+                        </div>
+                      </label>
+                      <label class="field">
+                        <span class="field-label">Narrator Voice (TTS)</span>
+                        <input id="ch-voice" type="text" placeholder="piper-kala or en-US-AndrewNeural" />
+                      </label>
+                    </div>
+
+                    <label class="field">
+                      <span class="field-label">Hugging Face / Custom News GET API URL (optional)</span>
+                      <input id="ch-api-url" type="url" placeholder="https://your-space.hf.space/api/news" />
+                    </label>
+                    <div class="settings-two-col">
+                      <label class="field">
+                        <span class="field-label">JSON Array Path (blank = auto)</span>
+                        <input id="ch-api-path" type="text" placeholder="e.g., articles or data.items" />
+                      </label>
+                      <label class="field">
+                        <span class="field-label">Auth Token Env Var (optional)</span>
+                        <input id="ch-api-auth" type="text" placeholder="HF_NEWS_API_TOKEN" />
+                      </label>
+                    </div>
+
+                    <label class="field">
+                      <span class="field-label">RSS / YouTube Channel Feeds (one URL per line, optional)</span>
+                      <textarea id="ch-rss" rows="2" placeholder="https://hnrss.org/frontpage?count=8"></textarea>
+                    </label>
+
+                    <div class="settings-two-col">
+                      <label class="field">
+                        <span class="field-label">Staggered UTC Hours (comma-sep)</span>
+                        <input id="ch-hours" type="text" value="6, 14" placeholder="e.g., 3, 12" />
+                      </label>
+                      <label class="field">
+                        <span class="field-label">Max Posts / Day &amp; Accent</span>
+                        <div style="display:flex;gap:6px;align-items:center">
+                          <input id="ch-ppd" type="number" value="1" min="1" max="6" style="width:68px" />
+                          <input id="ch-accent" type="color" value="#38bdf8" style="height:36px;width:54px;padding:2px" />
+                          <label class="toggle-item" style="font-size:12px">
+                            <input id="ch-enabled" type="checkbox" checked />
+                            <span>Enabled</span>
+                          </label>
+                        </div>
+                      </label>
+                    </div>
+
+                    <div class="field">
+                      <span class="field-label">Target Platforms</span>
+                      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px">
+                        <label class="toggle-item"><input type="checkbox" class="ch-plat-cb" value="facebook" checked /><span>Facebook</span></label>
+                        <label class="toggle-item"><input type="checkbox" class="ch-plat-cb" value="instagram" checked /><span>Instagram Reels</span></label>
+                        <label class="toggle-item"><input type="checkbox" class="ch-plat-cb" value="tiktok_draft" checked /><span>TikTok Drafts</span></label>
+                        <label class="toggle-item"><input type="checkbox" class="ch-plat-cb" value="youtube" /><span>YouTube Shorts</span></label>
+                      </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width:100%">
+                      💾 Save Niche Channel Config
+                    </button>
+                  </form>
+                </div>
+
+                <!-- Right: Configured Channels Network & Live Feed Tester -->
+                <div class="publish-card">
+                  <div class="publish-card-head">
+                    <div>
+                      <h3>Active Multi-Channel Network</h3>
+                      <p class="toolbar-sub">Toggle Approval ↔ Autopilot, test Hugging Face / RSS feeds live, or trigger an immediate run.</p>
+                    </div>
+                  </div>
+                  <div id="channels-list" class="pub-queue-list">
+                    <div class="empty-mini">Loading channels…</div>
+                  </div>
+                  <div id="ch-feed-preview" class="al-run-summary hidden" style="margin-top:12px"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tab 4: Live Pipeline Monitor & Logs -->
+          <section id="tab-pipeline" class="tab-pane">
+            <div class="pipeline-card">
+              <div class="pipeline-top">
+                <div>
+                  <h3 id="job-title">No active pipeline run</h3>
+                  <p id="job-subtitle" class="toolbar-sub">Start a generation or render job to monitor live progress.</p>
+                </div>
+                <div class="pipeline-actions">
+                  <span id="job-percent-badge" class="percent-badge">0%</span>
+                  <button id="btn-cancel-job" class="btn btn-danger hidden" type="button">■ Cancel Job</button>
+                </div>
+              </div>
+
+              <div class="progress-track">
+                <div id="job-progress-fill" class="progress-fill" style="width: 0%"></div>
+              </div>
+
+              <div class="stages-grid" id="stages-grid">
+                <div class="stage-step" data-stage="1">
+                  <span class="step-num">1</span>
+                  <span class="step-label">Script Planner</span>
+                </div>
+                <div class="stage-step" data-stage="2">
+                  <span class="step-num">2</span>
+                  <span class="step-label">TTS Aligner</span>
+                </div>
+                <div class="stage-step" data-stage="3">
+                  <span class="step-num">3</span>
+                  <span class="step-label">Scene Compiler</span>
+                </div>
+                <div class="stage-step" data-stage="4">
+                  <span class="step-num">4</span>
+                  <span class="step-label">Frame Renderer</span>
+                </div>
+                <div class="stage-step" data-stage="5">
+                  <span class="step-num">5</span>
+                  <span class="step-label">FFmpeg Muxer</span>
+                </div>
+              </div>
+
+              <div class="log-panel">
+                <div class="log-header">
+                  <span>Live Engine Logs</span>
+                  <span id="job-render-metrics" class="mono-muted"></span>
+                </div>
+                <pre id="job-log-output" class="log-output">Waiting for pipeline run…</pre>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Settings / API Keys Modal -->
+    <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <h2 id="settings-title">API Keys &amp; Engine Settings</h2>
+            <p class="toolbar-sub">Saved to local <code>.env</code> and applied immediately. Leave keys blank to run 100% locally.</p>
+          </div>
+          <button id="btn-close-settings" class="btn-icon" type="button" aria-label="Close">✕</button>
+        </div>
+
+        <form id="settings-form" class="settings-form">
+          <div class="settings-section">
+            <h3>Narration Audio Model (TTS)</h3>
+            <div class="settings-two-col">
+              <label class="field">
+                <span class="field-label">TTS_PROVIDER</span>
+                <select id="set-tts-provider">
+                  <option value="auto">Auto (Local Nepali Unlimited for NE • Edge/API for EN)</option>
+                  <option value="local-nepali">🇳🇵 Local Nepali Neural (100% Free Unlimited — Eka / Piper / NGO)</option>
+                  <option value="gemini">✨ Gemini Native Expressive TTS (API Quota)</option>
+                  <option value="edge">Edge Neural TTS (Free Unlimited)</option>
+                  <option value="openai">OpenAI TTS (requires key)</option>
+                  <option value="elevenlabs">ElevenLabs (requires key)</option>
+                  <option value="local">Local Offline OS TTS</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label">LOCAL_NEPALI_VOICE (Zero Quota Limit!)</span>
+                <select id="set-local-nepali-voice"></select>
+              </label>
+            </div>
+            <div class="settings-two-col" style="margin-top:8px">
+              <label class="field">
+                <span class="field-label">EDGE_TTS_VOICE</span>
+                <select id="set-edge-voice"></select>
+              </label>
+              <label class="field">
+                <span class="field-label">GEMINI_TTS_VOICE (Optional API)</span>
+                <select id="set-gemini-voice"></select>
+              </label>
+            </div>
+            <div class="settings-two-col" style="margin-top:8px">
+              <label class="field">
+                <span class="field-label">NEPALI_CLONE_REF_WAV (Optional Eka/Chatterbox 5-10s WAV path)</span>
+                <input id="set-nepali-ref-wav" type="text" placeholder="/path/to/my_nepali_voice.wav" />
+              </label>
+              <label class="field">
+                <span class="field-label">GEMINI_TTS_MODEL</span>
+                <input id="set-gemini-tts-model" type="text" placeholder="gemini-3.1-flash-tts-preview" />
+              </label>
+            </div>
+            <label class="field" style="margin-top:6px">
+              <span class="field-label">NEPALI_CLONE_REF_TEXT (Exact transcript spoken in your reference WAV)</span>
+              <input id="set-nepali-ref-text" type="text" placeholder="Optional: exact Devanagari text spoken in the reference WAV…" />
+            </label>
+          </div>
+
+          <div class="settings-section">
+            <h3>OpenAI or OpenAI-Compatible API (Groq / OpenRouter / Ollama / LM Studio)</h3>
+            <div class="preset-chips" aria-label="API Base URL Presets">
+              <button type="button" class="chip btn-url-preset" data-url="" data-model="gpt-4o-mini">OpenAI</button>
+              <button type="button" class="chip btn-url-preset" data-url="https://api.groq.com/openai/v1" data-model="llama-3.3-70b-versatile">Groq</button>
+              <button type="button" class="chip btn-url-preset" data-url="https://openrouter.ai/api/v1" data-model="google/gemini-2.5-flash">OpenRouter</button>
+              <button type="button" class="chip btn-url-preset" data-url="http://127.0.0.1:11434/v1" data-model="llama3.2">Ollama Local</button>
+              <button type="button" class="chip btn-url-preset" data-url="http://127.0.0.1:1234/v1" data-model="local-model">LM Studio</button>
+            </div>
+            <div class="settings-row">
+              <label class="field">
+                <span class="field-label">OPENAI_API_KEY <em id="status-openai-key" class="key-badge"></em></span>
+                <input id="set-openai-key" type="password" placeholder="Enter API key (not needed for local Ollama)…" autocomplete="off" />
+              </label>
+              <button type="button" class="btn btn-ghost btn-clear-key" data-clear="OPENAI_API_KEY">Clear</button>
+            </div>
+            <label class="field">
+              <span class="field-label">OPENAI_BASE_URL (leave blank for standard OpenAI)</span>
+              <input id="set-openai-base-url" type="text" placeholder="e.g., https://api.groq.com/openai/v1 or http://127.0.0.1:11434/v1" />
+            </label>
+            <div class="settings-two-col">
+              <label class="field">
+                <span class="field-label">OPENAI_MODEL</span>
+                <input id="set-openai-model" type="text" placeholder="gpt-4o-mini" />
+              </label>
+              <label class="field">
+                <span class="field-label">OPENAI_TTS_MODEL</span>
+                <select id="set-openai-tts-model">
+                  <option value="tts-1-hd">tts-1-hd</option>
+                  <option value="gpt-4o-mini-tts">gpt-4o-mini-tts</option>
+                  <option value="tts-1">tts-1</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">
+              <span class="field-label">OPENAI_TTS_VOICE</span>
+              <select id="set-openai-voice">
+                <option value="onyx">onyx</option>
+                <option value="alloy">alloy</option>
+                <option value="echo">echo</option>
+                <option value="fable">fable</option>
+                <option value="nova">nova</option>
+                <option value="shimmer">shimmer</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="settings-section">
+            <h3>Google Gemini (Storyboard)</h3>
+            <div class="settings-row">
+              <label class="field">
+                <span class="field-label">GEMINI_API_KEY <em id="status-gemini-key" class="key-badge"></em></span>
+                <input id="set-gemini-key" type="password" placeholder="Enter new key to update…" autocomplete="off" />
+              </label>
+              <button type="button" class="btn btn-ghost btn-clear-key" data-clear="GEMINI_API_KEY">Clear</button>
+            </div>
+            <label class="field">
+              <span class="field-label">GEMINI_MODEL</span>
+              <input id="set-gemini-model" type="text" placeholder="gemini-3.5-flash-lite" />
+            </label>
+          </div>
+
+          <div class="settings-section">
+            <h3>🔄 Free LLM Fallback Cascade (Groq &amp; OpenRouter)</h3>
+            <p class="toolbar-sub" style="margin-bottom:8px">
+              If Gemini hits daily quota limits, the engine automatically cascades to <strong>Groq</strong> → <strong>OpenRouter</strong> so autonomous cron runs never stall!
+            </p>
+            <div class="settings-row">
+              <label class="field">
+                <span class="field-label">GROQ_API_KEY <em id="status-groq-key" class="key-badge"></em></span>
+                <input id="set-groq-key" type="password" placeholder="Free key from console.groq.com…" autocomplete="off" />
+              </label>
+              <button type="button" class="btn btn-ghost btn-clear-key" data-clear="GROQ_API_KEY">Clear</button>
+            </div>
+            <label class="field">
+              <span class="field-label">GROQ_MODEL</span>
+              <input id="set-groq-model" type="text" placeholder="llama-3.3-70b-versatile" />
+            </label>
+            <div class="settings-row" style="margin-top:8px">
+              <label class="field">
+                <span class="field-label">OPENROUTER_API_KEY <em id="status-openrouter-key" class="key-badge"></em></span>
+                <input id="set-openrouter-key" type="password" placeholder="Free key from openrouter.ai…" autocomplete="off" />
+              </label>
+              <button type="button" class="btn btn-ghost btn-clear-key" data-clear="OPENROUTER_API_KEY">Clear</button>
+            </div>
+            <label class="field">
+              <span class="field-label">OPENROUTER_MODEL</span>
+              <input id="set-openrouter-model" type="text" placeholder="meta-llama/llama-3.3-70b-instruct:free" />
+            </label>
+          </div>
+
+          <div class="settings-section">
+            <h3>✈️ Telegram Bot &amp; TikTok Drafts (Autonomous Network)</h3>
+            <div class="settings-row">
+              <label class="field">
+                <span class="field-label">TELEGRAM_BOT_TOKEN <em id="status-tg-token" class="key-badge"></em></span>
+                <input id="set-tg-token" type="password" placeholder="Token from @BotFather…" autocomplete="off" />
+              </label>
+              <button type="button" class="btn btn-ghost btn-clear-key" data-clear="TELEGRAM_BOT_TOKEN">Clear</button>
+            </div>
+            <div class="settings-two-col">
+              <label class="field">
+                <span class="field-label">TELEGRAM_CHAT_ID (Private Supergroup or DM ID)</span>
+                <input id="set-tg-chat-id" type="text" placeholder="-1001234567890" />
+              </label>
+              <label class="field">
+                <span class="field-label">HF_NEWS_API_TOKEN <em id="status-hf-token" class="key-badge"></em></span>
+                <input id="set-hf-token" type="password" placeholder="Optional private HF Space token…" autocomplete="off" />
+              </label>
+            </div>
+            <div class="settings-two-col" style="margin-top:8px">
+              <label class="field">
+                <span class="field-label">TIKTOK_CLIENT_KEY <em id="status-tt-key" class="key-badge"></em></span>
+                <input id="set-tt-key" type="password" placeholder="TikTok Developer Client Key…" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span class="field-label">TIKTOK_CLIENT_SECRET <em id="status-tt-secret" class="key-badge"></em></span>
+                <input id="set-tt-secret" type="password" placeholder="TikTok Client Secret…" autocomplete="off" />
+              </label>
+            </div>
+            <div class="settings-row" style="margin-top:6px">
+              <label class="field">
+                <span class="field-label">TIKTOK_REFRESH_TOKEN <em id="status-tt-refresh" class="key-badge"></em></span>
+                <input id="set-tt-refresh" type="password" placeholder="TikTok OAuth Refresh Token (auto-refreshes 24h access tokens)…" autocomplete="off" />
+              </label>
+              <button type="button" class="btn btn-ghost btn-clear-key" data-clear="TIKTOK_REFRESH_TOKEN">Clear</button>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3>ElevenLabs (Voiceover TTS)</h3>
+            <div class="settings-row">
+              <label class="field">
+                <span class="field-label">ELEVENLABS_API_KEY <em id="status-eleven-key" class="key-badge"></em></span>
+                <input id="set-eleven-key" type="password" placeholder="Enter new key to update…" autocomplete="off" />
+              </label>
+              <button type="button" class="btn btn-ghost btn-clear-key" data-clear="ELEVENLABS_API_KEY">Clear</button>
+            </div>
+            <div class="settings-two-col">
+              <label class="field">
+                <span class="field-label">ELEVENLABS_VOICE_ID</span>
+                <input id="set-eleven-voice" type="text" placeholder="21m00Tcm4TlvDq8ikWAM" />
+              </label>
+              <label class="field">
+                <span class="field-label">ELEVENLABS_MODEL_ID</span>
+                <input id="set-eleven-model" type="text" placeholder="eleven_multilingual_v2" />
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3>🌐 Optional HD Stock Media Keys (Pexels / Pixabay)</h3>
+            <p class="toolbar-sub" style="margin-bottom:8px">
+              Optional! <strong>Openverse CC Photos</strong>, <strong>Wikimedia Commons Photos &amp; Short Videos</strong>, <strong>GitHub unDraw</strong>, and <strong>Apache ECharts / Rough.js</strong> already work 100% free with zero keys.
+            </p>
+            <div class="settings-row">
+              <label class="field">
+                <span class="field-label">PEXELS_API_KEY <em id="status-pexels-key" class="key-badge"></em></span>
+                <input id="set-pexels-key" type="password" placeholder="Optional free Pexels key for 1080p B-roll…" autocomplete="off" />
+              </label>
+              <button type="button" class="btn btn-ghost btn-clear-key" data-clear="PEXELS_API_KEY">Clear</button>
+            </div>
+            <div class="settings-row">
+              <label class="field">
+                <span class="field-label">PIXABAY_API_KEY <em id="status-pixabay-key" class="key-badge"></em></span>
+                <input id="set-pixabay-key" type="password" placeholder="Optional free Pixabay key for stock videos/photos…" autocomplete="off" />
+              </label>
+              <button type="button" class="btn btn-ghost btn-clear-key" data-clear="PIXABAY_API_KEY">Clear</button>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button id="btn-cancel-settings" type="button" class="btn btn-ghost">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Connect Social Accounts Modal -->
+    <div id="social-conn-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="social-conn-title">
+      <div class="modal-card modal-card-wide">
+        <div class="modal-header">
+          <div>
+            <h2 id="social-conn-title">🔗 Connect Social Media Accounts (Hybrid)</h2>
+            <p class="toolbar-sub">Saved securely to local <code>.env</code>. Combine direct YouTube/Meta APIs with an n8n/Make Webhook or Ayrshare for all platforms.</p>
+          </div>
+          <button id="btn-close-social-conn" class="btn-icon" type="button" aria-label="Close">✕</button>
+        </div>
+
+        <form id="social-conn-form" class="settings-form">
+          <div class="settings-section">
+            <h3>1. YouTube Direct (OAuth 2.0 + Native Cloud Scheduling)</h3>
+            <p class="toolbar-sub" style="margin-bottom:8px">
+              In Google Cloud Console, enable <strong>YouTube Data API v3</strong>, create an OAuth Web Client with redirect URI <code>http://127.0.0.1:3456/api/publish/youtube/callback</code>, save credentials below, then click Authorize.
+            </p>
+            <div class="settings-two-col">
+              <label class="field">
+                <span class="field-label">YOUTUBE_CLIENT_ID</span>
+                <input id="sc-yt-client-id" type="text" placeholder="xxxx.apps.googleusercontent.com" />
+              </label>
+              <label class="field">
+                <span class="field-label">YOUTUBE_CLIENT_SECRET <em id="st-yt-secret" class="key-badge"></em></span>
+                <input id="sc-yt-client-secret" type="password" placeholder="Enter client secret…" autocomplete="off" />
+              </label>
+            </div>
+            <div class="logo-upload-actions" style="margin-top:8px;align-items:center">
+              <button id="btn-oauth-youtube" type="button" class="btn btn-primary">▶ Authorize YouTube Channel</button>
+              <span id="st-yt-channel" class="toolbar-sub"></span>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3>2. Universal Webhook (n8n / Make.com / Zapier — Unlocks All Platforms)</h3>
+            <p class="toolbar-sub" style="margin-bottom:8px">
+              Receives <code>multipart/form-data</code> containing the <code>video</code> MP4 file + JSON <code>metadata</code> (title, caption, hashtags, platforms, scheduledAt).
+            </p>
+            <div class="settings-two-col">
+              <label class="field">
+                <span class="field-label">PUBLISH_WEBHOOK_URL</span>
+                <input id="sc-webhook-url" type="url" placeholder="https://your-n8n-or-make-webhook-url..." />
+              </label>
+              <label class="field">
+                <span class="field-label">PUBLISH_WEBHOOK_SECRET <em id="st-webhook-secret" class="key-badge"></em></span>
+                <input id="sc-webhook-secret" type="password" placeholder="Optional HMAC secret…" autocomplete="off" />
+              </label>
+            </div>
+            <div class="logo-upload-actions" style="margin-top:8px">
+              <button id="btn-test-webhook" type="button" class="btn btn-secondary">⚡ Test Webhook</button>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3>3. Ayrshare Unified Social API (Optional — 1 Key for TikTok, IG, FB, LinkedIn, X, YT)</h3>
+            <label class="field">
+              <span class="field-label">AYRSHARE_API_KEY <em id="st-ayrshare-key" class="key-badge"></em></span>
+              <input id="sc-ayrshare-key" type="password" placeholder="Enter Ayrshare API key…" autocomplete="off" />
+            </label>
+          </div>
+
+          <div class="settings-section">
+            <h3>4. Meta Direct (Facebook Page &amp; Instagram Reels Graph API)</h3>
+            <div class="settings-two-col">
+              <label class="field">
+                <span class="field-label">META_ACCESS_TOKEN <em id="st-meta-token" class="key-badge"></em></span>
+                <input id="sc-meta-token" type="password" placeholder="Page / IG long-lived access token…" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span class="field-label">PUBLIC_BASE_URL (for IG Reels pull)</span>
+                <input id="sc-public-base-url" type="url" placeholder="https://your-tunnel.trycloudflare.com" />
+              </label>
+            </div>
+            <div class="settings-two-col" style="margin-top:6px">
+              <label class="field">
+                <span class="field-label">META_FB_PAGE_ID</span>
+                <input id="sc-meta-fb-id" type="text" placeholder="Facebook Page ID" />
+              </label>
+              <label class="field">
+                <span class="field-label">META_IG_USER_ID</span>
+                <input id="sc-meta-ig-id" type="text" placeholder="Instagram Business Account ID" />
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3>🌐 Optional HD Stock Media Keys (Pexels / Pixabay)</h3>
+            <p class="toolbar-sub" style="margin-bottom:8px">
+              Optional! <strong>Openverse CC Photos</strong>, <strong>Wikimedia Commons Photos &amp; Short Videos</strong>, <strong>GitHub unDraw</strong>, and <strong>Apache ECharts / Rough.js</strong> already work 100% free with zero keys.
+            </p>
+            <div class="settings-row">
+              <label class="field">
+                <span class="field-label">PEXELS_API_KEY <em id="status-pexels-key" class="key-badge"></em></span>
+                <input id="set-pexels-key" type="password" placeholder="Optional free Pexels key for 1080p B-roll…" autocomplete="off" />
+              </label>
+              <button type="button" class="btn btn-ghost btn-clear-key" data-clear="PEXELS_API_KEY">Clear</button>
+            </div>
+            <div class="settings-row">
+              <label class="field">
+                <span class="field-label">PIXABAY_API_KEY <em id="status-pixabay-key" class="key-badge"></em></span>
+                <input id="set-pixabay-key" type="password" placeholder="Optional free Pixabay key for stock videos/photos…" autocomplete="off" />
+              </label>
+              <button type="button" class="btn btn-ghost btn-clear-key" data-clear="PIXABAY_API_KEY">Clear</button>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button id="btn-cancel-social-conn" type="button" class="btn btn-ghost">Close</button>
+            <button type="submit" class="btn btn-primary">Save Connections</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Prompt & Model Fine-Tuning Modal -->
+    <div id="prompt-tuning-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="prompt-tuning-title">
+      <div class="modal-card modal-card-wide">
+        <div class="modal-header">
+          <div>
+            <h2 id="prompt-tuning-title">🎛 Prompt &amp; Model Fine-Tuning Studio</h2>
+            <p class="toolbar-sub">Fine-tune narrative tone, pacing, creativity temperature, 2-Pass AI Script Critic, custom director rules, and inspect the exact live prompts.</p>
+          </div>
+          <button id="btn-close-prompt-tuning" class="btn-icon" type="button" aria-label="Close">✕</button>
+        </div>
+
+        <form id="prompt-tuning-form" class="settings-form">
+          <div class="settings-section">
+            <h3>Creative Direction &amp; Model Controls</h3>
+            <div class="settings-two-col">
+              <label class="field">
+                <span class="field-label">Narrative Tone Persona</span>
+                <select id="pt-tone"></select>
+              </label>
+              <label class="field">
+                <span class="field-label">Pacing &amp; Target Duration</span>
+                <select id="pt-pacing"></select>
+              </label>
+            </div>
+            <div class="settings-two-col" style="margin-top:8px">
+              <label class="field">
+                <span class="field-label">Target Audience</span>
+                <select id="pt-audience"></select>
+              </label>
+              <label class="field">
+                <span class="field-label">Creativity Temperature: <strong id="pt-temp-val">0.85</strong></span>
+                <input id="pt-temp" type="range" min="0.3" max="1.1" step="0.05" value="0.85" />
+              </label>
+            </div>
+            <label class="toggle-item" style="margin-top:8px">
+              <input id="pt-critic" type="checkbox" checked />
+              <span><strong>Enable 2-Pass AI Script &amp; Visual Critic</strong> (automatically sharpens weak hooks, verifies spoken-word camera zoom sync &amp; enforces visual variety)</span>
+            </label>
+          </div>
+
+          <div class="settings-section">
+            <h3>Custom Director Rules (Appended to Every Prompt)</h3>
+            <label class="field">
+              <span class="field-label">Your Permanent Instructions (e.g., cultural examples, language style, CTA rules)</span>
+              <textarea id="pt-custom-rules" rows="3" placeholder="e.g., Use concrete South Asian & global startup examples. Keep English simple and punchy. End every video with a sharp question for viewers."></textarea>
+            </label>
+          </div>
+
+          <div class="settings-section">
+            <h3>Live Prompt Inspector (Exact Prompts Sent to the LLM)</h3>
+            <details open>
+              <summary style="cursor:pointer;font-weight:600;font-size:12.5px;margin-bottom:6px">Pass 1 — Live Director System Prompt</summary>
+              <textarea id="pt-live-system" rows="9" readonly style="font-family:ui-monospace,monospace;font-size:11.5px;background:#f8fafc"></textarea>
+            </details>
+            <details style="margin-top:8px">
+              <summary style="cursor:pointer;font-weight:600;font-size:12.5px;margin-bottom:6px">Pass 2 — AI Script &amp; Visual Critic Prompt</summary>
+              <textarea id="pt-live-critic" rows="6" readonly style="font-family:ui-monospace,monospace;font-size:11.5px;background:#f8fafc"></textarea>
+            </details>
+            <details style="margin-top:8px">
+              <summary style="cursor:pointer;font-weight:600;font-size:12.5px;margin-bottom:6px">Advanced: Full System Prompt Override (leave blank to use dynamic tuned prompt)</summary>
+              <textarea id="pt-override" rows="5" placeholder="Optional: paste a complete custom system prompt here to override the built-in Director prompt…"></textarea>
+            </details>
+          </div>
+
+          <div class="settings-section">
+            <h3>🌐 Optional HD Stock Media Keys (Pexels / Pixabay)</h3>
+            <p class="toolbar-sub" style="margin-bottom:8px">
+              Optional! <strong>Openverse CC Photos</strong>, <strong>Wikimedia Commons Photos &amp; Short Videos</strong>, <strong>GitHub unDraw</strong>, and <strong>Apache ECharts / Rough.js</strong> already work 100% free with zero keys.
+            </p>
+            <div class="settings-row">
+              <label class="field">
+                <span class="field-label">PEXELS_API_KEY <em id="status-pexels-key" class="key-badge"></em></span>
+                <input id="set-pexels-key" type="password" placeholder="Optional free Pexels key for 1080p B-roll…" autocomplete="off" />
+              </label>
+              <button type="button" class="btn btn-ghost btn-clear-key" data-clear="PEXELS_API_KEY">Clear</button>
+            </div>
+            <div class="settings-row">
+              <label class="field">
+                <span class="field-label">PIXABAY_API_KEY <em id="status-pixabay-key" class="key-badge"></em></span>
+                <input id="set-pixabay-key" type="password" placeholder="Optional free Pixabay key for stock videos/photos…" autocomplete="off" />
+              </label>
+              <button type="button" class="btn btn-ghost btn-clear-key" data-clear="PIXABAY_API_KEY">Clear</button>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button id="btn-cancel-prompt-tuning" type="button" class="btn btn-ghost">Close</button>
+            <button type="submit" class="btn btn-primary">Save Tuning Config</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Brand Kit & Custom Assets Modal -->
+    <div id="brand-kit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="brand-kit-title">
+      <div class="modal-card modal-card-wide">
+        <div class="modal-header">
+          <div>
+            <h2 id="brand-kit-title">🎨 Brand Kit, Color Theme &amp; Custom Assets</h2>
+            <p class="toolbar-sub">Customize your whiteboard theme, upload your logo, and attach product screenshots or promotional assets for automated placement.</p>
+          </div>
+          <button id="btn-close-brand-kit" class="btn-icon" type="button" aria-label="Close">✕</button>
+        </div>
+
+        <form id="brand-kit-form" class="settings-form">
+          <!-- Presets -->
+          <div class="settings-section">
+            <h3>Color Theme Presets</h3>
+            <div id="brand-presets-grid" class="brand-presets-grid"></div>
+          </div>
+
+          <!-- Custom Color Pickers -->
+          <div class="settings-section">
+            <h3>Custom Palette &amp; Canvas Background</h3>
+            <div class="color-picker-grid">
+              <label class="color-field">
+                <span>Primary Ink</span>
+                <input id="bk-primary" type="color" value="#1e1e1e" />
+              </label>
+              <label class="color-field">
+                <span>Brand Accent</span>
+                <input id="bk-accent" type="color" value="#1971c2" />
+              </label>
+              <label class="color-field">
+                <span>Secondary</span>
+                <input id="bk-secondary" type="color" value="#7048e8" />
+              </label>
+              <label class="color-field">
+                <span>Success / Growth</span>
+                <input id="bk-success" type="color" value="#2f9e44" />
+              </label>
+              <label class="color-field">
+                <span>Highlight / Gold</span>
+                <input id="bk-highlight" type="color" value="#f08c00" />
+              </label>
+              <label class="color-field">
+                <span>Canvas Paper</span>
+                <input id="bk-background" type="color" value="#ffffff" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Brand Identity & Promo CTA -->
+          <div class="settings-section">
+            <h3>Brand Identity &amp; Promo Outro</h3>
+            <div class="settings-two-col">
+              <label class="field">
+                <span class="field-label">Brand / Channel Name</span>
+                <input id="bk-brand-name" type="text" placeholder="e.g., Acme Studio or @YourChannel" />
+              </label>
+              <label class="field">
+                <span class="field-label">Promo / CTA Tagline</span>
+                <input id="bk-tagline" type="text" placeholder="e.g., Try free at acme.io" />
+              </label>
+            </div>
+            <label class="toggle-item" style="margin-top:4px">
+              <input id="bk-promo-outro" type="checkbox" checked />
+              <span>Show branded promo ribbon &amp; logo on the final scene</span>
+            </label>
+          </div>
+
+          <!-- Logo Upload -->
+          <div class="settings-section">
+            <h3>Brand Logo (appears on opening title banner &amp; promo outro)</h3>
+            <div class="logo-upload-row">
+              <div id="bk-logo-preview" class="logo-preview-box">No logo</div>
+              <div class="logo-upload-actions">
+                <input id="bk-logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden" />
+                <button id="btn-upload-logo" type="button" class="btn btn-secondary">↑ Upload Logo (PNG / SVG / JPG)</button>
+                <button id="btn-clear-logo" type="button" class="btn btn-ghost">Remove Logo</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Custom Visual / Promotional Assets -->
+          <div class="settings-section">
+            <h3>Promotional &amp; Visual Assets (screenshots, product mockups, QR codes, mascots)</h3>
+            <div class="asset-upload-bar">
+              <input id="bk-asset-name" type="text" placeholder="Asset caption (e.g., App Dashboard, Promo QR)" />
+              <select id="bk-asset-role">
+                <option value="promo">Promo / CTA Asset</option>
+                <option value="visual">Product / Visual Asset</option>
+              </select>
+              <input id="bk-asset-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden" />
+              <button id="btn-upload-asset" type="button" class="btn btn-secondary">+ Upload Asset</button>
+            </div>
+            <div id="bk-assets-grid" class="brand-assets-grid">
+              <div class="empty-mini">No custom assets uploaded yet.</div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3>🌐 Optional HD Stock Media Keys (Pexels / Pixabay)</h3>
+            <p class="toolbar-sub" style="margin-bottom:8px">
+              Optional! <strong>Openverse CC Photos</strong>, <strong>Wikimedia Commons Photos &amp; Short Videos</strong>, <strong>GitHub unDraw</strong>, and <strong>Apache ECharts / Rough.js</strong> already work 100% free with zero keys.
+            </p>
+            <div class="settings-row">
+              <label class="field">
+                <span class="field-label">PEXELS_API_KEY <em id="status-pexels-key" class="key-badge"></em></span>
+                <input id="set-pexels-key" type="password" placeholder="Optional free Pexels key for 1080p B-roll…" autocomplete="off" />
+              </label>
+              <button type="button" class="btn btn-ghost btn-clear-key" data-clear="PEXELS_API_KEY">Clear</button>
+            </div>
+            <div class="settings-row">
+              <label class="field">
+                <span class="field-label">PIXABAY_API_KEY <em id="status-pixabay-key" class="key-badge"></em></span>
+                <input id="set-pixabay-key" type="password" placeholder="Optional free Pixabay key for stock videos/photos…" autocomplete="off" />
+              </label>
+              <button type="button" class="btn btn-ghost btn-clear-key" data-clear="PIXABAY_API_KEY">Clear</button>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button id="btn-cancel-brand-kit" type="button" class="btn btn-ghost">Close</button>
+            <button type="submit" class="btn btn-primary">Save Brand Kit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script type="module" src="/assets/app.js"></script>
+  </body>
+</html>

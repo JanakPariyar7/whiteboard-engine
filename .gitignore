@@ -1,0 +1,17 @@
+# Dependencies & local runtimes
+node_modules/
+vendor/nepali-tts-venv/
+vendor/excalimate/node_modules/
+
+# Secrets & local environment files (NEVER commit to a public repo!)
+.env
+.env.*
+!.env.example
+channels/*/secrets.json
+*.pem
+*.key
+
+# Generated videos, frames, cached models, and local runtime state
+output/
+*.log
+.DS_Store

@@ -1,0 +1,71 @@
+{
+  "id": "nepal-news-pulse",
+  "name": "Nepal News Pulse",
+  "niche": "Nepali Tech, Economy & Daily News Breakdowns",
+  "description": "Automated Nepali 9:16 kinetic-info news explainers powered by your Hugging Face GET News API + free local Piper Kala Nepali voice.",
+  "enabled": false,
+  "autonomyMode": "approval",
+  "video": {
+    "videoType": "kinetic-info",
+    "videoFormat": "9:16",
+    "language": "ne",
+    "targetDurationSec": 60,
+    "presentationStyle": "chalkboard-lecture",
+    "fps": 24,
+    "ttsProvider": "local-nepali",
+    "ttsVoice": "piper-kala",
+    "enableCursor": false,
+    "useDynamicAssets": true,
+    "useBrandKit": true
+  },
+  "brand": {
+    "brandName": "Nepal News Pulse",
+    "tagline": "दैनिक समाचार • सरल विश्लेषण",
+    "primaryColor": "#0f172a",
+    "accentColor": "#38bdf8",
+    "secondaryColor": "#a78bfa",
+    "successColor": "#34d399",
+    "highlightColor": "#fbbf24",
+    "backgroundColor": "#0b1120",
+    "includePromoOutro": true
+  },
+  "sources": {
+    "apiEndpoints": [
+      {
+        "id": "hf-news-api",
+        "name": "Hugging Face News GET API",
+        "url": "https://YOUR-SPACE-NAME.hf.space/api/news",
+        "method": "GET",
+        "authHeaderEnv": "HF_NEWS_API_TOKEN",
+        "itemsPath": "",
+        "titleField": "title",
+        "summaryField": "summary",
+        "bodyField": "content",
+        "urlField": "url",
+        "ingestAs": "topic",
+        "promptPrefix": "Create an engaging 60-second Nepali news explainer covering the key facts and why it matters to everyday people:",
+        "enabled": false
+      }
+    ],
+    "rssFeeds": [],
+    "queueFile": "queue.csv",
+    "telegramEnabled": true
+  },
+  "schedule": {
+    "enabled": true,
+    "postsPerDay": 2,
+    "utcHours": [
+      3,
+      12
+    ],
+    "timezone": "Asia/Kathmandu"
+  },
+  "platforms": [
+    "facebook",
+    "instagram",
+    "tiktok_draft",
+    "youtube"
+  ],
+  "createdAt": "2026-12-20T10:20:57.834Z",
+  "updatedAt": "2026-12-20T10:20:57.874Z"
+}

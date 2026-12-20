@@ -1,0 +1,109 @@
+name: Autonomous Multi-Channel Video Factory (Cron)
+
+on:
+  schedule:
+    # Runs every hour; each channel checks its own staggered utcHours & postsPerDay!
+    - cron: '0 * * * *'
+  workflow_dispatch:
+    inputs:
+      channel_id:
+        description: 'Optional: run one specific channel ID now (blank = check all due channels)'
+        required: false
+        default: ''
+      force:
+        description: 'Ignore schedule hour & daily cap'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  run-channels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Setup Python 3.12 (for Free Unlimited Local Nepali Piper/Kala TTS)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install system FFmpeg & Noto fonts (EN + Nepali Devanagari)
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Cache Playwright Chromium
+        uses: actions/cache@v4
+        id: pw-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Playwright Chromium
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+
+      - name: Cache Local Nepali TTS Venv & Models
+        uses: actions/cache@v4
+        id: nepali-tts-cache
+        with:
+          path: |
+            vendor/nepali-tts-venv
+            output/_nepali_tts_models
+          key: nepali-tts-${{ runner.os }}-v1
+
+      - name: Setup Local Nepali TTS Venv (Zero Gemini TTS Quota!)
+        if: steps.nepali-tts-cache.outputs.cache-hit != 'true'
+        run: |
+          python3 -m venv vendor/nepali-tts-venv
+          vendor/nepali-tts-venv/bin/pip install --upgrade pip
+          vendor/nepali-tts-venv/bin/pip install piper-tts "onnxruntime==1.23.2" "tokenizers<1.0" numpy soundfile scipy huggingface_hub
+          vendor/nepali-tts-venv/bin/pip install --no-deps git+https://github.com/Ampixa/nepa-newa-text-frontend kala-tts
+
+      - name: Run Autonomous Multi-Channel Pipeline
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ${{ secrets.GROQ_MODEL || 'llama-3.3-70b-versatile' }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODEL: ${{ secrets.OPENROUTER_MODEL || 'meta-llama/llama-3.3-70b-instruct:free' }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          HF_NEWS_API_TOKEN: ${{ secrets.HF_NEWS_API_TOKEN }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CHANNELS_SECRETS_JSON: ${{ secrets.CHANNELS_SECRETS_JSON }}
+        run: |
+          if [ -n "${{ github.event.inputs.channel_id }}" ]; then
+            npm run auto -- --channel "${{ github.event.inputs.channel_id }}"
+          elif [ "${{ github.event.inputs.force }}" = "true" ]; then
+            npm run auto -- --cron --force
+          else
+            npm run auto -- --cron
+          fi
+
+      - name: Commit updated channel history & dedup state
+        run: |
+          git config user.name "whiteboard-engine-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add channels/*/history.json channels/*/channel.json
+          git diff --cached --quiet || git commit -m "chore(channels): update autonomous history [skip ci]"
+          git push

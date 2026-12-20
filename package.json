@@ -1,0 +1,35 @@
+{
+  "name": "whiteboard-engine",
+  "version": "1.0.0",
+  "description": "Local CLI engine that turns any text topic into a narrated Excalidraw/Excalimate whiteboard explainer video",
+  "type": "module",
+  "scripts": {
+    "generate": "tsx src/cli.ts",
+    "auto": "tsx src/autonomous_runner.ts",
+    "assets": "tsx src/asset_cli.ts",
+    "ui": "tsx watch src/ui_server.ts",
+    "typecheck": "tsc --noEmit",
+    "build:vendor": "cd vendor/excalimate && npm run build"
+  },
+  "dependencies": {
+    "@excalidraw/excalidraw": "^0.18.1",
+    "@excalimate/animation-core": "file:./vendor/excalimate/packages/animation-core",
+    "@excalimate/project-schema": "file:./vendor/excalimate/packages/project-schema",
+    "@google/genai": "^1.0.0",
+    "dotenv": "^16.4.7",
+    "echarts": "^6.1.0",
+    "ffmpeg-static": "^5.2.0",
+    "ffprobe-static": "^3.1.0",
+    "msedge-tts": "^2.1.1",
+    "openai": "^7.0.0",
+    "playwright": "^1.52.0",
+    "roughjs": "^4.6.6",
+    "tsx": "^4.19.3",
+    "xlsx": "^0.18.5",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}

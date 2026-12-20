@@ -1,0 +1,52 @@
+{
+  "id": "global-tech-shorts",
+  "name": "Global Tech & AI Shorts",
+  "niche": "AI, Startups & Science Visual Explainers",
+  "description": "English 9:16 whiteboard & kinetic explainers sourced from RSS/YouTube links or Telegram commands.",
+  "enabled": false,
+  "autonomyMode": "approval",
+  "video": {
+    "videoType": "kinetic-info",
+    "videoFormat": "9:16",
+    "language": "en",
+    "targetDurationSec": 60,
+    "presentationStyle": "infographic-magazine",
+    "fps": 24,
+    "ttsProvider": "edge",
+    "ttsVoice": "en-US-AndrewNeural",
+    "enableCursor": true,
+    "useDynamicAssets": true,
+    "useBrandKit": true
+  },
+  "brand": {
+    "brandName": "TechPulse Visual",
+    "tagline": "Complex Tech Made Simple",
+    "primaryColor": "#0f172a",
+    "accentColor": "#2563eb",
+    "secondaryColor": "#7c3aed",
+    "successColor": "#16a34a",
+    "highlightColor": "#f59e0b",
+    "backgroundColor": "#ffffff",
+    "includePromoOutro": true
+  },
+  "sources": {
+    "apiEndpoints": [],
+    "rssFeeds": [
+      "https://hnrss.org/frontpage?count=8"
+    ],
+    "queueFile": "queue.csv",
+    "telegramEnabled": true
+  },
+  "schedule": {
+    "enabled": true,
+    "postsPerDay": 1,
+    "utcHours": [14],
+    "timezone": "Asia/Kathmandu"
+  },
+  "platforms": [
+    "facebook",
+    "instagram",
+    "tiktok_draft",
+    "youtube"
+  ]
+}

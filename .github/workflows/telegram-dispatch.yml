@@ -1,0 +1,126 @@
+name: Telegram Remote Control & Approval Handler
+
+on:
+  repository_dispatch:
+    types:
+      - telegram_generate
+      - telegram_approve
+      - telegram_discard
+      - telegram_toggle_mode
+
+permissions:
+  contents: write
+
+jobs:
+  handle-telegram-action:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      # Heavy browser / TTS deps are only needed when generating a new video!
+      - name: Setup FFmpeg, Playwright & Local Nepali TTS (Generate only)
+        if: github.event.action == 'telegram_generate'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install FFmpeg & Noto fonts (Generate only)
+        if: github.event.action == 'telegram_generate'
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
+
+      - name: Cache Playwright Chromium (Generate only)
+        if: github.event.action == 'telegram_generate'
+        uses: actions/cache@v4
+        id: pw-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Playwright Chromium (Generate only)
+        if: github.event.action == 'telegram_generate' && steps.pw-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+
+      - name: Cache Local Nepali TTS Venv (Generate only)
+        if: github.event.action == 'telegram_generate'
+        uses: actions/cache@v4
+        id: nepali-tts-cache
+        with:
+          path: |
+            vendor/nepali-tts-venv
+            output/_nepali_tts_models
+          key: nepali-tts-${{ runner.os }}-v1
+
+      - name: Setup Local Nepali TTS Venv (Generate only)
+        if: github.event.action == 'telegram_generate' && steps.nepali-tts-cache.outputs.cache-hit != 'true'
+        run: |
+          python3 -m venv vendor/nepali-tts-venv
+          vendor/nepali-tts-venv/bin/pip install --upgrade pip
+          vendor/nepali-tts-venv/bin/pip install piper-tts "onnxruntime==1.23.2" "tokenizers<1.0" numpy soundfile scipy huggingface_hub
+          vendor/nepali-tts-venv/bin/pip install --no-deps git+https://github.com/Ampixa/nepa-newa-text-frontend kala-tts
+
+      - name: Execute Telegram Command or Approval
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ${{ secrets.GROQ_MODEL || 'llama-3.3-70b-versatile' }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODEL: ${{ secrets.OPENROUTER_MODEL || 'meta-llama/llama-3.3-70b-instruct:free' }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          HF_NEWS_API_TOKEN: ${{ secrets.HF_NEWS_API_TOKEN }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CHANNELS_SECRETS_JSON: ${{ secrets.CHANNELS_SECRETS_JSON }}
+          TG_ACTION: ${{ github.event.action }}
+          TG_CHANNEL_ID: ${{ github.event.client_payload.channelId }}
+          TG_TOPIC_ID: ${{ github.event.client_payload.telegramTopicId }}
+          TG_TOPIC: ${{ github.event.client_payload.topic }}
+          TG_SCRIPT: ${{ github.event.client_payload.script }}
+          TG_YOUTUBE: ${{ github.event.client_payload.youtube }}
+          TG_JOB_ID: ${{ github.event.client_payload.jobId }}
+          TG_TARGETS: ${{ github.event.client_payload.targets }}
+          TG_MODE: ${{ github.event.client_payload.mode }}
+        run: |
+          if [ "$TG_ACTION" = "telegram_approve" ]; then
+            npm run auto -- --approve "$TG_JOB_ID" --channel "$TG_CHANNEL_ID" --targets "${TG_TARGETS:-all}"
+          elif [ "$TG_ACTION" = "telegram_discard" ]; then
+            npm run auto -- --discard "$TG_JOB_ID" --channel "$TG_CHANNEL_ID"
+          elif [ "$TG_ACTION" = "telegram_toggle_mode" ]; then
+            TOGGLE_ARGS=(--toggle-mode --mode "$TG_MODE")
+            if [ -n "$TG_CHANNEL_ID" ]; then TOGGLE_ARGS+=(--channel "$TG_CHANNEL_ID"); fi
+            if [ -n "$TG_TOPIC_ID" ]; then TOGGLE_ARGS+=(--telegram-topic "$TG_TOPIC_ID"); fi
+            npm run auto -- "${TOGGLE_ARGS[@]}"
+          elif [ "$TG_ACTION" = "telegram_generate" ]; then
+            ARGS=(--telegram-source)
+            if [ -n "$TG_CHANNEL_ID" ]; then ARGS+=(--channel "$TG_CHANNEL_ID"); fi
+            if [ -n "$TG_TOPIC_ID" ]; then ARGS+=(--telegram-topic "$TG_TOPIC_ID"); fi
+            if [ -n "$TG_TOPIC" ]; then ARGS+=(--topic "$TG_TOPIC"); fi
+            if [ -n "$TG_SCRIPT" ]; then ARGS+=(--script "$TG_SCRIPT"); fi
+            if [ -n "$TG_YOUTUBE" ]; then ARGS+=(--youtube "$TG_YOUTUBE"); fi
+            npm run auto -- "${ARGS[@]}"
+          fi
+
+      - name: Commit updated channel history & config
+        run: |
+          git config user.name "whiteboard-engine-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add channels/*/history.json channels/*/channel.json
+          git diff --cached --quiet || git commit -m "chore(channels): telegram action update [skip ci]"
+          git push
