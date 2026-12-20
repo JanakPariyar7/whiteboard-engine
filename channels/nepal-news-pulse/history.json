@@ -29,6 +29,38 @@
       "platformResults": [],
       "telegramMessageId": 27,
       "createdAt": "2026-12-20T12:43:49.890Z"
+    },
+    {
+      "jobId": "jxvzeie941v",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-israeli-strike-on-nepali-peacekeepers-in-g-jxvzeie941v",
+      "title": "गोला हाइट्समा नेपाली सेनामाथि इजरायली आक्रमणको खतरा? #Shorts",
+      "topic": "नेपाली सेनामाथि इजरायली प्रहार || Israeli Strike on Nepali Peacekeepers in Golan Heights || UNDOF",
+      "sourceKind": "telegram",
+      "status": "pending_approval",
+      "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/nepal-news-pulse_jxvzeie941v.mp4",
+      "stagedAssetId": 911208409,
+      "caption": "गोला हाइट्समा तैनाथ नेपाली शान्ति सेनाको सुरक्षामाथि गम्भीर प्रश्न उठेपछि भूराजनीतिक तनाव बढेको छ।\nइजरायली आक्रमण र संयुक्त राष्ट्रसंघीय मिसनको यो संवेदनशील अवस्थाबारे जान्नुपर्ने यथार्थ।\nयस्तो जटिल परिस्थितिमा नेपाल सरकार र युएनको भूमिका कस्तो हुनुपर्छ जस्तो लाग्छ?",
+      "hashtags": [
+        "#NepaliArmy",
+        "#GolanHeights",
+        "#UNDOF",
+        "#Israel",
+        "#NepalNewsPulse",
+        "#Geopolitics",
+        "#Peacekeepers",
+        "#CurrentAffairs",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "instagram",
+        "tiktok_draft",
+        "youtube"
+      ],
+      "platformResults": [],
+      "telegramMessageId": 46,
+      "createdAt": "2026-12-20T15:12:10.121Z"
     }
   ]
 }
