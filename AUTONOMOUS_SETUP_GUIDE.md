@@ -33,20 +33,29 @@ A **public** GitHub repo unlocks **unlimited free GitHub Actions minutes** and f
 4. Enable GitHub Actions write permissions (so workflows can commit `history.json` & upload temporary release MP4s):
    - Go to **GitHub Repo → Settings → Actions → General → Workflow permissions**
    - Select **Read and write permissions** → click **Save**.
+
+
 5. Create a **GitHub Personal Access Token (Fine-Grained PAT)** for the Cloudflare Worker:
    - Go to **GitHub Profile → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**
+
    - Repository access: **Only select repositories** → pick your repo.
+
    - Permissions: **Contents: Read and write** (triggers `repository_dispatch`) and **Actions: Read and write**.
    - Copy and save this token as `GITHUB_PAT` (you'll paste it into Cloudflare Worker in Step 4).
 
 ---
+
+
 
 ## Step 2: Get Your Free LLM Fallback Keys (Gemini + Groq + OpenRouter)
 
 Having all 3 ensures your cron jobs **never stop** if one provider hits a daily free-tier quota:
 
 1. **Google Gemini (Primary):** [aistudio.google.com/apikey](https://aistudio.google.com/apikey) → Create API Key → save as `GEMINI_API_KEY`.
+
+
 2. **Groq (Fallback #1 — Very Fast & Generous Free Tier):** [console.groq.com/keys](https://console.groq.com/keys) → Create API Key → save as `GROQ_API_KEY` (uses `llama-3.3-70b-versatile`).
+
 3. **OpenRouter (Fallback #2 — Free Models):** [openrouter.ai/keys](https://openrouter.ai/keys) → Create Key → save as `OPENROUTER_API_KEY` (uses `meta-llama/llama-3.3-70b-instruct:free`).
 
 ---
@@ -57,15 +66,23 @@ Having all 3 ensures your cron jobs **never stop** if one provider hits a daily 
    - Open Telegram and message `@BotFather`.
    - Send `/newbot`, choose a name & username (ending in `bot`).
    - Copy the **Bot Token** → save as `TELEGRAM_BOT_TOKEN`.
+
+
 2. **Create 1 Private Supergroup with Forum Topics (1 Topic = 1 Niche Channel!):**
    - In Telegram: **New Group** → add yourself (or a secondary contact temporarily if Telegram asks, then remove them) → name it e.g. `My Video Studio`.
    - Open **Group Info → Edit (pencil icon) → Topics → Turn ON**.
+
+
    - Go to **Administrators → Add Admin** → search your new bot username → grant **Manage Topics**, **Post Messages**, **Delete Messages**.
    - Create one **Topic** per niche page/channel:
      - `#nepal-news-pulse`
      - `#global-tech-shorts`
      - *(add more anytime!)*
-3. *(You will get the exact `TELEGRAM_CHAT_ID` and each `telegramTopicId` right after deploying the Worker in Step 4 using `/topicid`!)*
+
+
+
+
+3. *(You will get the exact `TELEGRAM_CHAT_ID` and each `telegramTopicId` right after deploying the Worker in Step 4 using `/topicid`!)*              NOT DONE YET
 
 ---
 

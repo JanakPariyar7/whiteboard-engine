@@ -64,6 +64,26 @@ function isAllowedChat(env, chatId) {
 
 export default {
   async fetch(request, env) {
+    const reqUrl = new URL(request.url);
+
+    // 1-click webhook registration via Cloudflare Edge (works even if api.telegram.org is ISP-blocked locally!)
+    if (request.method === 'GET' && reqUrl.pathname === '/setup-webhook') {
+      const expectedSecret = (env.TELEGRAM_WEBHOOK_SECRET || '').trim();
+      const gotSecret = (reqUrl.searchParams.get('secret') || '').trim();
+      if (!expectedSecret || gotSecret !== expectedSecret) {
+        return new Response('Unauthorized: pass ?secret=<TELEGRAM_WEBHOOK_SECRET>', { status: 401 });
+      }
+      const webhookUrl = reqUrl.origin;
+      const result = await tgApi(env, 'setWebhook', {
+        url: webhookUrl,
+        secret_token: expectedSecret,
+      });
+      return new Response(JSON.stringify({ webhookUrl, telegramResponse: result }, null, 2), {
+        status: result?.ok ? 200 : 502,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
     if (request.method === 'GET') {
       return new Response('whiteboard-engine Telegram Bridge OK', { status: 200 });
     }
