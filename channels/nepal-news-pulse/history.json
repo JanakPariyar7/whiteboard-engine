@@ -61,6 +61,38 @@
       "platformResults": [],
       "telegramMessageId": 46,
       "createdAt": "2026-12-20T15:12:10.121Z"
+    },
+    {
+      "jobId": "jxw2p8v1axx",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-money-vs-power-jxw2p8v1axx",
+      "title": "Money vs Power: What Actually Controls the Game? #Shorts",
+      "topic": "Money Vs power",
+      "sourceKind": "telegram",
+      "status": "pending_approval",
+      "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/nepal-news-pulse_jxw2p8v1axx.mp4",
+      "stagedAssetId": 911591182,
+      "caption": "Most people spend their lives chasing money, completely missing the force that actually controls it.\nMoney is just accumulated past labor, but power is the ability to write the rules.\nDo you think money or power dictates the future?",
+      "hashtags": [
+        "#MoneyVsPower",
+        "#WealthAndPower",
+        "#SystemicPower",
+        "#Economics",
+        "#FinancialLiteracy",
+        "#NepalNewsPulse",
+        "#WhiteboardAnimation",
+        "#CriticalThinking",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "instagram",
+        "tiktok_draft",
+        "youtube"
+      ],
+      "platformResults": [],
+      "telegramMessageId": 55,
+      "createdAt": "2026-12-20T16:44:57.648Z"
     }
   ]
 }
