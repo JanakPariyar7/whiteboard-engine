@@ -69,7 +69,7 @@
       "title": "Money vs Power: What Actually Controls the Game? #Shorts",
       "topic": "Money Vs power",
       "sourceKind": "telegram",
-      "status": "pending_approval",
+      "status": "published",
       "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/nepal-news-pulse_jxw2p8v1axx.mp4",
       "stagedAssetId": 911591182,
       "caption": "Most people spend their lives chasing money, completely missing the force that actually controls it.\nMoney is just accumulated past labor, but power is the ability to write the rules.\nDo you think money or power dictates the future?",
@@ -90,9 +90,25 @@
         "tiktok_draft",
         "youtube"
       ],
-      "platformResults": [],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "2233433423875295",
+          "remoteUrl": "https://www.facebook.com/1337362452801630/videos/2233433423875295",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "instagram",
+          "ok": false,
+          "status": "skipped",
+          "message": "META_ACCESS_TOKEN / META_IG_USER_ID not configured for this channel"
+        }
+      ],
       "telegramMessageId": 55,
-      "createdAt": "2026-12-20T16:44:57.648Z"
+      "createdAt": "2026-12-20T16:44:57.648Z",
+      "publishedAt": "2026-12-20T16:46:46.348Z"
     }
   ]
 }
