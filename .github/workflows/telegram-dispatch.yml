@@ -164,5 +164,11 @@ jobs:
           git config user.name "whiteboard-engine-bot"
           git config user.email "bot@users.noreply.github.com"
           git add channels/*/history.json channels/*/channel.json
-          git diff --cached --quiet || git commit -m "chore(channels): telegram action update [skip ci]"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(channels): telegram action update [skip ci]"
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin main && git push origin main && break
+              echo "Push raced with newer commit (attempt $i/3), retrying in 3s..."
+              sleep 3
+            done
+          fi
