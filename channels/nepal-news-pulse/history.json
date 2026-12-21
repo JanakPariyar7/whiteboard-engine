@@ -306,9 +306,7 @@
       "title": "The Rise of AI Videos: How They're Changing Content #Shorts",
       "topic": "Ai videos and their popularity",
       "sourceKind": "telegram",
-      "status": "pending_approval",
-      "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/nepal-news-pulse_jxxlb4o9bvo.mp4",
-      "stagedAssetId": 917216404,
+      "status": "published",
       "caption": "Have you noticed how AI-generated videos are suddenly taking over every social media feed? From simple text prompts to complex, realistic motion in seconds, the content landscape is shifting fast. What are your thoughts on AI-created media?",
       "hashtags": [
         "#AIVideos",
@@ -325,9 +323,35 @@
         "tiktok_draft",
         "youtube"
       ],
-      "platformResults": [],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1170563748715503",
+          "remoteUrl": "https://www.facebook.com/1337362452801630/videos/1170563748715503",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "tiktok_draft",
+          "ok": true,
+          "status": "published",
+          "remoteId": "v_inbox_file~v2.7721821766636701748",
+          "remoteUrl": "https://www.tiktok.com/tiktokstudio",
+          "message": "Uploaded to TikTok Creator Inbox Drafts (open TikTok app to add sound & post!)"
+        },
+        {
+          "platform": "youtube",
+          "ok": true,
+          "status": "published",
+          "remoteId": "arkHWtHk1h4",
+          "remoteUrl": "https://youtube.com/shorts/arkHWtHk1h4",
+          "message": "Published to YouTube (https://youtube.com/shorts/arkHWtHk1h4)"
+        }
+      ],
       "telegramMessageId": 92,
-      "createdAt": "2026-12-21T18:11:53.061Z"
+      "createdAt": "2026-12-21T18:11:53.061Z",
+      "publishedAt": "2026-12-21T18:13:23.114Z"
     }
   ]
 }
