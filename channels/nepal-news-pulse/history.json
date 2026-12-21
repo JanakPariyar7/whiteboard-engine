@@ -109,6 +109,33 @@
       "telegramMessageId": 55,
       "createdAt": "2026-12-20T16:44:57.648Z",
       "publishedAt": "2026-12-20T16:46:46.348Z"
+    },
+    {
+      "jobId": "jxwxc246zqz",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-concept-of-programming-using-python-jxwxc246zqz",
+      "title": "Concept of Programming Using Python",
+      "topic": "CONCEPT OF PROGRAMMING USING PYTHON",
+      "sourceKind": "telegram",
+      "status": "pending_approval",
+      "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/nepal-news-pulse_jxwxc246zqz.mp4",
+      "stagedAssetId": 914497742,
+      "caption": "Concept of Programming Using Python\n\nAn exploration of how Python makes programming accessible through plain English syntax and clear logical structures.\n\nNepal News Pulse — दैनिक समाचार • सरल विश्लेषण\n\nWhat stood out most to you? Drop a comment below!",
+      "hashtags": [
+        "#WhiteboardExplainer",
+        "#VisualLearning",
+        "#ExplainerVideo",
+        "#YouTube"
+      ],
+      "platforms": [
+        "facebook",
+        "instagram",
+        "tiktok_draft",
+        "youtube"
+      ],
+      "platformResults": [],
+      "telegramMessageId": 62,
+      "createdAt": "2026-12-21T07:04:12.986Z"
     }
   ]
 }
