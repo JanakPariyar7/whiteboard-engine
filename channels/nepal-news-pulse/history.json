@@ -298,6 +298,36 @@
       "telegramMessageId": 84,
       "createdAt": "2026-12-21T17:46:34.675Z",
       "publishedAt": "2026-12-21T17:48:29.728Z"
+    },
+    {
+      "jobId": "jxxlb4o9bvo",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-ai-videos-and-their-popularity-jxxlb4o9bvo",
+      "title": "The Rise of AI Videos: How They're Changing Content #Shorts",
+      "topic": "Ai videos and their popularity",
+      "sourceKind": "telegram",
+      "status": "pending_approval",
+      "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/nepal-news-pulse_jxxlb4o9bvo.mp4",
+      "stagedAssetId": 917216404,
+      "caption": "Have you noticed how AI-generated videos are suddenly taking over every social media feed? From simple text prompts to complex, realistic motion in seconds, the content landscape is shifting fast. What are your thoughts on AI-created media?",
+      "hashtags": [
+        "#AIVideos",
+        "#ContentCreation",
+        "#FutureOfTech",
+        "#ArtificialIntelligence",
+        "#VideoProduction",
+        "#TechTrends",
+        "#NepalNewsPulse",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "tiktok_draft",
+        "youtube"
+      ],
+      "platformResults": [],
+      "telegramMessageId": 92,
+      "createdAt": "2026-12-21T18:11:53.061Z"
     }
   ]
 }
