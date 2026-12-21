@@ -133,12 +133,13 @@ export async function sendTelegramApprovalVideo(params: {
           inline_keyboard: [
             [
               { text: '✅ Publish All', callback_data: `pub:${shortCh}:${shortJob}:all` },
-              { text: '📘 FB + IG', callback_data: `pub:${shortCh}:${shortJob}:meta` },
+              { text: '📘 Facebook', callback_data: `pub:${shortCh}:${shortJob}:facebook` },
             ],
             [
               { text: '🎵 TikTok Draft', callback_data: `pub:${shortCh}:${shortJob}:tiktok` },
-              { text: '🗑️ Discard', callback_data: `dis:${shortCh}:${shortJob}` },
+              { text: '▶️ YouTube', callback_data: `pub:${shortCh}:${shortJob}:youtube` },
             ],
+            [{ text: '🗑️ Discard', callback_data: `dis:${shortCh}:${shortJob}` }],
           ],
         }
       : undefined;

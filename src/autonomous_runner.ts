@@ -61,14 +61,17 @@ function resolveTargetSubset(
   subset: string | undefined,
 ): ChannelPlatform[] {
   const s = (subset || 'all').toLowerCase();
+  if (s === 'facebook' || s === 'fb') {
+    return ['facebook'];
+  }
   if (s === 'meta') {
     const filtered = channelPlatforms.filter((p) => p === 'facebook' || p === 'instagram');
-    return filtered.length > 0 ? filtered : ['facebook', 'instagram'];
+    return filtered.length > 0 ? filtered : ['facebook'];
   }
   if (s === 'tiktok' || s === 'tiktok_draft') {
     return ['tiktok_draft'];
   }
-  if (s === 'youtube') {
+  if (s === 'youtube' || s === 'yt') {
     return ['youtube'];
   }
   return channelPlatforms;
