@@ -167,6 +167,35 @@
       "platformResults": [],
       "telegramMessageId": 67,
       "createdAt": "2026-12-21T13:12:48.531Z"
+    },
+    {
+      "jobId": "jxxauue3sy8",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-current-noodles-wai-wai-full-business-econ-jxxauue3sy8",
+      "title": "वाइवाइ विरुद्ध करेन्ट चाउचाउ #Shorts",
+      "topic": "रु ५० को Current Noodles ले कसरी हल्लायो Wai Wai को ४० वर्षको साम्राज्य? | Full Business Economics",
+      "sourceKind": "telegram",
+      "status": "pending_approval",
+      "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/nepal-news-pulse_jxxauue3sy8.mp4",
+      "stagedAssetId": 915960121,
+      "caption": "वाइवाइ विरुद्ध करेन्ट चाउचाउ\n\nमात्र रु ५० को करेन्ट चाउचाउले ४० वर्षदेखि बजारमा राज गरिरहेको वाइवाइको साम्राज्यलाई कसरी चुनौती दियो।\n\nNepal News Pulse — दैनिक समाचार • सरल विश्लेषण\n\nतपाईंको विचार कमेन्टमा लेख्नुहोस्!",
+      "hashtags": [
+        "#नेपाली",
+        "#ह्वाइटबोर्ड",
+        "#शिक्षा",
+        "#जानकारी",
+        "#Shorts",
+        "#Reels"
+      ],
+      "platforms": [
+        "facebook",
+        "instagram",
+        "tiktok_draft",
+        "youtube"
+      ],
+      "platformResults": [],
+      "telegramMessageId": 72,
+      "createdAt": "2026-12-21T13:18:58.991Z"
     }
   ]
 }
