@@ -246,9 +246,7 @@
       "title": "Coding the Fibonacci Sequence in Python #Shorts",
       "topic": "Python code explanation for Fibonacci series with visuals",
       "sourceKind": "telegram",
-      "status": "pending_approval",
-      "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/nepal-news-pulse_jxxkeaept9s.mp4",
-      "stagedAssetId": 917111837,
+      "status": "published",
       "caption": "Discover how nature's famous math pattern connects to clean Python code. Learn how loops and tuple unpacking make generating sequences fast and easy. How would you use this logic in your next project?",
       "hashtags": [
         "#Python",
@@ -267,9 +265,39 @@
         "tiktok_draft",
         "youtube"
       ],
-      "platformResults": [],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "2113108450092693",
+          "remoteUrl": "https://www.facebook.com/1337362452801630/videos/2113108450092693",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "instagram",
+          "ok": false,
+          "status": "skipped",
+          "message": "META_ACCESS_TOKEN / META_IG_USER_ID not configured for this channel"
+        },
+        {
+          "platform": "tiktok_draft",
+          "ok": true,
+          "status": "published",
+          "remoteId": "v_inbox_file~v2.7721815244372248597",
+          "remoteUrl": "https://www.tiktok.com/tiktokstudio",
+          "message": "Uploaded to TikTok Creator Inbox Drafts (open TikTok app to add sound & post!)"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube upload init failed (401): {\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"Unauthorized\",\n    \"errors\": [\n      {\n        \"message\": \"Unauthorized\",\n        \"domain\": \"youtube.header\",\n        \"reason\": \"youtubeSignupRequired\",\n        \"location\": \"Authorization\",\n        \"locationType\""
+        }
+      ],
       "telegramMessageId": 84,
-      "createdAt": "2026-12-21T17:46:34.675Z"
+      "createdAt": "2026-12-21T17:46:34.675Z",
+      "publishedAt": "2026-12-21T17:48:29.728Z"
     }
   ]
 }
