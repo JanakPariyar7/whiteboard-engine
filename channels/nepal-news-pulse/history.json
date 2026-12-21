@@ -204,7 +204,7 @@
       "title": "Why We Need Mosquitoes #Shorts",
       "topic": "Why we need mosquitos",
       "sourceKind": "telegram",
-      "status": "pending_approval",
+      "status": "published",
       "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/nepal-news-pulse_jxxip7c2722.mp4",
       "stagedAssetId": 916924353,
       "caption": "Ever wonder what would happen if every single mosquito on Earth vanished? From feeding wildlife to pollinating plants, these tiny insects do a lot more than just bite.\n\nDid you know males were pollinators? Drop your thoughts below!",
@@ -225,9 +225,19 @@
         "tiktok_draft",
         "youtube"
       ],
-      "platformResults": [],
+      "platformResults": [
+        {
+          "platform": "tiktok_draft",
+          "ok": true,
+          "status": "published",
+          "remoteId": "v_inbox_file~v2.7721804208432859188",
+          "remoteUrl": "https://www.tiktok.com/tiktokstudio",
+          "message": "Uploaded to TikTok Creator Inbox Drafts (open TikTok app to add sound & post!)"
+        }
+      ],
       "telegramMessageId": 77,
-      "createdAt": "2026-12-21T17:02:12.204Z"
+      "createdAt": "2026-12-21T17:02:12.204Z",
+      "publishedAt": "2026-12-21T17:04:32.091Z"
     }
   ]
 }
