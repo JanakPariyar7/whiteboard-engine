@@ -238,6 +238,38 @@
       "telegramMessageId": 77,
       "createdAt": "2026-12-21T17:02:12.204Z",
       "publishedAt": "2026-12-21T17:04:32.091Z"
+    },
+    {
+      "jobId": "jxxkeaept9s",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-python-code-explanation-for-fibonacci-seri-jxxkeaept9s",
+      "title": "Coding the Fibonacci Sequence in Python #Shorts",
+      "topic": "Python code explanation for Fibonacci series with visuals",
+      "sourceKind": "telegram",
+      "status": "pending_approval",
+      "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/nepal-news-pulse_jxxkeaept9s.mp4",
+      "stagedAssetId": 917111837,
+      "caption": "Discover how nature's famous math pattern connects to clean Python code. Learn how loops and tuple unpacking make generating sequences fast and easy. How would you use this logic in your next project?",
+      "hashtags": [
+        "#Python",
+        "#Coding",
+        "#Fibonacci",
+        "#Programming",
+        "#PythonTutorial",
+        "#LearnToCode",
+        "#TechShorts",
+        "#NepalNewsPulse",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "instagram",
+        "tiktok_draft",
+        "youtube"
+      ],
+      "platformResults": [],
+      "telegramMessageId": 84,
+      "createdAt": "2026-12-21T17:46:34.675Z"
     }
   ]
 }
