@@ -136,6 +136,37 @@
       "platformResults": [],
       "telegramMessageId": 62,
       "createdAt": "2026-12-21T07:04:12.986Z"
+    },
+    {
+      "jobId": "jxxahht3lr7",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-batman-vs-superman-jxxahht3lr7",
+      "title": "Batman vs Superman: Gods, Mortals, and the True Meaning of Power",
+      "topic": "Batman Vs superman",
+      "sourceKind": "telegram",
+      "status": "pending_approval",
+      "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/nepal-news-pulse_jxxahht3lr7.mp4",
+      "stagedAssetId": 915935137,
+      "caption": "When absolute godlike power meets relentless mortal preparation, an epic philosophical clash begins.\nBeyond the fists and gadgets, institutional fear and hidden hands drive them to the breaking point.\nCan shared humanity bridge the divide between a god and a mortal?\nDrop your thoughts in the comments below!",
+      "hashtags": [
+        "#BatmanVsSuperman",
+        "#DCComics",
+        "#WhiteboardAnimation",
+        "#Philosophy",
+        "#SuperheroAnalysis",
+        "#NepalNewsPulse",
+        "#MovieAnalysis",
+        "#Storytelling"
+      ],
+      "platforms": [
+        "facebook",
+        "instagram",
+        "tiktok_draft",
+        "youtube"
+      ],
+      "platformResults": [],
+      "telegramMessageId": 67,
+      "createdAt": "2026-12-21T13:12:48.531Z"
     }
   ]
 }
