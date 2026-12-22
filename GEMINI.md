@@ -73,8 +73,66 @@ whiteboard-engine/
 
 
 
-curl -X POST "https://api.telegram.org/bot<9111993357:AAFgJK0AKZoQ0Ry8HCeKrog89wblFk_M6ys>/setWebhook" \                                                                
-      -H "Content-Type: application/json" \                                                                                                 
-      -d '{"url":"https://whiteboard-engine-telegram-bridge.tungdung-studio.workers.dev","secret_token":"<Ohmytelegrambot@123>"}' 
+git pull --rebase --autostash origin main
+    git add src/ .github/workflows/ cloudflare-worker/ 
+    git commit -m "feat(telegram): conversational /start to /make wizard with 8 controls and per-topic prompt" 
+    git push origin main
 
-      curl "https://whiteboard-engine-telegram-bridge.tungdung-studio.workers.dev/setup-webhook?secret=Ohmytelegrambot@123"
+    to run
+
+
+  How the New Flow Works in Telegram                                                                                                        
+  
+  1. Send /start inside any channel Forum Topic (or /start @channel-id in DM).
+  2. Bot asks: "Send your Topic / Title (or YouTube link / Full Script)" — just reply with plain text.
+  3. Bot shows your interactive 8-Option Video Studio Card (pre-filled from that channel's defaults):                                       
+      1. Style: Big Text (Kinetic) ↔ Whiteboard Sketch + Visual Theme (Auto, Midnight, Magazine, Sketch, Blueprint, Comic, Emerald)         
+      2. Input Mode: 🤖 AI Writing / 📜 Exact Script / ▶ YouTube Video (auto-detected from URLs or long scripts, and 1-tap switchable)      
+      3. Language: 🇳🇵 Nepali ↔ 🇺🇸 English (auto-aligns Voice Model & Narrator Voice)                                                        
+      4. Video Format: 9:16 / 16:9 / 1:1 / 4:5 / 4:3
+      5. Length: 30s / 60s / 90s / 120s / 180s
+      6. Quality: 15fps (Fast) / 24fps (Cinema) / 30fps (HD)
+      7. Voice Model: Local NE (Free) / Edge Neural (Free) / Gemini TTS / OpenAI TTS
+      8. Narrator Voice: dynamically cycles the exact voices for that Voice Model & Language (Kala, Barsha, Chitwan, SetoBagh, Sagar,       
+      Hemkala, Andrew, Aria, Ryan, Puck, Kore, etc.)
+  
+      • 📝 Per-Topic Custom Prompt (This Video ONLY): Tap 📝 Set Topic Prompt (or send /prompt <instructions>) and type custom rules for    
+      just this video — never overwrites your channel’s permanent config!                                                                   
+  4. Send /make (or tap 🚀 Generate (/make)) → launches GitHub Actions with all 8 choices + your per-topic prompt, then clears the session  
+  cleanly.
+  5. For your next video, just send /start again!
+
+
+   curl -s "https://graph.facebook.com/v21.0/me/accounts?fields=id,name&access_token=EAAYmqqqUo5YBTTGhXaOhdLrZCiMSo1RXDczqMwEgjpmAHBHamstYprp4s4t8LYu5rZAxvq4yBGcxkmllgPXmMkoFZB9EkRZBOTOwZAHv5ujtv4RIlZAtVY4azgELtVE11lWEgJooRnnc9D0eay7OSnayZCLZBcqtA5PZB1KVAZBT0qxjITK6jrFUgJsAteux7RJwZDZD"                                     
+    echo ""
+
+
+     curl -s "https://graph.facebook.com/v21.0/me/accounts?fields=id,name,access_token&access_token=EAAYmqqqUo5YBTTGhXaOhdLrZCiMSo1RXDczqMwEgjpmAHBHamstYprp4s4t8LYu5rZAxvq4yBGcxkmllgPXmMkoFZB9EkRZBOTOwZAHv5ujtv4RIlZAtVY4azgELtVE11lWEgJooRnnc9D0eay7OSnayZCLZBcqtA5PZB1KVAZBT0qxjITK6jrFUgJsAteux7RJwZDZD" | node -e "const d =   
+    JSON.parse(require('fs').readFileSync(0,'utf8')); for (const p of d.data || []) console.log(p.name, '-> PAGE_ID:', p.id, '|             
+    PAGE_TOKEN:', p.access_token);"
+
+
+    curl -s "https://graph.facebook.com/v21.0/me/accounts?fields=id,name,access_token&access_token=EAAYmqqqUo5YBTTGhXaOhdLrZCiMSo1RXDczqMwEgjpmAHBHamstYprp4s4t8LYu5rZAxvq4yBGcxkmllgPXmMkoFZB9EkRZBOTOwZAHv5ujtv4RIlZAtVY4azgELtVE11lWEgJooRnnc9D0eay7OSnayZCLZBcqtA5PZB1KVAZBT0qxjITK6jrFUgJsAteux7RJwZDZD" | python3 -m json.tool
+
+
+    https://www.tiktok.com/v2/auth/authorize/?client_key=sbaw199pqbmqdvxvh2&scope=user.info.basic,video.upload&response_type=code&redirect_uri
+    =https%3A%2F%2Fwhiteboard-engine-telegram-bridge.tungdung-studio.workers.dev%2Ftiktok-callback&state=studio1 
+
+
+https://www.tiktok.com/v2/auth/authorize/?client_key=sbaw199pqbmqdvxvh2&scope=user.info.basic,video.upload&response_type=code&redirect_uri=https%3A%2F%2Fwhiteboard-engine-telegram-bridge.tungdung-studio.workers.dev%2Ftiktok-callback%2F&state=studio1
+
+
+     https://www.tiktok.com/v2/auth/authorize/?client_key=
+sbaw199pqbmqdvxvh2&scope=user.info.basic,video.upload&response_type=code&redirect_
+    uri=https%3A%2F%2Fwhiteboard-engine-telegram-bridge.tungdung-studio.workers.dev%2Ftiktok-callback&state=studio1
+
+
+        curl -s -X POST "https://open.tiktokapis.com/v2/oauth/token/" -H "Content-Type: application/x-www-form-urlencoded" -d                   
+    "client_key=sbaw199pqbmqdvxvh2&client_secret=sbaw199pqbmqdvxvh2&code=HpFEf8cu-90HKDmxNWcye2-rZIQq4bjhLs_wYZvZsrV_F9TsQgxfWz-Vqi697qcB5zXe7m-NBtAu_adcC4olT4XWifoST_0hJXXCBpV0goUhfR38I2n3KEVCvoHA6IUisgyDF3gzxANOReTdUsWrsuF4MUl6cT_Qaq5tBZlSbpupPv-BCXwQrdHNMX-fmEG8joSZX6W9DD5mZ1CvYEESxfYBUNcRC-h_quo4AybEbd1NWpwUCLPRoWImtVUsqkGlVkp3Y2a0-fiQgb-oN63Cpv5AQzXAXG2r0gLMbRN3a-DQX3KRqIK1xL--KHA*v!5749.s1&grant_type=authorization_code&redirect_uri=https://whi
+    teboard-engine-telegram-bridge.tungdung-studio.workers.dev/tiktok-callback" | python3 -m json.tool
+
+
+curl -s -X POST 'https://open.tiktokapis.com/v2/oauth/token/' -H 'Content-Type: application/x-www-form-urlencoded' --data-urlencode     
+    'client_key=sbaw199pqbmqdvxvh2' --data-urlencode 'client_secret=KDL3HIYXEqz8n5GhLTMaGCNY76WFNXmo' --data-urlencode 'code=HpFEf8cu-90HKDmxNWcye2-rZIQq4bjhLs_wYZvZsrV_F9TsQgxfWz-Vqi697qcB5zXe7m-NBtAu_adcC4olT4XWifoST_0hJXXCBpV0goUhfR38I2n3KEVCvoHA6IUisgyDF3gzxANOReTdUsWrsuF4MUl6cT_Qaq5tBZlSbpupPv-BCXwQrdHNMX-fmEG8joSZX6W9DD5mZ1CvYEESxfYBUNcRC-h_quo4AybEbd1NWpwUCLPRoWImtVUsqkGlVkp3Y2a0-fiQgb-oN63Cpv5AQzXAXG2r0gLMbRN3a-DQX3KRqIK1xL--KHA*v!5749.s1'
+    --data-urlencode 'grant_type=authorization_code' --data-urlencode
+    'redirect_uri=https://whiteboard-engine-telegram-bridge.tungdung-studio.workers.dev/tiktok-callback' | python3 -m json.tool

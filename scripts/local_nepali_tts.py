@@ -76,6 +76,17 @@ def run_piper_onnx(
             voice.synthesize(text, wf, **kwargs)
 
 
+def synthesize_piper_en_lessac(models_dir: Path, text: str, out_wav: Path) -> None:
+    """Offline neural English Piper fallback (en_US-lessac-medium) so English videos NEVER go silent."""
+    d = models_dir / "piper-en-lessac"
+    onnx = d / "en_US-lessac-medium.onnx"
+    cfg = d / "en_US-lessac-medium.onnx.json"
+    base = "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium"
+    download_file(f"{base}/en_US-lessac-medium.onnx", onnx)
+    download_file(f"{base}/en_US-lessac-medium.onnx.json", cfg)
+    run_piper_onnx(onnx, cfg, text, out_wav)
+
+
 def synthesize_piper_chitwan(models_dir: Path, text: str, out_wav: Path) -> None:
     d = models_dir / "piper-chitwan"
     onnx = d / "ne_NP-chitwan-medium.onnx"
@@ -303,6 +314,8 @@ def main() -> None:
         synthesize_eka(models_dir, text, out_wav, variant="v9", ref_wav=args.ref_wav, ref_text=args.ref_text)
     elif v == "eka-v7":
         synthesize_eka(models_dir, text, out_wav, variant="v7", ref_wav=args.ref_wav, ref_text=args.ref_text)
+    elif v == "piper-en-lessac":
+        synthesize_piper_en_lessac(models_dir, text, out_wav)
     elif v == "piper-chitwan":
         synthesize_piper_chitwan(models_dir, text, out_wav)
     elif v == "piper-seto-bagh":
