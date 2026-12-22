@@ -71,6 +71,34 @@
       "telegramMessageId": 119,
       "createdAt": "2026-12-22T15:58:40.614Z",
       "publishedAt": "2026-12-22T16:07:47.926Z"
+    },
+    {
+      "jobId": "jxyx20d7edo",
+      "channelId": "book-shorts-nepali",
+      "slug": "book-shorts-nepali-the-book-name-is-psychology-of-money-jxyx20d7edo",
+      "title": "द साइकोलोजी अफ मनी #Shorts",
+      "topic": "The book name is \"psychology of money\"",
+      "sourceKind": "telegram",
+      "status": "pending_approval",
+      "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/book-shorts-nepali_jxyx20d7edo.mp4",
+      "stagedAssetId": 922673440,
+      "caption": "द साइकोलोजी अफ मनी\n\nपैसाप्रतिको हाम्रो व्यवहार र सोचाइले कसरी जीवनको सफलता निर्धारण गर्छ भन्ने बारेको ६० सेकेन्डको सार।\n\nBook Shorts Nepali — ६० सेकेन्डमा किताबको सार\n\nतपाईंको विचार कमेन्टमा लेख्नुहोस्!",
+      "hashtags": [
+        "#नेपाली",
+        "#ह्वाइटबोर्ड",
+        "#शिक्षा",
+        "#जानकारी",
+        "#Shorts",
+        "#Reels"
+      ],
+      "platforms": [
+        "facebook",
+        "tiktok_draft",
+        "youtube"
+      ],
+      "platformResults": [],
+      "telegramMessageId": 130,
+      "createdAt": "2026-12-22T16:31:10.873Z"
     }
   ]
 }
