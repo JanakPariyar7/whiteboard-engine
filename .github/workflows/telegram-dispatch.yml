@@ -7,6 +7,7 @@ on:
       - telegram_approve
       - telegram_discard
       - telegram_toggle_mode
+      - telegram_set_prompt
 
 permissions:
   contents: write
@@ -135,6 +136,8 @@ jobs:
             if [ -n "$TG_CHANNEL_ID" ]; then TOGGLE_ARGS+=(--channel "$TG_CHANNEL_ID"); fi
             if [ -n "$TG_TOPIC_ID" ]; then TOGGLE_ARGS+=(--telegram-topic "$TG_TOPIC_ID"); fi
             npm run auto -- "${TOGGLE_ARGS[@]}"
+          elif [ "$TG_ACTION" = "telegram_set_prompt" ]; then
+            npm run auto -- --set-prompt-env TG_PAYLOAD_JSON
           elif [ "$TG_ACTION" = "telegram_generate" ]; then
             npm run auto -- --telegram-source --telegram-payload-env TG_PAYLOAD_JSON
           fi

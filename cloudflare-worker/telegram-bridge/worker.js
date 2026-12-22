@@ -266,6 +266,8 @@ async function fetchChannelDefaults(env, channelId, threadId) {
     tone: 'youtube-storyteller',
     media: 'on',
     customPrompt: '',
+    channelPrompt: '',
+    channelName: '',
   };
 
   const repo = cleanRepoSlug(env.GITHUB_REPO);
@@ -326,6 +328,8 @@ async function fetchChannelDefaults(env, channelId, threadId) {
       tone: cfg.promptTuning?.tonePreset || 'youtube-storyteller',
       media: cfg.video?.allowOpenMedia === false ? 'off' : 'on',
       customPrompt: '',
+      channelPrompt: cfg.promptTuning?.customInstructions || '',
+      channelName: cfg.name || cfg.id || '',
     };
   } catch {
     return fallback;
@@ -1029,7 +1033,7 @@ export default {
             `3. Tap any setting button to see all choices at once &amp; pick with 1 tap`,
             `4. Send <code>/make</code> (or tap 🚀 Generate) — then <code>/start</code> for your next video!`,
             ``,
-            `<b>Commands:</b> <code>/channels</code> • <code>/topicid</code> • <code>/prompt ...</code> • <code>/fast ...</code> • <code>/run</code> • <code>/auto on|off</code> • <code>/cancel</code>`,
+            `<b>Commands:</b> <code>/channels</code> • <code>/topicid</code> • <code>/showprompt</code> • <code>/setprompt ...</code> • <code>/prompt ...</code> • <code>/fast ...</code> • <code>/run</code> • <code>/auto on|off</code> • <code>/cancel</code>`,
           ].join('\n'),
         );
         return new Response('OK', { status: 200 });
@@ -1077,6 +1081,59 @@ export default {
       if (cmd === 'cancel') {
         await clearSession(env, chatId, threadId);
         await reply('✕ Active video draft cleared. Send <code>/start</code> anytime for a new video.');
+        return new Response('OK', { status: 200 });
+      }
+
+      if (cmd === 'showprompt') {
+        const { channelId } = parseChannelAndRest(rawArgs);
+        if (!channelId && !threadId) {
+          await reply('Send <code>/showprompt @channel-id</code> (or run <code>/showprompt</code> inside a channel Forum Topic).');
+          return new Response('OK', { status: 200 });
+        }
+        const defaults = await fetchChannelDefaults(env, channelId, threadId);
+        if (!defaults.channelId) {
+          await reply(`⚠️ No channel found for <code>${escapeHtml(channelId || 'topic #' + threadId)}</code>.`);
+          return new Response('OK', { status: 200 });
+        }
+        const current = defaults.channelPrompt?.trim();
+        await reply(
+          [
+            `<b>📝 Permanent Channel Prompt — ${escapeHtml(defaults.channelName || defaults.channelId)}</b> (<code>@${escapeHtml(defaults.channelId)}</code>)`,
+            `<b>Tone Preset:</b> <code>${escapeHtml(defaults.tone)}</code>`,
+            ``,
+            current
+              ? `<code>${escapeHtml(current.slice(0, 3200))}</code>`
+              : `<i>(None set yet — using the default director &amp; design prompt only.)</i>`,
+            ``,
+            `<i>Update permanently anytime:</i> <code>/setprompt Your custom channel rules...</code>\n<i>Clear:</i> <code>/setprompt clear</code>`,
+          ].join('\n'),
+        );
+        return new Response('OK', { status: 200 });
+      }
+
+      if (cmd === 'setprompt') {
+        const { channelId, rest } = parseChannelAndRest(rawArgs);
+        if (!channelId && !threadId) {
+          await reply('Usage: <code>/setprompt [@channel-id] Your permanent channel instructions...</code> (or run inside a channel Forum Topic).');
+          return new Response('OK', { status: 200 });
+        }
+        if (!rest) {
+          await reply(
+            `Usage inside a channel topic:\n<code>/setprompt Open with a hook, name the book &amp; author, give 3 crisp Nepali lessons, end with 1 habit.</code>\n\nTo clear: <code>/setprompt clear</code>\nTo view current: <code>/showprompt</code>`,
+          );
+          return new Response('OK', { status: 200 });
+        }
+        const isClear = /^clear$/i.test(rest.trim());
+        await dispatchGitHub(env, 'telegram_set_prompt', {
+          channelId,
+          telegramTopicId: threadId || 0,
+          customInstructions: isClear ? '' : rest.trim(),
+        });
+        await reply(
+          isClear
+            ? `⏳ Clearing permanent prompt for <code>${escapeHtml(channelId ? '@' + channelId : 'topic #' + threadId)}</code> (~15s)…`
+            : `⏳ Saving permanent channel prompt for <code>${escapeHtml(channelId ? '@' + channelId : 'topic #' + threadId)}</code> into GitHub (~15s)…`,
+        );
         return new Response('OK', { status: 200 });
       }
 

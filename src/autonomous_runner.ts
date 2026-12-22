@@ -526,6 +526,42 @@ async function main() {
     return;
   }
 
+  if (typeof args['set-prompt-env'] === 'string') {
+    const rawJson = process.env[args['set-prompt-env']]?.trim() || '';
+    if (!rawJson) throw new Error(`Missing env payload in ${args['set-prompt-env']}`);
+    const p = JSON.parse(rawJson) as {
+      channelId?: string;
+      telegramTopicId?: number | string;
+      customInstructions?: string;
+    };
+    let ch: ChannelConfig | null = null;
+    if (p.channelId && String(p.channelId).trim()) {
+      ch = getChannel(String(p.channelId).trim());
+    } else if (p.telegramTopicId) {
+      ch = findChannelByTelegramTopic(Number.parseInt(String(p.telegramTopicId), 10));
+    }
+    if (!ch) {
+      throw new Error('Channel not found for --set-prompt-env (pass channelId or telegramTopicId)');
+    }
+    const nextPrompt = String(p.customInstructions ?? '').trim();
+    const saved = saveChannel({
+      ...ch,
+      promptTuning: {
+        tonePreset: ch.promptTuning?.tonePreset || 'youtube-storyteller',
+        enableCriticPass: ch.promptTuning?.enableCriticPass ?? true,
+        customInstructions: nextPrompt,
+      },
+    });
+    console.log(`✓ Channel @${saved.id} permanent promptTuning.customInstructions updated (${nextPrompt.length} chars)`);
+    await sendTelegramMessage({
+      topicId: saved.telegramTopicId,
+      text: nextPrompt
+        ? `✅ <b>Permanent Channel Prompt Saved — ${saved.name}</b>\n\n<code>${nextPrompt.slice(0, 1200)}</code>\n\n<i>All future videos (both /start and scheduled runs) on this channel will automatically follow these rules alongside the core design prompt!</i>`
+        : `🧹 <b>Permanent Channel Prompt Cleared — ${saved.name}</b>\n<i>Channel now uses the default core design &amp; storytelling prompt.</i>`,
+    });
+    return;
+  }
+
   if (args['toggle-mode']) {
     const rawMode = String(args.mode || 'approval').toLowerCase();
     let ch: ChannelConfig | null = null;
