@@ -352,6 +352,36 @@
       "telegramMessageId": 92,
       "createdAt": "2026-12-21T18:11:53.061Z",
       "publishedAt": "2026-12-21T18:13:23.114Z"
+    },
+    {
+      "jobId": "jxyn9mhuvy0",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-why-do-we-need-money-for-jxyn9mhuvy0",
+      "title": "Why Do We Need Money? #Shorts",
+      "topic": "Why do we need money for",
+      "sourceKind": "telegram",
+      "status": "pending_approval",
+      "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/nepal-news-pulse_jxyn9mhuvy0.mp4",
+      "stagedAssetId": 921363893,
+      "caption": "Imagine trying to buy your morning coffee with a live chicken! That absurd friction is why humanity had to invent money.\n\nFrom primitive bartering to the invisible technology that powers global trade, how does cash really keep our world spinning?\n\nWhat would you trade a chicken for today?",
+      "hashtags": [
+        "#Money",
+        "#Economics",
+        "#Finance",
+        "#HistoryOfMoney",
+        "#Trade",
+        "#LearnWithMe",
+        "#NepalNewsPulse",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "tiktok_draft",
+        "youtube"
+      ],
+      "platformResults": [],
+      "telegramMessageId": 99,
+      "createdAt": "2026-12-22T11:57:28.902Z"
     }
   ]
 }
