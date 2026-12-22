@@ -9,7 +9,7 @@
       "title": "पैसाको मनोविज्ञान रहस्य #Shorts",
       "topic": "Psychology of money",
       "sourceKind": "telegram",
-      "status": "pending_approval",
+      "status": "failed",
       "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/book-shorts-nepali_jxyvxi3f718.mp4",
       "stagedAssetId": 922514502,
       "caption": "पैसाको मनोविज्ञान रहस्य\n\nपैसा कमाउनु मात्र ठूलो कुरा होइन, यसलाई सम्हाल्ने मानसिकता र व्यवहार नै सबैभन्दा महत्त्वपूर्ण हुन्छ।\n\nBook Shorts Nepali — ६० सेकेन्डमा किताबको सार\n\nतपाईंको विचार कमेन्टमा लेख्नुहोस्!",
@@ -26,7 +26,26 @@
         "tiktok_draft",
         "youtube"
       ],
-      "platformResults": [],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": false,
+          "status": "skipped",
+          "message": "META_ACCESS_TOKEN / META_FB_PAGE_ID not configured for this channel"
+        },
+        {
+          "platform": "tiktok_draft",
+          "ok": false,
+          "status": "skipped",
+          "message": "TIKTOK_REFRESH_TOKEN / TIKTOK_ACCESS_TOKEN not configured for this channel"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "skipped",
+          "message": "YouTube OAuth credentials not configured for this channel"
+        }
+      ],
       "telegramMessageId": 119,
       "createdAt": "2026-12-22T15:58:40.614Z"
     }
