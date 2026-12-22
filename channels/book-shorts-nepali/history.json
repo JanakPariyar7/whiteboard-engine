@@ -79,9 +79,7 @@
       "title": "द साइकोलोजी अफ मनी #Shorts",
       "topic": "The book name is \"psychology of money\"",
       "sourceKind": "telegram",
-      "status": "pending_approval",
-      "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/book-shorts-nepali_jxyx20d7edo.mp4",
-      "stagedAssetId": 922673440,
+      "status": "published",
       "caption": "द साइकोलोजी अफ मनी\n\nपैसाप्रतिको हाम्रो व्यवहार र सोचाइले कसरी जीवनको सफलता निर्धारण गर्छ भन्ने बारेको ६० सेकेन्डको सार।\n\nBook Shorts Nepali — ६० सेकेन्डमा किताबको सार\n\nतपाईंको विचार कमेन्टमा लेख्नुहोस्!",
       "hashtags": [
         "#नेपाली",
@@ -96,9 +94,35 @@
         "tiktok_draft",
         "youtube"
       ],
-      "platformResults": [],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1800512364366806",
+          "remoteUrl": "https://www.facebook.com/1526690407202791/videos/1800512364366806",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "tiktok_draft",
+          "ok": true,
+          "status": "published",
+          "remoteId": "v_inbox_file~v2.7722166995092965377",
+          "remoteUrl": "https://www.tiktok.com/tiktokstudio",
+          "message": "Uploaded to TikTok Creator Inbox Drafts (open TikTok app to add sound & post!)"
+        },
+        {
+          "platform": "youtube",
+          "ok": true,
+          "status": "published",
+          "remoteId": "XgXiRkwpepY",
+          "remoteUrl": "https://youtube.com/shorts/XgXiRkwpepY",
+          "message": "Published to YouTube (https://youtube.com/shorts/XgXiRkwpepY)"
+        }
+      ],
       "telegramMessageId": 130,
-      "createdAt": "2026-12-22T16:31:10.873Z"
+      "createdAt": "2026-12-22T16:31:10.873Z",
+      "publishedAt": "2026-12-22T16:33:03.836Z"
     }
   ]
 }
