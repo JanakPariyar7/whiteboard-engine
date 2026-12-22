@@ -1,5 +1,9 @@
 import * as XLSX from 'xlsx';
-import { GEMINI_TTS_VOICE_IDS, LOCAL_NEPALI_VOICE_IDS } from './2_tts_aligner.js';
+import {
+  CHATTERBOX_TURBO_VOICE_IDS,
+  GEMINI_TTS_VOICE_IDS,
+  LOCAL_NEPALI_VOICE_IDS,
+} from './2_tts_aligner.js';
 import {
   PRESENTATION_STYLES,
   TTS_PROVIDERS,
@@ -378,6 +382,11 @@ export function parseBatchSpreadsheet(
     const targetDurationSec = parseDurationSec(mapped.duration_sec || '', warnings);
     const presentationStyle = parsePresentationStyle(mapped.presentation_style || '', warnings);
     const ttsVoice = mapped.voice || undefined;
+    const isTurboVoice =
+      Boolean(ttsVoice) &&
+      (ttsVoice!.toLowerCase().startsWith('chatterbox-turbo:') ||
+        ttsVoice!.toLowerCase().startsWith('turbo:') ||
+        CHATTERBOX_TURBO_VOICE_IDS.has(ttsVoice!));
     const isLocalNepaliVoice =
       Boolean(ttsVoice) &&
       (ttsVoice!.toLowerCase().startsWith('local-ne:') || LOCAL_NEPALI_VOICE_IDS.has(ttsVoice!));
@@ -386,7 +395,15 @@ export function parseBatchSpreadsheet(
       (ttsVoice!.toLowerCase().startsWith('gemini:') || GEMINI_TTS_VOICE_IDS.has(ttsVoice!));
     const ttsProvider =
       parseTtsProvider(mapped.tts_provider || '') ??
-      (isLocalNepaliVoice ? 'local-nepali' : isGeminiVoice ? 'gemini' : ttsVoice ? 'edge' : undefined);
+      (isTurboVoice
+        ? 'chatterbox-turbo'
+        : isLocalNepaliVoice
+          ? 'local-nepali'
+          : isGeminiVoice
+            ? 'gemini'
+            : ttsVoice
+              ? 'edge'
+              : undefined);
     const fps = parseFps(mapped.fps || '');
     const preserveScript = parseBool(mapped.preserve_script, true);
     const useBrandKit = parseBool(mapped.use_brand_kit, true);

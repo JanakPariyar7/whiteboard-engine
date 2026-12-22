@@ -975,6 +975,9 @@ Multitask: 24</textarea>
                         <span class="field-label">Narrator Voice (Free Unlimited CPU / Edge)</span>
                         <input id="ch-voice" type="text" list="ch-voice-suggestions" placeholder="piper-kala or en-US-AndrewNeural" />
                         <datalist id="ch-voice-suggestions">
+                          <option value="turbo-male">🎙 Turbo Male (Chatterbox-Turbo EN — [chuckle]/[laugh] Free Local)</option>
+                          <option value="turbo-female">🎙 Turbo Female (Chatterbox-Turbo EN — [chuckle]/[laugh] Free Local)</option>
+                          <option value="turbo-clone">🧬 Turbo Cloned Voice (Uses channel voice_ref.wav)</option>
                           <option value="piper-kala">🇳🇵 Kala (Kathmandu Nepali — Free Local CPU)</option>
                           <option value="piper-kala-barsha">🇳🇵 Kala Barsha (Nepali Female — Free Local CPU)</option>
                           <option value="piper-chitwan">🇳🇵 Piper Chitwan (Nepali Male — Free Local CPU)</option>
@@ -1190,18 +1193,29 @@ Multitask: 24</textarea>
               <label class="field">
                 <span class="field-label">TTS_PROVIDER</span>
                 <select id="set-tts-provider">
-                  <option value="auto">Auto (Local Nepali Unlimited for NE • Edge/API for EN)</option>
+                  <option value="auto">Auto (Chatterbox-Turbo for EN • Local Nepali for NE)</option>
+                  <option value="chatterbox-turbo">🎙 Chatterbox-Turbo ONNX (Primary EN — Free Local + [laugh]/[chuckle] + Cloning)</option>
                   <option value="local-nepali">🇳🇵 Local Nepali Neural (100% Free Unlimited — Eka / Piper / NGO)</option>
                   <option value="gemini">✨ Gemini Native Expressive TTS (API Quota)</option>
-                  <option value="edge">Edge Neural TTS (Free Unlimited)</option>
+                  <option value="edge">Edge Neural TTS (Free Unlimited — Fast Cloud)</option>
                   <option value="openai">OpenAI TTS (requires key)</option>
                   <option value="elevenlabs">ElevenLabs (requires key)</option>
                   <option value="local">Local Offline OS TTS</option>
                 </select>
               </label>
               <label class="field">
+                <span class="field-label">CHATTERBOX_TURBO_VOICE (Primary English)</span>
+                <select id="set-turbo-voice"></select>
+              </label>
+            </div>
+            <div class="settings-two-col" style="margin-top:8px">
+              <label class="field">
                 <span class="field-label">LOCAL_NEPALI_VOICE (Zero Quota Limit!)</span>
                 <select id="set-local-nepali-voice"></select>
+              </label>
+              <label class="field">
+                <span class="field-label">CHATTERBOX_REF_WAV (Optional 5-10s EN Voice Clone WAV/MP3)</span>
+                <input id="set-turbo-ref-wav" type="text" placeholder="/path/to/my_english_voice.wav (or channels/<id>/voice_ref.wav)" />
               </label>
             </div>
             <div class="settings-two-col" style="margin-top:8px">

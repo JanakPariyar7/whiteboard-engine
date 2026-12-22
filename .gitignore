@@ -13,5 +13,7 @@ channels/*/secrets.json
 
 # Generated videos, frames, cached models, and local runtime state
 output/
+__pycache__/
+*.pyc
 *.log
 .DS_Store

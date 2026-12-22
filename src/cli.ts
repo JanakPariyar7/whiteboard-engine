@@ -54,8 +54,8 @@ Options:
   --no-brand-kit       Ignore saved Brand Kit theme, logo, and assets
   --no-dynamic-assets  Skip dynamic SVG/animated asset synthesis sub-engine
   --fps <number>       Output frame rate (default: 30)
-  --tts <provider>     Audio model: auto | local-nepali | gemini | edge | openai | elevenlabs | local (default: auto)
-  --voice <name>       Voice ID (e.g., eka-v9, piper-chitwan, piper-kala, Puck, en-US-AndrewNeural)
+  --tts <provider>     Audio model: auto | chatterbox-turbo | local-nepali | gemini | edge | openai | elevenlabs | local (default: auto)
+  --voice <name>       Voice ID (e.g., turbo-male, turbo-female, piper-kala, en-US-AndrewNeural)
   --no-cursor          Disable simulated whiteboard pen & grab-hand cursor overlay
   --keep-frames        Keep intermediate PNG frames in output/<slug>/frames/
   --out <dir>          Root output directory (default: ./output)
@@ -179,8 +179,8 @@ function parseCliArgs(argv: readonly string[]): CliRunOptions | null {
     }
     if (arg === '--tts') {
       const next = argv[++i]?.toLowerCase();
-      if (!next || !['auto', 'local-nepali', 'gemini', 'edge', 'openai', 'elevenlabs', 'local'].includes(next)) {
-        throw new Error(`Invalid --tts value "${next}". Use: auto, local-nepali, gemini, edge, openai, elevenlabs, or local.`);
+      if (!next || !['auto', 'chatterbox-turbo', 'local-nepali', 'gemini', 'edge', 'openai', 'elevenlabs', 'local'].includes(next)) {
+        throw new Error(`Invalid --tts value "${next}". Use: auto, chatterbox-turbo, local-nepali, gemini, edge, openai, elevenlabs, or local.`);
       }
       ttsProvider = next as TtsProviderChoice;
       continue;

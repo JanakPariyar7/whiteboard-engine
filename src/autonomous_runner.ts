@@ -3,7 +3,12 @@ import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fetchYouTubeContext } from './0_youtube_ingestor.js';
 import { planStoryboard } from './1_script_planner.js';
-import { alignVoiceover, GEMINI_TTS_VOICE_IDS, LOCAL_NEPALI_VOICE_IDS } from './2_tts_aligner.js';
+import {
+  alignVoiceover,
+  CHATTERBOX_TURBO_VOICE_IDS,
+  GEMINI_TTS_VOICE_IDS,
+  LOCAL_NEPALI_VOICE_IDS,
+} from './2_tts_aligner.js';
 import { TONE_PRESETS, type TonePresetId } from './prompt_config.js';
 import {
   PRESENTATION_STYLES,
@@ -111,8 +116,9 @@ export interface ChannelRunOverrides {
 }
 
 function inferProviderForVoice(voice: string, fallback: TtsProviderChoice): TtsProviderChoice {
-  const clean = voice.replace(/^(local-ne:|gemini:)/i, '').trim();
+  const clean = voice.replace(/^(local-ne:|gemini:|chatterbox-turbo:|turbo:)/i, '').trim();
   if (!clean) return fallback;
+  if (CHATTERBOX_TURBO_VOICE_IDS.has(clean)) return 'chatterbox-turbo';
   if (LOCAL_NEPALI_VOICE_IDS.has(clean)) return 'local-nepali';
   if (GEMINI_TTS_VOICE_IDS.has(clean)) return 'gemini';
   if (/Neural$/i.test(clean)) return 'edge';
@@ -233,14 +239,17 @@ export async function runAutonomousChannel(options: {
   });
   writeFileSync(path.join(outputDir, 'storyboard.json'), JSON.stringify(storyboard, null, 2), 'utf8');
 
-  // 2. Synthesize Narration (Local Nepali Piper/Kala or Edge Neural — 0 Gemini TTS tokens!)
+  // 2. Synthesize Narration (Chatterbox-Turbo EN / Local Nepali Piper-Kala / Edge Neural — $0 TTS!)
+  const channelVoiceRef = path.join(process.cwd(), 'channels', channel.id, 'voice_ref.wav');
+  const refWavPath = existsSync(channelVoiceRef) ? channelVoiceRef : undefined;
   console.log(
-    `[Auto:${channel.id}] Module 2: Synthesizing narration (${channel.video.ttsProvider}:${channel.video.ttsVoice || 'default'})...`,
+    `[Auto:${channel.id}] Module 2: Synthesizing narration (${channel.video.ttsProvider}:${channel.video.ttsVoice || 'default'}${refWavPath ? ' • cloned channel voice_ref.wav' : ''})...`,
   );
   const timedStoryboard = await alignVoiceover(storyboard, outputDir, {
     ttsProvider: channel.video.ttsProvider,
     ttsVoice: channel.video.ttsVoice || undefined,
     language: channel.video.language,
+    refWavPath,
   });
   writeFileSync(
     path.join(outputDir, 'storyboard.json'),
@@ -682,7 +691,7 @@ async function main() {
   }
   if (typeof args['tts-provider'] === 'string' && args['tts-provider'].trim()) {
     const p = args['tts-provider'].trim().toLowerCase();
-    if (['auto', 'local-nepali', 'edge', 'gemini', 'openai', 'elevenlabs', 'local'].includes(p)) {
+    if (['auto', 'chatterbox-turbo', 'local-nepali', 'edge', 'gemini', 'openai', 'elevenlabs', 'local'].includes(p)) {
       overrides.ttsProvider = p as TtsProviderChoice;
     }
   }

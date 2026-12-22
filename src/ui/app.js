@@ -114,6 +114,7 @@ function switchTab(tabName) {
 }
 
 function populateSidebarVoices() {
+  const turboVoices = state.status?.chatterboxTurboVoices || [];
   const edgeVoices = state.status?.edgeVoices || [];
   const geminiVoices = state.status?.geminiVoices || [];
   const localNeVoices = state.status?.localNepaliVoices || [];
@@ -133,7 +134,21 @@ function populateSidebarVoices() {
         : hasGemini
           ? '<option value="">Auto Nepali (✨ Gemini Native Puck)</option>'
           : '<option value="">Auto Nepali (Edge Sagar Neural)</option>'
-      : '<option value="">Default (' + escapeHtml(state.status?.activeTts || 'Configured') + ')</option>';
+      : hasLocalNe
+        ? '<option value="">Auto English (🎙 Chatterbox-Turbo Expressive)</option>'
+        : '<option value="">Default (' + escapeHtml(state.status?.activeTts || 'Configured') + ')</option>';
+
+  if (turboVoices.length > 0 && lang === 'en') {
+    const grpTurbo = document.createElement('optgroup');
+    grpTurbo.label = '🎙 Chatterbox-Turbo (Primary EN — Free Local + [chuckle]/[laugh] + Cloning)';
+    for (const v of turboVoices) {
+      const opt = document.createElement('option');
+      opt.value = `chatterbox-turbo:${v.id}`;
+      opt.textContent = `🎙 ${v.label}`;
+      grpTurbo.appendChild(opt);
+    }
+    sidebarVoice.appendChild(grpTurbo);
+  }
 
   if (localNeVoices.length > 0) {
     const grpLocalNe = document.createElement('optgroup');
@@ -162,7 +177,7 @@ function populateSidebarVoices() {
   }
 
   const grpEdge = document.createElement('optgroup');
-  grpEdge.label = 'Microsoft Edge Neural (Free Unlimited)';
+  grpEdge.label = 'Microsoft Edge Neural (Free Unlimited — Fast Cloud)';
   for (const v of [...matchingEdge, ...otherEdge]) {
     const opt = document.createElement('option');
     opt.value = v.id;
@@ -173,6 +188,8 @@ function populateSidebarVoices() {
 
   if (prevVal && [...sidebarVoice.options].some((o) => o.value === prevVal)) {
     sidebarVoice.value = prevVal;
+  } else if (lang === 'en' && hasLocalNe && turboVoices.length > 0) {
+    sidebarVoice.value = `chatterbox-turbo:${state.status?.settings?.CHATTERBOX_TURBO_VOICE || 'turbo-male'}`;
   } else if (lang === 'ne' && hasLocalNe) {
     sidebarVoice.value = `local-ne:${state.status?.settings?.LOCAL_NEPALI_VOICE || 'piper-kala'}`;
   } else if (lang === 'ne' && hasGemini) {
@@ -225,6 +242,17 @@ async function loadStatus() {
     opt.value = v.id;
     opt.textContent = v.label;
     settingsEdgeVoice.appendChild(opt);
+  }
+
+  const settingsTurboVoice = $('set-turbo-voice');
+  if (settingsTurboVoice) {
+    settingsTurboVoice.innerHTML = '';
+    for (const v of status.chatterboxTurboVoices || []) {
+      const opt = document.createElement('option');
+      opt.value = v.id;
+      opt.textContent = v.label;
+      settingsTurboVoice.appendChild(opt);
+    }
   }
 
   const settingsLocalNeVoice = $('set-local-nepali-voice');
@@ -309,6 +337,8 @@ function openSettingsModal() {
   }
 
   $('set-tts-provider').value = s.TTS_PROVIDER || 'auto';
+  if ($('set-turbo-voice')) $('set-turbo-voice').value = s.CHATTERBOX_TURBO_VOICE || 'turbo-male';
+  if ($('set-turbo-ref-wav')) $('set-turbo-ref-wav').value = s.CHATTERBOX_REF_WAV || '';
   $('set-edge-voice').value = s.EDGE_TTS_VOICE || 'en-US-AndrewNeural';
   if ($('set-local-nepali-voice')) $('set-local-nepali-voice').value = s.LOCAL_NEPALI_VOICE || 'piper-kala';
   if ($('set-nepali-ref-wav')) $('set-nepali-ref-wav').value = s.NEPALI_CLONE_REF_WAV || '';
@@ -336,6 +366,8 @@ async function handleSaveSettings(event) {
   event.preventDefault();
   const payload = {
     TTS_PROVIDER: $('set-tts-provider').value,
+    CHATTERBOX_TURBO_VOICE: $('set-turbo-voice')?.value || 'turbo-male',
+    CHATTERBOX_REF_WAV: $('set-turbo-ref-wav')?.value.trim() || '',
     EDGE_TTS_VOICE: $('set-edge-voice').value,
     LOCAL_NEPALI_VOICE: $('set-local-nepali-voice')?.value || 'piper-kala',
     NEPALI_CLONE_REF_WAV: $('set-nepali-ref-wav')?.value.trim() || '',
@@ -1485,6 +1517,9 @@ function escapeHtml(str) {
 function resolveVoiceSelectionPayload() {
   const selectedVoice = $('opt-voice')?.value || '';
   if (!selectedVoice) return {};
+  if (selectedVoice.startsWith('chatterbox-turbo:')) {
+    return { ttsProvider: 'chatterbox-turbo', ttsVoice: selectedVoice.slice('chatterbox-turbo:'.length) };
+  }
   if (selectedVoice.startsWith('local-ne:')) {
     return { ttsProvider: 'local-nepali', ttsVoice: selectedVoice.slice('local-ne:'.length) };
   }
@@ -3866,7 +3901,13 @@ async function handleSaveChannel(event) {
   const lang = $('ch-lang').value;
   const voice = $('ch-voice').value.trim();
   const ttsProvider =
-    lang === 'ne' && (!voice || !voice.includes('Neural')) ? 'local-nepali' : voice ? 'edge' : 'auto';
+    voice.startsWith('turbo-')
+      ? 'chatterbox-turbo'
+      : lang === 'ne' && (!voice || !voice.includes('Neural'))
+        ? 'local-nepali'
+        : voice
+          ? 'edge'
+          : 'auto';
   const apiUrl = $('ch-api-url').value.trim();
   const rssFeeds = ($('ch-rss').value || '')
     .split(/\r?\n/)

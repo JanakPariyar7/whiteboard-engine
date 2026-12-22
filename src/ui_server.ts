@@ -22,6 +22,7 @@ import {
 } from './1_script_planner.js';
 import {
   alignVoiceover,
+  CHATTERBOX_TURBO_VOICES,
   EDGE_NEURAL_VOICES,
   GEMINI_TTS_VOICES,
   getLocalNepaliTtsStatus,
@@ -344,17 +345,19 @@ async function getProviderStatus() {
   const llm = await detectLlmProvider();
   const effectiveTts = resolveEffectiveTtsConfig();
   const activeTts =
-    effectiveTts.provider === 'local-nepali'
-      ? `Local Nepali (${effectiveTts.voice})`
-      : effectiveTts.provider === 'gemini'
-        ? `Gemini Native TTS (${effectiveTts.voice})`
-        : effectiveTts.provider === 'openai'
-          ? `OpenAI (${process.env.OPENAI_TTS_MODEL || 'tts-1-hd'} • ${effectiveTts.voice})`
-          : effectiveTts.provider === 'elevenlabs'
-            ? `ElevenLabs (${process.env.ELEVENLABS_MODEL_ID || 'eleven_multilingual_v2'})`
-            : effectiveTts.provider === 'edge'
-              ? `Edge Neural (${effectiveTts.voice})`
-              : 'Local System TTS';
+    effectiveTts.provider === 'chatterbox-turbo'
+      ? `Chatterbox-Turbo (${effectiveTts.voice})`
+      : effectiveTts.provider === 'local-nepali'
+        ? `Local Nepali (${effectiveTts.voice})`
+        : effectiveTts.provider === 'gemini'
+          ? `Gemini Native TTS (${effectiveTts.voice})`
+          : effectiveTts.provider === 'openai'
+            ? `OpenAI (${process.env.OPENAI_TTS_MODEL || 'tts-1-hd'} • ${effectiveTts.voice})`
+            : effectiveTts.provider === 'elevenlabs'
+              ? `ElevenLabs (${process.env.ELEVENLABS_MODEL_ID || 'eleven_multilingual_v2'})`
+              : effectiveTts.provider === 'edge'
+                ? `Edge Neural (${effectiveTts.voice})`
+                : 'Local System TTS';
 
   return {
     llmConfigured: llm.configured,
@@ -365,6 +368,7 @@ async function getProviderStatus() {
     activeTts,
     ffmpegPath,
     activeJobId,
+    chatterboxTurboVoices: CHATTERBOX_TURBO_VOICES,
     edgeVoices: EDGE_NEURAL_VOICES,
     geminiVoices: GEMINI_TTS_VOICES,
     localNepaliVoices: LOCAL_NEPALI_VOICES,
@@ -373,6 +377,8 @@ async function getProviderStatus() {
     telegramConfigured: Boolean(getTelegramConfig()),
     settings: {
       TTS_PROVIDER: process.env.TTS_PROVIDER || 'auto',
+      CHATTERBOX_TURBO_VOICE: process.env.CHATTERBOX_TURBO_VOICE || 'turbo-male',
+      CHATTERBOX_REF_WAV: process.env.CHATTERBOX_REF_WAV || '',
       EDGE_TTS_VOICE: process.env.EDGE_TTS_VOICE || 'en-US-AndrewNeural',
       LOCAL_NEPALI_VOICE: process.env.LOCAL_NEPALI_VOICE || 'piper-kala',
       NEPALI_CLONE_REF_WAV: process.env.NEPALI_CLONE_REF_WAV || '',
@@ -410,6 +416,8 @@ async function getProviderStatus() {
 function updateEnvSettings(updates: Record<string, string | null>): void {
   const allowedKeys = new Set([
     'TTS_PROVIDER',
+    'CHATTERBOX_TURBO_VOICE',
+    'CHATTERBOX_REF_WAV',
     'EDGE_TTS_VOICE',
     'LOCAL_NEPALI_VOICE',
     'NEPALI_CLONE_REF_WAV',

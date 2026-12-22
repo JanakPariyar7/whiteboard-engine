@@ -299,7 +299,16 @@ export function computeDurationTargets(
   };
 }
 
-export const TTS_PROVIDERS = ['auto', 'local-nepali', 'gemini', 'edge', 'openai', 'elevenlabs', 'local'] as const;
+export const TTS_PROVIDERS = [
+  'auto',
+  'chatterbox-turbo',
+  'local-nepali',
+  'gemini',
+  'edge',
+  'openai',
+  'elevenlabs',
+  'local',
+] as const;
 export type TtsProviderChoice = (typeof TTS_PROVIDERS)[number];
 
 export const WordTimingSchema = z.object({

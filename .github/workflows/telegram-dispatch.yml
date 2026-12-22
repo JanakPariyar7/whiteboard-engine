@@ -79,7 +79,7 @@ jobs:
         if: github.event.action == 'telegram_generate' && steps.pw-cache.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps chromium
 
-      - name: Cache Local Nepali TTS Venv (Generate only)
+      - name: Cache Local TTS Venv & Models (Generate only)
         if: github.event.action == 'telegram_generate'
         uses: actions/cache@v4
         id: nepali-tts-cache
@@ -87,7 +87,11 @@ jobs:
           path: |
             vendor/nepali-tts-venv
             output/_nepali_tts_models
-          key: nepali-tts-${{ runner.os }}-v1
+            output/_chatterbox_turbo_models
+          key: local-tts-${{ runner.os }}-v2
+          restore-keys: |
+            local-tts-${{ runner.os }}-
+            nepali-tts-${{ runner.os }}-
 
       - name: Setup Local Nepali TTS Venv (Generate only)
         if: github.event.action == 'telegram_generate' && steps.nepali-tts-cache.outputs.cache-hit != 'true'

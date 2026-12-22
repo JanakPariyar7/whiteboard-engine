@@ -212,11 +212,14 @@ function resolveKineticTheme(storyboard: TimedStoryboard): KineticTheme {
  * or character-weighted fallback timings for OpenAI/ElevenLabs/local TTS).
  */
 function ensureBeatWordTimings(beat: TimedStoryboardBeat): WordTiming[] {
+  const cleanTag = (s: string) =>
+    s.replace(/\s*\[(?:laugh|chuckle|sigh|gasp|cough|clear\s+throat|shush|groan|snort|sniff)\]\s*/gi, ' ').trim();
   if (Array.isArray(beat.wordTimings) && beat.wordTimings.length >= 2) {
-    return beat.wordTimings;
+    return beat.wordTimings
+      .map((w) => ({ ...w, text: cleanTag(w.text) }))
+      .filter((w) => w.text.length > 0);
   }
-  const tokens = beat.narration
-    .trim()
+  const tokens = cleanTag(beat.narration)
     .split(/\s+/)
     .filter(Boolean);
   if (tokens.length === 0) return [];

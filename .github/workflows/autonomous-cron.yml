@@ -22,7 +22,7 @@ permissions:
 jobs:
   run-channels:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -83,14 +83,18 @@ jobs:
         if: steps.pw-cache.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps chromium
 
-      - name: Cache Local Nepali TTS Venv & Models
+      - name: Cache Local TTS Venv & Models (Nepali Piper/Kala + English Chatterbox-Turbo q4)
         uses: actions/cache@v4
         id: nepali-tts-cache
         with:
           path: |
             vendor/nepali-tts-venv
             output/_nepali_tts_models
-          key: nepali-tts-${{ runner.os }}-v1
+            output/_chatterbox_turbo_models
+          key: local-tts-${{ runner.os }}-v2
+          restore-keys: |
+            local-tts-${{ runner.os }}-
+            nepali-tts-${{ runner.os }}-
 
       - name: Setup Local Nepali TTS Venv (Zero Gemini TTS Quota!)
         if: steps.nepali-tts-cache.outputs.cache-hit != 'true'

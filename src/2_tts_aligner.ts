@@ -27,6 +27,25 @@ const STOP_WORDS = new Set([
   'your', 'our', 'into', 'via', 'all',
 ]);
 
+export const CHATTERBOX_TURBO_VOICES = [
+  { id: 'turbo-male', label: 'Turbo Male (Expressive Local — [chuckle]/[laugh] • Zero-Cost CPU)' },
+  { id: 'turbo-female', label: 'Turbo Female (Expressive Local — [chuckle]/[laugh] • Zero-Cost CPU)' },
+  { id: 'turbo-clone', label: 'Turbo Cloned Voice (Uses CHATTERBOX_REF_WAV or channel voice_ref.wav)' },
+] as const;
+
+export const CHATTERBOX_TURBO_VOICE_IDS = new Set<string>(CHATTERBOX_TURBO_VOICES.map((v) => v.id));
+
+const PARALINGUISTIC_TAG_RE =
+  /\s*\[(?:laugh|chuckle|sigh|gasp|cough|clear\s+throat|shush|groan|snort|sniff)\]\s*/gi;
+
+/**
+ * Strips Chatterbox-Turbo paralinguistic cues like [chuckle] or [laugh] for displayed
+ * subtitles, on-screen labels, and non-Chatterbox TTS providers.
+ */
+export function stripParalinguisticTags(text: string): string {
+  return (text || '').replace(PARALINGUISTIC_TAG_RE, ' ').replace(/\s+/g, ' ').trim();
+}
+
 export const LOCAL_NEPALI_VOICES = [
   { id: 'piper-kala', label: 'Kala (Studio Kathmandu Nepali — 50× Real-Time CPU, No eSpeak)', engine: 'piper' },
   { id: 'piper-kala-barsha', label: 'Kala Barsha (Studio Human Kathmandu Nepali — 50× CPU)', engine: 'piper' },
@@ -75,6 +94,8 @@ export interface TtsAlignOptions {
   ttsProvider?: TtsProviderChoice;
   ttsVoice?: string;
   language?: VideoLanguage;
+  /** Optional 5-10s WAV/MP3 reference voice clip for Chatterbox-Turbo zero-shot cloning */
+  refWavPath?: string;
 }
 
 async function commandExists(bin: string): Promise<boolean> {
@@ -87,8 +108,29 @@ async function commandExists(bin: string): Promise<boolean> {
   }
 }
 
-async function synthesizeEdgeNeural(
-  text: string,
+/**
+ * Cleans spoken narration before sending to Microsoft Edge Neural TTS (SSML XML).
+ * Prevents broken XML (<, >, &) or markdown symbols from causing dropped/muted beats!
+ */
+function sanitizeTextForEdgeTts(raw: string): string {
+  return stripParalinguisticTags(raw)
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/__([^_]+)__/g, '$1')
+    .replace(/&/g, ' and ')
+    .replace(/<=/g, ' less than or equal to ')
+    .replace(/>=/g, ' greater than or equal to ')
+    .replace(/</g, ' less than ')
+    .replace(/>/g, ' greater than ')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, ' ')
+    .replace(/[#*_~|]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+async function synthesizeEdgeNeuralOnce(
+  cleanText: string,
   outPath: string,
   voiceName: string,
 ): Promise<WordTiming[]> {
@@ -97,7 +139,7 @@ async function synthesizeEdgeNeural(
     await tts.setMetadata(voiceName, OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3, {
       wordBoundaryEnabled: true,
     });
-    const { audioStream, metadataStream } = tts.toStream(text);
+    const { audioStream, metadataStream } = tts.toStream(cleanText);
     const chunks: Buffer[] = [];
     const words: WordTiming[] = [];
 
@@ -130,13 +172,20 @@ async function synthesizeEdgeNeural(
     }
 
     await new Promise<void>((resolve, reject) => {
-      audioStream.once('end', () => resolve());
-      audioStream.once('error', reject);
+      const timer = setTimeout(() => reject(new Error('Edge Neural TTS stream timeout (25s)')), 25_000);
+      audioStream.once('end', () => {
+        clearTimeout(timer);
+        resolve();
+      });
+      audioStream.once('error', (err) => {
+        clearTimeout(timer);
+        reject(err);
+      });
     });
 
     const audioBuf = Buffer.concat(chunks);
-    if (audioBuf.length < 100) {
-      throw new Error('Edge Neural TTS returned empty audio stream');
+    if (audioBuf.length < 1200) {
+      throw new Error(`Edge Neural TTS returned truncated audio (${audioBuf.length} bytes)`);
     }
     writeFileSync(outPath, audioBuf);
     return words;
@@ -147,6 +196,49 @@ async function synthesizeEdgeNeural(
       // ignore close errors
     }
   }
+}
+
+/**
+ * Reliable Edge Neural TTS with SSML sanitization, 3x retry with backoff,
+ * and automatic duration sanity checking so English beats NEVER break or mute mid-video!
+ */
+async function synthesizeEdgeNeural(
+  text: string,
+  outPath: string,
+  voiceName: string,
+): Promise<WordTiming[]> {
+  const cleanText = sanitizeTextForEdgeTts(text) || 'Continuing to the next point.';
+  const wordCount = cleanText.split(/\s+/).filter(Boolean).length;
+  // Reasonable minimum duration: ~110ms per word (prevents truncated WebSocket audio!)
+  const minReasonableMs = wordCount >= 5 ? Math.min(2400, wordCount * 110) : 300;
+
+  let lastErr: unknown = null;
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      const voiceToUse =
+        attempt === 3 && voiceName.startsWith('en-') && voiceName !== 'en-US-AriaNeural'
+          ? 'en-US-AriaNeural'
+          : voiceName;
+      const words = await synthesizeEdgeNeuralOnce(cleanText, outPath, voiceToUse);
+      const durMs = await probeDurationMs(outPath).catch(() => 0);
+      if (durMs < minReasonableMs) {
+        throw new Error(
+          `Edge TTS returned suspiciously short audio (${durMs}ms for ${wordCount} words)`,
+        );
+      }
+      return words;
+    } catch (err) {
+      lastErr = err;
+      if (attempt < 3) {
+        const delayMs = attempt * 750;
+        console.warn(
+          `[Module 2] Edge TTS attempt ${attempt}/3 failed (${err instanceof Error ? err.message : String(err)}); retrying in ${delayMs}ms...`,
+        );
+        await new Promise((r) => setTimeout(r, delayMs));
+      }
+    }
+  }
+  throw lastErr instanceof Error ? lastErr : new Error(String(lastErr));
 }
 
 async function synthesizeOpenAI(
@@ -171,7 +263,7 @@ async function synthesizeOpenAI(
   const response = await client.audio.speech.create({
     model,
     voice,
-    input: text,
+    input: stripParalinguisticTags(text),
     response_format: 'mp3',
   });
   const arrayBuffer = await response.arrayBuffer();
@@ -195,7 +287,7 @@ async function synthesizeElevenLabs(
       Accept: 'audio/mpeg',
     },
     body: JSON.stringify({
-      text,
+      text: stripParalinguisticTags(text),
       model_id: modelId,
       voice_settings: {
         stability: 0.5,
@@ -248,7 +340,7 @@ async function synthesizeGeminiNativeTts(
     new Set([preferredModel, 'gemini-3.1-flash-tts-preview', 'gemini-2.5-flash-preview-tts']),
   );
 
-  const cleanText = text.normalize('NFC').trim();
+  const cleanText = stripParalinguisticTags(text).normalize('NFC').trim();
   const prompt =
     language === 'ne'
       ? `Read ONLY the following Nepali narration aloud in a warm, natural, expressive Kathmandu Nepali storyteller voice with clear pronunciation and smooth pacing. Do not speak any intro, label, or extra words:\n\n${cleanText}`
@@ -339,6 +431,85 @@ export async function getLocalNepaliTtsStatus(): Promise<Record<string, unknown>
   }
 }
 
+async function synthesizeChatterboxTurboSingle(
+  text: string,
+  outWavPath: string,
+  voiceId: string,
+  refWavOverride?: string,
+): Promise<void> {
+  const py = resolveLocalNepaliPython();
+  const scriptPath = path.resolve(process.cwd(), 'scripts', 'chatterbox_turbo_tts.py');
+  const args = [
+    scriptPath,
+    '--voice',
+    voiceId || 'turbo-male',
+    '--text',
+    text.normalize('NFC').trim(),
+    '--out',
+    outWavPath,
+  ];
+  const refWav = refWavOverride?.trim() || process.env.CHATTERBOX_REF_WAV?.trim();
+  if (refWav && existsSync(refWav)) {
+    args.push('--ref-wav', refWav);
+  }
+  const env = { ...process.env };
+  try {
+    env.FFMPEG_PATH = resolveMediaBinaries().ffmpeg;
+  } catch {
+    // system ffmpeg fallback
+  }
+  try {
+    await execFileAsync(py, args, {
+      timeout: 360_000,
+      maxBuffer: 8 * 1024 * 1024,
+      env,
+    });
+  } catch (err) {
+    const e = err as { stderr?: string; stdout?: string; message?: string };
+    const detail = (e.stderr || e.stdout || e.message || String(err)).trim();
+    throw new Error(`Chatterbox-Turbo TTS (${voiceId}) failed: ${detail.slice(-360)}`);
+  }
+}
+
+/**
+ * Batch-synthesizes all beats in a single Python process so the 4 ONNX (q4) sessions
+ * and speaker reference voice are loaded ONLY ONCE (~8s) instead of per beat!
+ */
+async function synthesizeChatterboxTurboBatch(
+  jobs: Array<{ text: string; out: string }>,
+  tempDir: string,
+  voiceId: string,
+  refWavOverride?: string,
+): Promise<void> {
+  const py = resolveLocalNepaliPython();
+  const scriptPath = path.resolve(process.cwd(), 'scripts', 'chatterbox_turbo_tts.py');
+  const batchFile = path.join(tempDir, 'chatterbox_batch.json');
+  writeFileSync(batchFile, JSON.stringify(jobs, null, 2), 'utf8');
+
+  const args = [scriptPath, '--voice', voiceId || 'turbo-male', '--batch-json', batchFile];
+  const refWav = refWavOverride?.trim() || process.env.CHATTERBOX_REF_WAV?.trim();
+  if (refWav && existsSync(refWav)) {
+    args.push('--ref-wav', refWav);
+  }
+  const env = { ...process.env };
+  try {
+    env.FFMPEG_PATH = resolveMediaBinaries().ffmpeg;
+  } catch {
+    // system ffmpeg fallback
+  }
+  try {
+    await execFileAsync(py, args, {
+      timeout: 900_000, // 15 min ceiling for long multi-beat videos
+      maxBuffer: 12 * 1024 * 1024,
+      env,
+    });
+  } catch (err) {
+    const e = err as { stderr?: string; stdout?: string; message?: string };
+    const detail = (e.stderr || e.stdout || e.message || String(err)).trim();
+    throw new Error(`Chatterbox-Turbo batch TTS (${voiceId}) failed: ${detail.slice(-420)}`);
+  }
+}
+
 async function synthesizeLocalNepaliTts(
   text: string,
   outWavPath: string,
@@ -376,7 +547,7 @@ async function synthesizeLocalNepaliTts(
 }
 
 function buildProportionalWordTimings(narration: string, durationMs: number): WordTiming[] {
-  const tokens = narration.trim().split(/\s+/).filter(Boolean);
+  const tokens = stripParalinguisticTags(narration).split(/\s+/).filter(Boolean);
   if (tokens.length === 0) return [];
   const dur = Math.max(600, durationMs);
   const weights = tokens.map((tok) => {
@@ -550,7 +721,7 @@ function computeSpokenCueCuesMs(
     return defaultCues;
   }
 
-  const rawTokens = narration.trim().split(/\s+/).filter(Boolean);
+  const rawTokens = stripParalinguisticTags(narration).split(/\s+/).filter(Boolean);
   const sentenceStartWordIndices: number[] = [0];
   for (let i = 0; i < rawTokens.length - 1; i += 1) {
     if (/[.!?।]["')]*$/.test(rawTokens[i])) {
@@ -644,10 +815,13 @@ async function createSilenceWav(durationMs: number, outPath: string): Promise<vo
 
 async function normalizeToWav(inputPath: string, outPath: string): Promise<void> {
   const { ffmpeg } = resolveMediaBinaries();
+  // Clean 44.1kHz stereo PCM + tiny 12ms anti-click fade-in so beat joins never pop or clip
   await execFileAsync(ffmpeg, [
     '-y',
     '-i',
     inputPath,
+    '-af',
+    'afade=t=in:st=0:d=0.012',
     '-ar',
     '44100',
     '-ac',
@@ -705,11 +879,20 @@ async function concatenateAudioSegments(
 }
 
 export function resolveEffectiveTtsConfig(options?: TtsAlignOptions): {
-  provider: 'local-nepali' | 'gemini' | 'openai' | 'elevenlabs' | 'edge' | 'local';
+  provider: 'chatterbox-turbo' | 'local-nepali' | 'gemini' | 'openai' | 'elevenlabs' | 'edge' | 'local';
   voice: string;
   label: string;
 } {
   const requestedVoice = options?.ttsVoice?.trim() || '';
+  const voiceImpliesTurbo =
+    requestedVoice.startsWith('chatterbox-turbo:') ||
+    requestedVoice.startsWith('turbo:') ||
+    CHATTERBOX_TURBO_VOICE_IDS.has(requestedVoice);
+  const cleanTurboVoice =
+    requestedVoice.replace(/^(chatterbox-turbo:|turbo:)/i, '') ||
+    process.env.CHATTERBOX_TURBO_VOICE?.trim() ||
+    'turbo-male';
+
   const voiceImpliesLocalNe =
     requestedVoice.startsWith('local-ne:') || LOCAL_NEPALI_VOICE_IDS.has(requestedVoice);
   const cleanLocalNeVoice =
@@ -724,6 +907,7 @@ export function resolveEffectiveTtsConfig(options?: TtsAlignOptions): {
 
   const requested = (
     options?.ttsProvider ||
+    (voiceImpliesTurbo ? 'chatterbox-turbo' : undefined) ||
     (voiceImpliesLocalNe ? 'local-nepali' : undefined) ||
     (voiceImpliesGemini ? 'gemini' : undefined) ||
     (process.env.TTS_PROVIDER as TtsProviderChoice | undefined) ||
@@ -741,9 +925,19 @@ export function resolveEffectiveTtsConfig(options?: TtsAlignOptions): {
       ? requestedVoice && requestedVoice.startsWith('ne-')
         ? requestedVoice
         : 'ne-NP-SagarNeural'
-      : requestedVoice && !voiceImpliesGemini && !voiceImpliesLocalNe
+      : requestedVoice && !voiceImpliesGemini && !voiceImpliesLocalNe && !voiceImpliesTurbo
         ? requestedVoice
         : defaultEdgeVoice;
+
+  // Chatterbox-Turbo ONNX (q4) is English-only; if explicitly requested for Nepali, fall back cleanly to Local Nepali
+  if (requested === 'chatterbox-turbo') {
+    if (lang === 'ne') {
+      const v = LOCAL_NEPALI_VOICE_IDS.has(cleanLocalNeVoice) ? cleanLocalNeVoice : 'piper-kala';
+      return { provider: 'local-nepali', voice: v, label: `local-nepali:${v}` };
+    }
+    const v = CHATTERBOX_TURBO_VOICE_IDS.has(cleanTurboVoice) ? cleanTurboVoice : 'turbo-male';
+    return { provider: 'chatterbox-turbo', voice: v, label: `chatterbox-turbo:${v}` };
+  }
 
   if (requested === 'local-nepali') {
     const v = LOCAL_NEPALI_VOICE_IDS.has(cleanLocalNeVoice) ? cleanLocalNeVoice : 'piper-kala';
@@ -788,7 +982,10 @@ export function resolveEffectiveTtsConfig(options?: TtsAlignOptions): {
     return { provider: 'local', voice: 'system', label: 'local:system' };
   }
 
-  // Auto mode priority: OpenAI -> ElevenLabs -> Edge Neural (real human voice, free) -> Local OS
+  // Auto mode priority for English:
+  // 1. OpenAI / ElevenLabs ONLY if user explicitly configured paid keys
+  // 2. Chatterbox-Turbo ONNX (q4, 350M, Free Local Expressive + [chuckle]/[laugh] + Cloning) as PRIMARY!
+  // 3. Edge Neural (Free Cloud fallback) -> Local OS
   if (openAiKey) {
     const model = process.env.OPENAI_TTS_MODEL || 'tts-1-hd';
     const voice = options?.ttsVoice || process.env.OPENAI_TTS_VOICE || 'onyx';
@@ -798,6 +995,10 @@ export function resolveEffectiveTtsConfig(options?: TtsAlignOptions): {
     const model = process.env.ELEVENLABS_MODEL_ID || 'eleven_multilingual_v2';
     const voice = options?.ttsVoice || process.env.ELEVENLABS_VOICE_ID || '21m00Tcm4TlvDq8ikWAM';
     return { provider: 'elevenlabs', voice, label: `elevenlabs:${model}` };
+  }
+  if (lang === 'en' && isLocalNepaliVenvReady()) {
+    const v = CHATTERBOX_TURBO_VOICE_IDS.has(cleanTurboVoice) ? cleanTurboVoice : 'turbo-male';
+    return { provider: 'chatterbox-turbo', voice: v, label: `chatterbox-turbo:${v}` };
   }
   return { provider: 'edge', voice: edgeVoice, label: `edge-neural:${edgeVoice}` };
 }
@@ -819,7 +1020,11 @@ export async function synthesizeVoicePreviewBuffer(
     const elevenLabsKey = process.env.ELEVENLABS_API_KEY?.trim();
     const effectiveLang: VideoLanguage = options?.language || 'en';
 
-    if (cfg.provider === 'local-nepali') {
+    if (cfg.provider === 'chatterbox-turbo') {
+      const wavFile = rawFile.replace(/\.mp3$/, '.wav');
+      await synthesizeChatterboxTurboSingle(sampleText, wavFile, cfg.voice, options?.refWavPath);
+      await normalizeToMp3(wavFile, rawFile);
+    } else if (cfg.provider === 'local-nepali') {
       const wavFile = rawFile.replace(/\.mp3$/, '.wav');
       await synthesizeLocalNepaliTts(sampleText, wavFile, cfg.voice);
       await normalizeToMp3(wavFile, rawFile);
@@ -890,17 +1095,49 @@ export async function alignVoiceover(
     const timedBeats: TimedStoryboardBeat[] = [];
     let cursorMs = exactLeadInMs;
 
+    // Fast single-load batch synthesis for Chatterbox-Turbo ONNX (loads 4 ONNX models & speaker ONCE!)
+    let turboBatchReady = false;
+    if (cfg.provider === 'chatterbox-turbo') {
+      const batchJobs = storyboard.beats.map((b, idx) => ({
+        text: b.narration,
+        out: path.join(tempDir, `raw_${String(idx + 1).padStart(2, '0')}.wav`),
+      }));
+      try {
+        await synthesizeChatterboxTurboBatch(batchJobs, tempDir, cfg.voice, options?.refWavPath);
+        turboBatchReady = true;
+      } catch (turboErr) {
+        console.warn(
+          `[Module 2] Chatterbox-Turbo batch failed (${turboErr instanceof Error ? turboErr.message : String(turboErr)}); falling back seamlessly to Edge Neural...`,
+        );
+        effectiveLabel = `edge-neural:${process.env.EDGE_TTS_VOICE || 'en-US-AndrewNeural'} (turbo-fallback)`;
+      }
+    }
+
     for (let i = 0; i < storyboard.beats.length; i += 1) {
       const beat = storyboard.beats[i];
       const ext =
-        cfg.provider === 'local' || cfg.provider === 'gemini' || cfg.provider === 'local-nepali'
+        cfg.provider === 'local' ||
+        cfg.provider === 'gemini' ||
+        cfg.provider === 'local-nepali' ||
+        (cfg.provider === 'chatterbox-turbo' && turboBatchReady)
           ? 'wav'
           : 'mp3';
       const rawPath = path.join(tempDir, `raw_${String(i + 1).padStart(2, '0')}.${ext}`);
       const wavPath = path.join(tempDir, `beat_${String(i + 1).padStart(2, '0')}.wav`);
       let wordTimings: WordTiming[] = [];
 
-      if (cfg.provider === 'local-nepali') {
+      if (cfg.provider === 'chatterbox-turbo' && turboBatchReady) {
+        if (!existsSync(rawPath)) {
+          // Safety net if one beat missed output
+          const fallbackEdgeVoice = process.env.EDGE_TTS_VOICE || 'en-US-AndrewNeural';
+          const mp3Fallback = path.join(tempDir, `raw_${String(i + 1).padStart(2, '0')}.mp3`);
+          wordTimings = await synthesizeEdgeNeural(beat.narration, mp3Fallback, fallbackEdgeVoice);
+          await normalizeToWav(mp3Fallback, wavPath);
+        }
+      } else if (cfg.provider === 'chatterbox-turbo' && !turboBatchReady) {
+        const fallbackEdgeVoice = process.env.EDGE_TTS_VOICE || 'en-US-AndrewNeural';
+        wordTimings = await synthesizeEdgeNeural(beat.narration, rawPath, fallbackEdgeVoice);
+      } else if (cfg.provider === 'local-nepali') {
         await synthesizeLocalNepaliTts(beat.narration, rawPath, cfg.voice);
       } else if (cfg.provider === 'gemini' && geminiKey) {
         try {
@@ -932,16 +1169,53 @@ export async function alignVoiceover(
         await synthesizeElevenLabs(beat.narration, rawPath, elevenLabsKey, cfg.voice);
       } else if (cfg.provider === 'edge') {
         try {
+          if (i > 0) {
+            // Brief 180ms pacing between beats avoids Microsoft Edge WebSocket throttling on rapid bursts
+            await new Promise((r) => setTimeout(r, 180));
+          }
           wordTimings = await synthesizeEdgeNeural(beat.narration, rawPath, cfg.voice);
         } catch (edgeErr) {
           console.warn(
-            `[Module 2] Edge Neural TTS failed for beat ${i + 1} (${edgeErr instanceof Error ? edgeErr.message : String(edgeErr)}); falling back to local TTS.`,
+            `[Module 2] Edge Neural TTS failed after 3 attempts for beat ${i + 1} (${edgeErr instanceof Error ? edgeErr.message : String(edgeErr)}); trying spoken fallback...`,
           );
-          localEngine = await detectLocalTtsEngine();
-          effectiveLabel = `local:${localEngine}`;
-          const wavFallback = path.join(tempDir, `raw_${String(i + 1).padStart(2, '0')}.wav`);
-          await synthesizeLocalTts(localEngine, beat.narration, wavFallback, i);
-          await normalizeToWav(wavFallback, wavPath);
+          let rescued = false;
+          // 1. Try local Piper English/Nepali neural voice (real human speech, never muted!)
+          if (isLocalNepaliVenvReady()) {
+            try {
+              const piperVoice = effectiveLang === 'ne' ? 'piper-kala' : 'piper-en-lessac';
+              const wavFallback = path.join(tempDir, `raw_${String(i + 1).padStart(2, '0')}.wav`);
+              await synthesizeLocalNepaliTts(beat.narration, wavFallback, piperVoice);
+              await normalizeToWav(wavFallback, wavPath);
+              rescued = true;
+            } catch {
+              // continue to next fallback
+            }
+          }
+          // 2. Try Gemini Native TTS if key configured
+          if (!rescued && geminiKey) {
+            try {
+              const wavFallback = path.join(tempDir, `raw_${String(i + 1).padStart(2, '0')}.wav`);
+              await synthesizeGeminiNativeTts(
+                beat.narration,
+                wavFallback,
+                geminiKey,
+                process.env.GEMINI_TTS_VOICE?.trim() || 'Puck',
+                effectiveLang,
+              );
+              await normalizeToWav(wavFallback, wavPath);
+              rescued = true;
+            } catch {
+              // continue to local OS TTS
+            }
+          }
+          // 3. Final fallback: OS TTS
+          if (!rescued) {
+            localEngine = await detectLocalTtsEngine();
+            effectiveLabel = `local:${localEngine}`;
+            const wavFallback = path.join(tempDir, `raw_${String(i + 1).padStart(2, '0')}.wav`);
+            await synthesizeLocalTts(localEngine, beat.narration, wavFallback, i);
+            await normalizeToWav(wavFallback, wavPath);
+          }
         }
       } else {
         await synthesizeLocalTts(localEngine, beat.narration, rawPath, i);

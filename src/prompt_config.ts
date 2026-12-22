@@ -209,6 +209,7 @@ Write for the ear. The narration should sound like a thoughtful human explaining
 - Use varied sentence length, natural transitions, and pronunciation-friendly wording (avoid awkward abbreviations or long parentheticals).
 - Give each beat one main idea connected by cause, consequence, contrast, evidence, or a useful question.
 - Use examples, analogies, humor, or drama only when they genuinely clarify the subject and fit the audience.
+${runCtx?.language !== 'ne' ? '- Expressive Spoken Cues (English): Our primary narrator supports natural paralinguistic cues like [chuckle], [sigh], or [gasp]. When a witty aside, ironic contrast, or surprising realization genuinely calls for it, you may place at most 1–2 subtle tags (e.g., [chuckle] or [sigh]) inside beat narration — NEVER put tags inside titles, keyPoints, calloutNote, or visual labels.' : ''}
 - Avoid empty hype, repeated rhetorical questions, unsupported superlatives, and canned phrases such as "in today's world," "let's dive in," and "game changer."
 - End by resolving the opening question or image with one useful insight or implication.
 - Let the material (or supplied script) determine the number of beats; do not add filler to hit a fixed count.

@@ -73,6 +73,7 @@ const PROVIDER_OPTIONS_BY_LANG = {
     { id: 'openai', label: 'OpenAI TTS' },
   ],
   en: [
+    { id: 'chatterbox-turbo', label: 'Chatterbox Turbo (Free)' },
     { id: 'edge', label: 'Edge Neural (Free)' },
     { id: 'gemini', label: 'Gemini TTS' },
     { id: 'openai', label: 'OpenAI TTS' },
@@ -80,6 +81,16 @@ const PROVIDER_OPTIONS_BY_LANG = {
 };
 
 const VOICES_BY_PROVIDER_AND_LANG = {
+  'chatterbox-turbo': {
+    en: [
+      { id: 'turbo-male', label: 'Turbo Male 🎙' },
+      { id: 'turbo-female', label: 'Turbo Female 🎙' },
+      { id: 'turbo-clone', label: 'Cloned Voice 🧬' },
+    ],
+    ne: [
+      { id: 'turbo-male', label: 'Turbo Male 🎙' },
+    ],
+  },
   'local-nepali': {
     ne: [
       { id: 'piper-kala', label: 'Kala 🇳🇵' },
@@ -704,6 +715,55 @@ export default {
       });
     }
 
+    if (request.method === 'GET' && reqUrl.pathname === '/tiktok6ECKPsq7fvn216BMSJJ4GUV4s2Qi2vDg.txt') {
+      return new Response('tiktok-developers-site-verification=6ECKPsq7fvn216BMSJJ4GUV4s2Qi2vDg', {
+        status: 200,
+        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+      });
+    }
+
+    if (request.method === 'GET' && reqUrl.pathname === '/terms') {
+      return new Response(
+        `<!doctype html><html><head><meta charset="utf-8"><title>Terms of Service - TungdungStudio</title></head><body style="font-family:system-ui;max-width:720px;margin:40px auto;line-height:1.6;padding:0 20px"><h1>Terms of Service</h1><p><strong>TungdungStudio</strong> is a private creator automation tool used exclusively by its owner to prepare and upload original video drafts to authorized social media accounts.</p><p>By authorizing an account, you confirm you own or have permission to publish content to that account and agree to comply with TikTok's Community Guidelines and Terms of Service. No third-party users are onboarded or charged.</p><p>Contact: owner@tungdung-studio.local</p></body></html>`,
+        { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } },
+      );
+    }
+
+    if (request.method === 'GET' && reqUrl.pathname === '/privacy') {
+      return new Response(
+        `<!doctype html><html><head><meta charset="utf-8"><title>Privacy Policy - TungdungStudio</title></head><body style="font-family:system-ui;max-width:720px;margin:40px auto;line-height:1.6;padding:0 20px"><h1>Privacy Policy</h1><p><strong>TungdungStudio</strong> is a private single-owner creator tool. We only store OAuth tokens strictly necessary to upload original video drafts to the owner's own authorized TikTok account(s).</p><p>We do not sell, share, or distribute user data to third parties. Tokens are stored securely in encrypted repository secrets and can be revoked at any time from TikTok Account Settings.</p><p>Contact: owner@tungdung-studio.local</p></body></html>`,
+        { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } },
+      );
+    }
+
+    if (request.method === 'GET' && reqUrl.pathname === '/tiktok-start') {
+      const clientKey = (reqUrl.searchParams.get('client_key') || '').trim();
+      if (!clientKey) {
+        return new Response('Pass ?client_key=sbaw...', { status: 400 });
+      }
+      const trailing = reqUrl.searchParams.get('slash') === '1' ? '/' : '';
+      const redirectUri = `${reqUrl.origin}/tiktok-callback${trailing}`;
+      const authUrl = new URL('https://www.tiktok.com/v2/auth/authorize/');
+      authUrl.searchParams.set('client_key', clientKey);
+      authUrl.searchParams.set('scope', 'user.info.basic,video.upload');
+      authUrl.searchParams.set('response_type', 'code');
+      authUrl.searchParams.set('redirect_uri', redirectUri);
+      authUrl.searchParams.set('state', 'studio1');
+      return Response.redirect(authUrl.toString(), 302);
+    }
+
+    if (request.method === 'GET' && (reqUrl.pathname === '/tiktok-callback' || reqUrl.pathname === '/tiktok-callback/')) {
+      const code = reqUrl.searchParams.get('code') || '';
+      const err = reqUrl.searchParams.get('error_description') || reqUrl.searchParams.get('error') || '';
+      const body = code
+        ? `<h2>✅ TikTok Authorization Code Received</h2><p>Copy this code and run the token exchange command:</p><textarea rows="4" cols="72" readonly onclick="this.select()">${escapeHtml(code)}</textarea>`
+        : `<h2>⚠️ TikTok Authorization Error</h2><p>${escapeHtml(err || 'No code returned')}</p>`;
+      return new Response(`<!doctype html><html><body style="font-family:system-ui;padding:32px;max-width:720px">${body}</body></html>`, {
+        status: 200,
+        headers: { 'Content-Type': 'text/html; charset=utf-8' },
+      });
+    }
+
     if (request.method === 'GET') {
       return new Response(
         `whiteboard-engine Telegram Bridge v2.1 OK (KV=${env.WIZARD_KV ? 'connected' : 'unbound'})`,
@@ -917,6 +977,48 @@ export default {
     const rawArgs = cmdMatch ? (cmdMatch[2] || '').trim() : '';
 
     try {
+      if (cmd === 'channels') {
+        const repo = cleanRepoSlug(env.GITHUB_REPO);
+        const ghHeaders = {
+          Accept: 'application/vnd.github+json',
+          'User-Agent': 'whiteboard-engine-tg-bridge/2.1',
+          ...(env.GITHUB_PAT ? { Authorization: `Bearer ${env.GITHUB_PAT}` } : {}),
+        };
+        const listRes = await fetch(`https://api.github.com/repos/${repo}/contents/channels`, {
+          headers: ghHeaders,
+        });
+        if (!listRes.ok) {
+          await reply('⚠️ Could not load channels from GitHub.');
+          return new Response('OK', { status: 200 });
+        }
+        const dirs = (await listRes.json()).filter((d) => d.type === 'dir');
+        const configs = (
+          await Promise.all(
+            dirs.map(async (d) => {
+              const r = await fetch(
+                `https://raw.githubusercontent.com/${repo}/main/channels/${encodeURIComponent(d.name)}/channel.json`,
+                { headers: { 'User-Agent': 'whiteboard-engine-tg-bridge/2.1' } },
+              );
+              return r.ok ? r.json().catch(() => null) : null;
+            }),
+          )
+        ).filter(Boolean);
+
+        if (configs.length === 0) {
+          await reply('No channels found in <code>channels/</code> yet.');
+          return new Response('OK', { status: 200 });
+        }
+        const rows = configs.map((c, idx) => {
+          const topicTag = c.telegramTopicId ? `Topic #${c.telegramTopicId}` : 'Unlinked';
+          const statusIcon = c.enabled ? '🟢' : '⏸️';
+          const modeIcon = c.autonomyMode === 'autopilot' ? '🤖 Autopilot' : '✋ Approval';
+          const hrs = (c.schedule?.utcHours || []).map((h) => `${h}:00Z`).join(', ') || 'manual';
+          return `${idx + 1}. ${statusIcon} <b>${escapeHtml(c.name)}</b> (<code>@${escapeHtml(c.id)}</code>)\n   • ${topicTag} • ${modeIcon} • ${escapeHtml((c.video?.language || 'en').toUpperCase())} ${escapeHtml(c.video?.videoFormat || '9:16')} (${escapeHtml(c.video?.ttsVoice || 'auto')})\n   • Platforms: <code>${escapeHtml((c.platforms || []).join(', '))}</code> | Cron: <code>${escapeHtml(hrs)}</code>`;
+        });
+        await reply(`<b>📡 Multi-Channel Network (${configs.length} Channels)</b>\n\n${rows.join('\n\n')}`);
+        return new Response('OK', { status: 200 });
+      }
+
       if (cmd === 'help') {
         await reply(
           [
@@ -927,7 +1029,7 @@ export default {
             `3. Tap any setting button to see all choices at once &amp; pick with 1 tap`,
             `4. Send <code>/make</code> (or tap 🚀 Generate) — then <code>/start</code> for your next video!`,
             ``,
-            `<b>Shortcuts:</b> <code>/prompt ...</code> • <code>/fast ...</code> • <code>/run</code> • <code>/auto on|off</code> • <code>/cancel</code>`,
+            `<b>Commands:</b> <code>/channels</code> • <code>/topicid</code> • <code>/prompt ...</code> • <code>/fast ...</code> • <code>/run</code> • <code>/auto on|off</code> • <code>/cancel</code>`,
           ].join('\n'),
         );
         return new Response('OK', { status: 200 });
