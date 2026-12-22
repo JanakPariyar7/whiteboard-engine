@@ -51,17 +51,31 @@ export async function sendTelegramMessage(options: {
     body.reply_markup = options.replyMarkup;
   }
 
-  const res = await fetch(`https://api.telegram.org/bot${cfg.botToken}/sendMessage`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-  const data = (await res.json()) as { ok?: boolean; result?: { message_id?: number }; description?: string };
-  if (!res.ok || !data.ok) {
-    console.warn(`[Telegram] sendMessage failed: ${data.description || res.statusText}`);
-    return undefined;
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    try {
+      const res = await fetch(`https://api.telegram.org/bot${cfg.botToken}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(30_000),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        result?: { message_id?: number };
+        description?: string;
+      };
+      if (res.ok && data.ok) {
+        return data.result?.message_id;
+      }
+      console.warn(`[Telegram] sendMessage attempt ${attempt}/2 failed: ${data.description || res.statusText}`);
+    } catch (err) {
+      console.warn(`[Telegram] sendMessage attempt ${attempt}/2 error: ${err instanceof Error ? err.message : String(err)}`);
+    }
+    if (attempt < 2) {
+      await new Promise((r) => setTimeout(r, 1500));
+    }
   }
-  return data.result?.message_id;
+  return undefined;
 }
 
 async function ensureTelegramSizedVideo(videoPath: string): Promise<{ path: string; cleanup: boolean }> {
@@ -144,34 +158,101 @@ export async function sendTelegramApprovalVideo(params: {
         }
       : undefined;
 
-    const form = new FormData();
-    form.append('chat_id', cfg.chatId);
-    if (params.channel.telegramTopicId && params.channel.telegramTopicId > 0) {
-      form.append('message_thread_id', String(params.channel.telegramTopicId));
+    // Tier 1: If we already staged a public MP4 URL (e.g. GitHub Release), ask Telegram
+    // to pull it directly via JSON (~2s, avoids slow multipart upload timeouts on GH Actions!).
+    if (params.stagedVideoUrl && /^https:\/\//i.test(params.stagedVideoUrl)) {
+      try {
+        const urlBody: Record<string, unknown> = {
+          chat_id: cfg.chatId,
+          video: params.stagedVideoUrl,
+          caption: captionHtml,
+          parse_mode: 'HTML',
+          supports_streaming: true,
+        };
+        if (params.channel.telegramTopicId && params.channel.telegramTopicId > 0) {
+          urlBody.message_thread_id = params.channel.telegramTopicId;
+        }
+        if (replyMarkup) {
+          urlBody.reply_markup = replyMarkup;
+        }
+        const urlRes = await fetch(`https://api.telegram.org/bot${cfg.botToken}/sendVideo`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(urlBody),
+          signal: AbortSignal.timeout(45_000),
+        });
+        const urlData = (await urlRes.json().catch(() => ({}))) as {
+          ok?: boolean;
+          result?: { message_id?: number };
+          description?: string;
+        };
+        if (urlRes.ok && urlData.ok) {
+          return urlData.result?.message_id;
+        }
+        console.warn(
+          `[Telegram] sendVideo via URL returned "${urlData.description || urlRes.statusText}"; trying direct upload...`,
+        );
+      } catch (err) {
+        console.warn(
+          `[Telegram] sendVideo via URL timed out/failed (${err instanceof Error ? err.message : String(err)}); trying direct upload...`,
+        );
+      }
     }
-    form.append('caption', captionHtml);
-    form.append('parse_mode', 'HTML');
-    form.append('supports_streaming', 'true');
-    if (replyMarkup) {
-      form.append('reply_markup', JSON.stringify(replyMarkup));
-    }
-    const videoBuf = readFileSync(uploadPath);
-    form.append('video', new Blob([videoBuf], { type: 'video/mp4' }), `${params.channel.id}_${params.jobId}.mp4`);
 
-    const res = await fetch(`https://api.telegram.org/bot${cfg.botToken}/sendVideo`, {
-      method: 'POST',
-      body: form,
-    });
-    const data = (await res.json()) as { ok?: boolean; result?: { message_id?: number }; description?: string };
-    if (!res.ok || !data.ok) {
-      console.warn(`[Telegram] sendVideo failed (${data.description || res.statusText}); falling back to text link.`);
-      return sendTelegramMessage({
-        text: `${captionHtml}${params.stagedVideoUrl ? `\n\n🔗 Video: ${params.stagedVideoUrl}` : ''}`,
-        topicId: params.channel.telegramTopicId,
-        replyMarkup,
-      });
+    // Tier 2: Direct multipart MP4 upload with 2 attempts + 90s per-attempt timeout
+    const videoBuf = readFileSync(uploadPath);
+    for (let attempt = 1; attempt <= 2; attempt += 1) {
+      try {
+        const form = new FormData();
+        form.append('chat_id', cfg.chatId);
+        if (params.channel.telegramTopicId && params.channel.telegramTopicId > 0) {
+          form.append('message_thread_id', String(params.channel.telegramTopicId));
+        }
+        form.append('caption', captionHtml);
+        form.append('parse_mode', 'HTML');
+        form.append('supports_streaming', 'true');
+        if (replyMarkup) {
+          form.append('reply_markup', JSON.stringify(replyMarkup));
+        }
+        form.append(
+          'video',
+          new Blob([videoBuf], { type: 'video/mp4' }),
+          `${params.channel.id}_${params.jobId}.mp4`,
+        );
+
+        const res = await fetch(`https://api.telegram.org/bot${cfg.botToken}/sendVideo`, {
+          method: 'POST',
+          body: form,
+          signal: AbortSignal.timeout(90_000),
+        });
+        const data = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          result?: { message_id?: number };
+          description?: string;
+        };
+        if (res.ok && data.ok) {
+          return data.result?.message_id;
+        }
+        console.warn(
+          `[Telegram] Direct sendVideo attempt ${attempt}/2 failed (${data.description || res.statusText}).`,
+        );
+      } catch (err) {
+        console.warn(
+          `[Telegram] Direct sendVideo attempt ${attempt}/2 error: ${err instanceof Error ? err.message : String(err)}`,
+        );
+      }
+      if (attempt < 2) {
+        await new Promise((r) => setTimeout(r, 2000));
+      }
     }
-    return data.result?.message_id;
+
+    // Tier 3: Never lose a rendered video — send clickable MP4 link + all Publish buttons!
+    console.warn('[Telegram] Falling back to text preview link with approval buttons.');
+    return sendTelegramMessage({
+      text: `${captionHtml}${params.stagedVideoUrl ? `\n\n🎬 Watch / Download MP4: ${params.stagedVideoUrl}` : ''}`,
+      topicId: params.channel.telegramTopicId,
+      replyMarkup,
+    });
   } finally {
     if (cleanup && existsSync(uploadPath)) {
       try {
