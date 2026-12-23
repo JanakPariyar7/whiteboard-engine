@@ -161,9 +161,7 @@
       "title": "एटमिक ह्याबिट्सको जादु #Shorts",
       "topic": "Atomic Habbits",
       "sourceKind": "telegram",
-      "status": "pending_approval",
-      "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/book-shorts-nepali_jy01jswze67.mp4",
-      "stagedAssetId": 927623241,
+      "status": "published",
       "caption": "एटमिक ह्याबिट्सको जादु\n\nसाना बानीहरू कसरी ठूलो सफलताको आधार बन्छन् भन्ने सरल व्याख्या।\n\nBook Shorts Nepali — ६० सेकेन्डमा किताबको सार\n\nतपाईंको विचार कमेन्टमा लेख्नुहोस्!",
       "hashtags": [
         "#नेपाली",
@@ -178,9 +176,33 @@
         "tiktok_draft",
         "youtube"
       ],
-      "platformResults": [],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1527634062622458",
+          "remoteUrl": "https://www.facebook.com/1526690407202791/videos/1527634062622458",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "tiktok_draft",
+          "ok": false,
+          "status": "failed",
+          "message": "TikTok token refresh failed: Refresh token is invalid or expired."
+        },
+        {
+          "platform": "youtube",
+          "ok": true,
+          "status": "published",
+          "remoteId": "eWzqQwGU4-A",
+          "remoteUrl": "https://youtube.com/shorts/eWzqQwGU4-A",
+          "message": "Published to YouTube (https://youtube.com/shorts/eWzqQwGU4-A)"
+        }
+      ],
       "telegramMessageId": 163,
-      "createdAt": "2026-12-23T11:28:38.821Z"
+      "createdAt": "2026-12-23T11:28:38.821Z",
+      "publishedAt": "2026-12-23T11:53:08.522Z"
     }
   ]
 }
