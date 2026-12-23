@@ -153,6 +153,34 @@
       "platformResults": [],
       "telegramMessageId": 137,
       "createdAt": "2026-12-23T07:10:04.285Z"
+    },
+    {
+      "jobId": "jy01jswze67",
+      "channelId": "book-shorts-nepali",
+      "slug": "book-shorts-nepali-atomic-habbits-jy01jswze67",
+      "title": "एटमिक ह्याबिट्सको जादु #Shorts",
+      "topic": "Atomic Habbits",
+      "sourceKind": "telegram",
+      "status": "pending_approval",
+      "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/book-shorts-nepali_jy01jswze67.mp4",
+      "stagedAssetId": 927623241,
+      "caption": "एटमिक ह्याबिट्सको जादु\n\nसाना बानीहरू कसरी ठूलो सफलताको आधार बन्छन् भन्ने सरल व्याख्या।\n\nBook Shorts Nepali — ६० सेकेन्डमा किताबको सार\n\nतपाईंको विचार कमेन्टमा लेख्नुहोस्!",
+      "hashtags": [
+        "#नेपाली",
+        "#ह्वाइटबोर्ड",
+        "#शिक्षा",
+        "#जानकारी",
+        "#Shorts",
+        "#Reels"
+      ],
+      "platforms": [
+        "facebook",
+        "tiktok_draft",
+        "youtube"
+      ],
+      "platformResults": [],
+      "telegramMessageId": 163,
+      "createdAt": "2026-12-23T11:28:38.821Z"
     }
   ]
 }
