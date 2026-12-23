@@ -1,6 +1,8 @@
 {
   "channelId": "nepal-news-pulse",
-  "seenKeys": [],
+  "seenKeys": [
+    "title:0f4da2d3d4a807"
+  ],
   "jobs": [
     {
       "jobId": "jxvu1jvuafg",
@@ -382,6 +384,37 @@
       "platformResults": [],
       "telegramMessageId": 99,
       "createdAt": "2026-12-22T11:57:28.902Z"
+    },
+    {
+      "jobId": "jy02vvurwvg",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-create-an-engaging-60-second-nepali-top-3--jy02vvurwvg",
+      "title": "नेपालको राजनीति: नयाँ मोड र टकराव #Shorts",
+      "topic": "HF Nepali News — National & Politics: Top 3 NATIONAL & POLITICS Highlights (2026-12-23)",
+      "sourceKind": "api",
+      "sourceRef": "https://www.news24nepal.com/detail/14309",
+      "dedupeKey": "title:0f4da2d3d4a807",
+      "status": "pending_approval",
+      "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/nepal-news-pulse_jy02vvurwvg.mp4",
+      "stagedAssetId": 927777869,
+      "caption": "नयाँ शक्तिहरूबीचको आन्तरिक द्वन्द्व र संसदको विशेष अधिवेशनबारे ६० सेकेन्डको छोटो विश्लेषण।\nपुरानो सिन्डिकेट तोड्न आएका नयाँ नेताहरू आफैँ किन कुर्सीका लागि भिड्दै छन्?\nतपाईँको विचारमा नयाँ राजनीतिक विकल्पहरूको यो लडाइँले देशलाई कता डोर्याउँछ?",
+      "hashtags": [
+        "#NepalPolitics",
+        "#NepaliNews",
+        "#RabiLamichhane",
+        "#BalenShah",
+        "#RSP",
+        "#NepalNewsPulse",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "tiktok_draft",
+        "youtube"
+      ],
+      "platformResults": [],
+      "telegramMessageId": 170,
+      "createdAt": "2026-12-23T12:00:48.781Z"
     }
   ]
 }
