@@ -4,26 +4,26 @@
   "niche": "Complete Nepal NEPSE Share Market, IPO, FPO, Dividends, SEBON & Stock Updates",
   "description": "Automated 60-second Nepali 9:16 NEPSE & IPO explainers covering live Open/Nearing IPOs (NepaliPaisa API), daily NEPSE index & turnover, dividend/bonus/right shares, SEBON rules, and bank/hydro stock news (HF Nepali Business Dataset + ArthaSarokar, ArthaSansar, Bizmandu RSS).",
   "enabled": true,
-  "autonomyMode": "approval",
+  "autonomyMode": "autopilot",
   "telegramTopicId": 3,
   "video": {
     "videoType": "kinetic-info",
     "videoFormat": "9:16",
     "language": "ne",
-    "targetDurationSec": 60,
+    "targetDurationSec": 90,
     "presentationStyle": "mindmap-organic",
     "fps": 24,
     "ttsProvider": "local-nepali",
-    "ttsVoice": "piper-kala",
+    "ttsVoice": "piper-google-1",
     "enableCursor": false,
     "useDynamicAssets": true,
     "allowOpenMedia": true,
     "useBrandKit": true
   },
   "promptTuning": {
-    "tonePreset": "youtube-storyteller",
+    "tonePreset": "high-energy-breakdown",
     "customInstructions": "Act as a clear, trusted Nepali NEPSE & Share Market analyst for retail investors. Cover both IPO alerts AND broader NEPSE market news (index movement, turnover, dividends, bonus/right shares, book close dates, AGM, SEBON/NRB policies, hydro/bank/microfinance stocks). When reporting an IPO, state Company Name, Opening/Closing B.S. dates, Total Kitta, Price/Unit, Min/Max Kitta, Rating & Registrar. When reporting NEPSE news, state exact index points, turnover, or dividend percentages ONLY from the source context. STRICT RULE: Never invent numbers, dates, or buy/sell price targets; close with a brief investor caution reminder.",
-    "enableCriticPass": true
+    "enableCriticPass": false
   },
   "brand": {
     "brandName": "NEPSE & IPO Pulse",
@@ -37,14 +37,6 @@
     "includePromoOutro": true
   },
   "sources": {
-    "nepalIpo": {
-      "enabled": true,
-      "statuses": [
-        "Open",
-        "Nearing"
-      ],
-      "includeMutualFunds": false
-    },
     "apiEndpoints": [
       {
         "id": "hf-nepse-business",
@@ -109,6 +101,14 @@
     ],
     "excludeKeywords": [],
     "maxAgeHours": 168,
+    "nepalIpo": {
+      "enabled": true,
+      "statuses": [
+        "Open",
+        "Nearing"
+      ],
+      "includeMutualFunds": false
+    },
     "queueFile": "queue.csv",
     "telegramEnabled": true
   },
@@ -129,5 +129,5 @@
     "youtube"
   ],
   "createdAt": "2026-12-23T11:30:00.000Z",
-  "updatedAt": "2026-12-23T11:45:00.000Z"
+  "updatedAt": "2026-12-23T15:40:36.734Z"
 }
