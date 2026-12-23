@@ -66,10 +66,11 @@ function pickStringField(
 function stripHtmlTags(raw: string): string {
   return raw
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/gi, '$1')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/g, '&')
     .replace(/&quot;/g, '"')
     .replace(/&#39;|&apos;/g, "'")
     .replace(/\s+/g, ' ')
@@ -87,6 +88,7 @@ function isYouTubeUrl(url: string): boolean {
 export async function fetchApiEndpointCandidates(
   source: ApiFeedSource,
   limit = 10,
+  seenKeys?: ReadonlySet<string>,
 ): Promise<IngestedTopicCandidate[]> {
   if (!source.enabled || !source.url || source.url.includes('YOUR-SPACE-NAME')) {
     return [];
@@ -144,10 +146,25 @@ export async function fetchApiEndpointCandidates(
 
     if (!Array.isArray(rawItems)) return [];
 
+    const allowedCats = new Set((source.categories ?? []).map((c) => c.trim().toLowerCase()).filter(Boolean));
+    const allowedLangs = new Set((source.languages ?? []).map((l) => l.trim().toLowerCase()).filter(Boolean));
+    const digestCount = Math.max(1, Math.min(6, source.digestCount ?? 1));
+
     const out: IngestedTopicCandidate[] = [];
     for (const raw of rawItems) {
       if (!raw || typeof raw !== 'object') continue;
       const rec = raw as Record<string, unknown>;
+
+      // Optional category & language filtering (e.g. HF Nepali News Dataset: category=sports/business, language=np/en)
+      const itemCategory = pickStringField(rec, source.categoryField || 'category', ['category', 'section', 'cat']);
+      if (allowedCats.size > 0 && !allowedCats.has(itemCategory.toLowerCase())) {
+        continue;
+      }
+      const itemLang = pickStringField(rec, source.languageField || 'language', ['language', 'lang']);
+      if (allowedLangs.size > 0 && !allowedLangs.has(itemLang.toLowerCase())) {
+        continue;
+      }
+
       const title = stripHtmlTags(
         pickStringField(rec, source.titleField, ['title', 'headline', 'name', 'topic']),
       );
@@ -159,6 +176,7 @@ export async function fetchApiEndpointCandidates(
       );
       const link = pickStringField(rec, source.urlField, ['url', 'link', 'href', 'source_url', 'youtube_url']);
       const publishedAt = pickStringField(rec, 'publishedAt', ['published_at', 'pubDate', 'date', 'created_at']);
+      const itemSource = pickStringField(rec, 'source', ['source', 'publisher', 'site']);
 
       if (!title && !summary && !body && !link) continue;
 
@@ -170,15 +188,18 @@ export async function fetchApiEndpointCandidates(
           : 'topic';
 
       const prefix = source.promptPrefix?.trim() ? `${source.promptPrefix.trim()}\n` : '';
+      const metaTag = [itemCategory ? `Category: ${itemCategory}` : '', itemSource ? `Source: ${itemSource}` : '']
+        .filter(Boolean)
+        .join(' | ');
       const contextSnippet = [summary, body && body !== summary ? body.slice(0, 700) : '']
         .filter(Boolean)
         .join('\n');
-      const topicPrompt = `${prefix}${title}${contextSnippet ? `\n\nSource Context:\n${contextSnippet}` : ''}`.trim();
+      const topicPrompt = `${prefix}${metaTag ? `[${metaTag}]\n` : ''}${title}${contextSnippet ? `\n\nSource Context:\n${contextSnippet}` : ''}`.trim();
 
       out.push({
         dedupeKey: makeDedupeKey(link, title || topicPrompt.slice(0, 80)),
         sourceKind: 'api',
-        sourceName: source.name,
+        sourceName: itemCategory ? `${source.name} (${itemCategory})` : source.name,
         sourceUrl: link || undefined,
         title: title || summary.slice(0, 80) || 'News Update',
         summary: (summary || body).slice(0, 320),
@@ -188,9 +209,48 @@ export async function fetchApiEndpointCandidates(
         youtubeUrl: inputMode === 'youtube' ? link : undefined,
         publishedAt: publishedAt || undefined,
       });
-      if (out.length >= limit) break;
+      if (out.length >= Math.max(limit, digestCount * 3)) break;
     }
-    return out;
+
+    // Optional Roundup / Highlights Digest Mode (e.g. Top 3 Sports or Business Highlights in ONE video!)
+    if (digestCount > 1 && out.length > 0) {
+      const freshItems = seenKeys ? out.filter((i) => !seenKeys.has(i.dedupeKey)) : out;
+      const picked = (freshItems.length >= 2 ? freshItems : out).slice(0, digestCount);
+      const catLabel =
+        source.categories && source.categories.length > 0
+          ? source.categories.join(' & ').toUpperCase()
+          : 'TOP';
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const digestTitle = `${source.name}: Top ${picked.length} ${catLabel} Highlights (${todayIso})`;
+      const prefix = source.promptPrefix?.trim()
+        ? `${source.promptPrefix.trim()}\n\n`
+        : `Create a fast-paced 60-second news highlights roundup covering these ${picked.length} verified top stories cleanly (give each story 2-3 punchy beats with clear facts and zero fabrication):\n\n`;
+      const numberedStories = picked
+        .map(
+          (item, idx) =>
+            `Story ${idx + 1}: ${item.title}\nDetails: ${item.summary}`,
+        )
+        .join('\n\n');
+      const digestKey = makeDedupeKey(
+        undefined,
+        `digest:${source.id}:${todayIso}:${picked.map((p) => p.dedupeKey).join(',')}`,
+      );
+      return [
+        {
+          dedupeKey: digestKey,
+          sourceKind: 'api',
+          sourceName: `${source.name} (${catLabel} Digest)`,
+          sourceUrl: picked[0].sourceUrl,
+          title: digestTitle,
+          summary: picked.map((p, i) => `${i + 1}. ${p.title}`).join(' • ').slice(0, 320),
+          inputMode: 'topic',
+          topicPrompt: `${prefix}${numberedStories}`,
+          publishedAt: todayIso,
+        },
+      ];
+    }
+
+    return out.slice(0, limit);
   } finally {
     clearTimeout(timer);
   }
@@ -310,13 +370,347 @@ export function fetchQueueCandidates(
         };
       });
   } catch (err) {
-    console.warn(`[feed-ingestor] Could not parse queue file for ${channel.id}:`, (err as Error).message);
+    const msg = (err as Error).message || '';
+    if (!/contains no data rows/i.test(msg)) {
+      console.warn(`[feed-ingestor] Could not parse queue file for ${channel.id}:`, msg);
+    }
     return [];
   }
 }
 
+const CURATED_LEETCODE_SLUGS = [
+  'two-sum',
+  'best-time-to-buy-and-sell-stock',
+  'valid-parentheses',
+  'maximum-subarray',
+  'climbing-stairs',
+  'valid-anagram',
+  'contains-duplicate',
+  'product-of-array-except-self',
+  'container-with-most-water',
+  'longest-substring-without-repeating-characters',
+  'merge-intervals',
+  'group-anagrams',
+  'top-k-frequent-elements',
+  'binary-search',
+  'reverse-linked-list',
+  'linked-list-cycle',
+  'merge-two-sorted-lists',
+  'invert-binary-tree',
+  'number-of-islands',
+  'coin-change',
+  'house-robber',
+  'lru-cache',
+  'trapping-rain-water',
+  '3sum',
+  'longest-consecutive-sequence',
+  'min-stack',
+  'daily-temperatures',
+  'koko-eating-bananas',
+  'search-in-rotated-sorted-array',
+  'course-schedule',
+  'validate-binary-search-tree',
+  'kth-smallest-element-in-a-bst',
+  'word-break',
+  'longest-increasing-subsequence',
+  'unique-paths',
+  'jump-game',
+  'rotting-oranges',
+  'pacific-atlantic-water-flow',
+  'edit-distance',
+  'median-of-two-sorted-arrays',
+] as const;
+
+interface NepalIpoRow {
+  ipoId?: number;
+  companyName?: string;
+  stockSymbol?: string;
+  shareRegistrar?: string;
+  sectorName?: string;
+  shareType?: string;
+  pricePerUnit?: string;
+  rating?: string;
+  units?: string;
+  minUnits?: string;
+  maxUnits?: string;
+  totalAmount?: string;
+  openingDateAD?: string;
+  openingDateBS?: string;
+  closingDateAD?: string;
+  closingDateBS?: string;
+  closingDateClosingTime?: string;
+  extendedDateBS?: string;
+  status?: string;
+}
+
 /**
- * Fetches ALL fresh (unseen) candidates for a channel across its Queue, Hugging Face/REST APIs, and RSS feeds.
+ * Fetches live structured Nepal NEPSE/SEBON IPOs (Open / Nearing) from NepaliPaisa's public JSON API.
+ * Includes verified B.S. & A.D. dates, kitta/units, price per unit, credit rating, and issue manager.
+ */
+export async function fetchNepalIpoCandidates(
+  cfg: NonNullable<ChannelConfig['sources']['nepalIpo']>,
+  limit = 6,
+): Promise<IngestedTopicCandidate[]> {
+  if (!cfg.enabled) return [];
+  const url = 'https://www.nepalipaisa.com/api/GetIpos?stockSymbol=&pageNo=1&itemsPerPage=15&pagePerDisplay=5';
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15_000);
+  try {
+    const res = await fetch(url, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/125.0 Safari/537.36',
+        Accept: 'application/json',
+      },
+      signal: controller.signal,
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = (await res.json()) as { result?: { data?: NepalIpoRow[] } };
+    const rows = data.result?.data ?? [];
+    const allowedStatuses = new Set((cfg.statuses ?? ['Open', 'Nearing']).map((s) => s.toLowerCase()));
+
+    const out: IngestedTopicCandidate[] = [];
+    for (const row of rows) {
+      const status = String(row.status || '').trim();
+      if (allowedStatuses.size > 0 && !allowedStatuses.has(status.toLowerCase())) continue;
+      if (!cfg.includeMutualFunds && /mutual\s*fund|debenture/i.test(`${row.sectorName || ''} ${row.companyName || ''}`)) {
+        continue;
+      }
+      const name = String(row.companyName || '').trim();
+      if (!name) continue;
+
+      const symbol = String(row.stockSymbol || '').trim();
+      const statusNe =
+        status.toLowerCase() === 'open'
+          ? 'अहिले खुला छ (Open Now)'
+          : status.toLowerCase() === 'nearing'
+            ? 'छिट्टै खुल्दैछ (Opening Soon)'
+            : status;
+
+      const facts = [
+        `Company: ${name}${symbol ? ` (${symbol})` : ''}`,
+        `Status: ${status} — ${statusNe}`,
+        row.sectorName ? `Sector: ${row.sectorName}` : '',
+        row.shareType ? `Share Type: ${row.shareType}` : '',
+        row.pricePerUnit ? `Price Per Unit: Rs. ${row.pricePerUnit}` : '',
+        row.units ? `Total Units (Kitta): ${Number(row.units).toLocaleString('en-US')} kitta` : '',
+        row.totalAmount ? `Total Issue Amount: Rs. ${Number(row.totalAmount).toLocaleString('en-US')}` : '',
+        row.minUnits || row.maxUnits
+          ? `Application Range: Min ${row.minUnits || '10'} kitta to Max ${row.maxUnits || '10000'} kitta`
+          : '',
+        row.openingDateBS || row.openingDateAD
+          ? `Opening Date: ${row.openingDateBS || ''} BS (${row.openingDateAD || ''} AD)`
+          : '',
+        row.closingDateBS || row.closingDateAD
+          ? `Closing Date: ${row.closingDateBS || ''} BS (${row.closingDateAD || ''} AD) ${row.closingDateClosingTime || ''}`.trim()
+          : '',
+        row.rating ? `Credit Rating: ${row.rating}` : '',
+        row.shareRegistrar ? `Issue Manager / Registrar: ${row.shareRegistrar}` : '',
+      ].filter(Boolean);
+
+      const title = `${name}${symbol ? ` (${symbol})` : ''} IPO — ${status}`;
+      const topicPrompt = [
+        `Create an accurate, crisp 60-second Nepali IPO news alert for retail NEPSE investors using ONLY these verified IPO details (do NOT invent any numbers, dates, or guaranteed listing profits):`,
+        '',
+        ...facts.map((f) => `- ${f}`),
+      ].join('\n');
+
+      // Dedupe includes status so "Nearing" and "Open" can each alert investors once!
+      const dedupeKey = `nepal-ipo:${row.ipoId ?? makeDedupeKey(undefined, name)}:${status.toLowerCase()}`;
+      out.push({
+        dedupeKey,
+        sourceKind: 'api',
+        sourceName: 'NepaliPaisa IPO Live API',
+        sourceUrl: 'https://www.nepalipaisa.com/ipo',
+        title,
+        summary: facts.slice(0, 5).join(' • ').slice(0, 320),
+        inputMode: 'topic',
+        topicPrompt,
+        publishedAt: row.openingDateAD || undefined,
+      });
+      if (out.length >= limit) break;
+    }
+    return out;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+interface LeetCodeQuestionPayload {
+  questionFrontendId?: string;
+  title?: string;
+  titleSlug?: string;
+  difficulty?: string;
+  content?: string;
+  exampleTestcases?: string;
+  hints?: string[];
+  topicTags?: Array<{ name?: string }>;
+}
+
+async function queryLeetCodeGraphql(query: string, variables?: Record<string, unknown>): Promise<any> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15_000);
+  try {
+    const res = await fetch('https://leetcode.com/graphql', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'User-Agent': 'Mozilla/5.0',
+        Referer: 'https://leetcode.com/problemset/',
+      },
+      body: JSON.stringify({ query, variables }),
+      signal: controller.signal,
+    });
+    if (!res.ok) throw new Error(`LeetCode GraphQL HTTP ${res.status}`);
+    return res.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function buildLeetCodeCandidate(q: LeetCodeQuestionPayload, sourceLabel: string): IngestedTopicCandidate | null {
+  const slug = String(q.titleSlug || '').trim();
+  const title = String(q.title || '').trim();
+  if (!slug || !title) return null;
+
+  const num = q.questionFrontendId ? `#${q.questionFrontendId}` : '';
+  const diff = q.difficulty || 'Medium';
+  const tags = (q.topicTags ?? []).map((t) => t.name).filter(Boolean).join(', ');
+  const statement = stripHtmlTags(q.content || '').slice(0, 1200);
+  const hints = (q.hints ?? []).map((h) => stripHtmlTags(h)).filter(Boolean).slice(0, 2);
+  const fullTitle = `LeetCode ${num}: ${title} (${diff})`.replace(/\s+/g, ' ').trim();
+
+  const topicPrompt = [
+    `Explain how to solve ${fullTitle} in a super-clear, visual whiteboard algorithm breakdown!`,
+    tags ? `Algorithm Pattern / Tags: ${tags}` : '',
+    '',
+    'Verified Problem Statement:',
+    statement || `Solve LeetCode ${num} ${title}.`,
+    q.exampleTestcases ? `\nSample Input Cases:\n${String(q.exampleTestcases).slice(0, 240)}` : '',
+    hints.length > 0 ? `\nKey Hints:\n- ${hints.join('\n- ')}` : '',
+    '',
+    'Structure the explanation cleanly: (1) Hook with the problem using a tiny concrete example, (2) Why the naive brute-force approach is too slow, (3) The core visual intuition & data structure trick, (4) Step-by-step dry run on the tiny example, (5) Final optimal Time & Space Big-O complexity.',
+  ]
+    .filter((line) => line !== '')
+    .join('\n');
+
+  return {
+    dedupeKey: `leetcode:${slug}`,
+    sourceKind: 'api',
+    sourceName: sourceLabel,
+    sourceUrl: `https://leetcode.com/problems/${slug}/`,
+    title: fullTitle,
+    summary: `${diff} • ${tags || 'Algorithms'} — ${statement.slice(0, 200)}`.slice(0, 320),
+    inputMode: 'topic',
+    topicPrompt,
+  };
+}
+
+/**
+ * Fetches today's official LeetCode Daily Coding Challenge via free public GraphQL API,
+ * plus curated Blind 75 / Top Interview classics whenever today's daily is already covered!
+ */
+export async function fetchLeetCodeCandidates(
+  cfg: NonNullable<ChannelConfig['sources']['leetcode']>,
+  seenKeys: ReadonlySet<string>,
+  limit = 4,
+): Promise<IngestedTopicCandidate[]> {
+  if (!cfg.enabled) return [];
+  const allowedDiffs = new Set((cfg.difficulties ?? ['Easy', 'Medium', 'Hard']).map((d) => d.toLowerCase()));
+  const out: IngestedTopicCandidate[] = [];
+
+  if (cfg.includeDailyChallenge !== false) {
+    const dailyQuery = `
+      query questionOfToday {
+        activeDailyCodingChallengeQuestion {
+          date
+          question {
+            questionFrontendId
+            title
+            titleSlug
+            difficulty
+            content
+            exampleTestcases
+            hints
+            topicTags { name }
+          }
+        }
+      }
+    `;
+    const dailyData = await queryLeetCodeGraphql(dailyQuery);
+    const q = dailyData?.data?.activeDailyCodingChallengeQuestion?.question as LeetCodeQuestionPayload | undefined;
+    if (q && (!q.difficulty || allowedDiffs.has(q.difficulty.toLowerCase()))) {
+      const cand = buildLeetCodeCandidate(q, 'LeetCode Daily Challenge');
+      if (cand) out.push(cand);
+    }
+  }
+
+  if (cfg.includeCuratedFallback !== false && out.filter((c) => !seenKeys.has(c.dedupeKey)).length < limit) {
+    const singleQuery = `
+      query questionData($titleSlug: String!) {
+        question(titleSlug: $titleSlug) {
+          questionFrontendId
+          title
+          titleSlug
+          difficulty
+          content
+          exampleTestcases
+          hints
+          topicTags { name }
+        }
+      }
+    `;
+    let fetched = 0;
+    for (const slug of CURATED_LEETCODE_SLUGS) {
+      if (seenKeys.has(`leetcode:${slug}`)) continue;
+      if (out.some((c) => c.dedupeKey === `leetcode:${slug}`)) continue;
+      try {
+        const res = await queryLeetCodeGraphql(singleQuery, { titleSlug: slug });
+        const q = res?.data?.question as LeetCodeQuestionPayload | undefined;
+        if (!q) continue;
+        if (q.difficulty && !allowedDiffs.has(q.difficulty.toLowerCase())) continue;
+        const cand = buildLeetCodeCandidate(q, 'LeetCode Top Interview Classics');
+        if (cand) {
+          out.push(cand);
+          fetched += 1;
+        }
+      } catch {
+        // continue to next curated slug
+      }
+      if (fetched >= Math.max(2, limit - 1)) break;
+    }
+  }
+
+  return out;
+}
+
+function passesKeywordAndAgeFilters(
+  c: IngestedTopicCandidate,
+  channel: ChannelConfig,
+): boolean {
+  const include = (channel.sources.includeKeywords ?? []).map((k) => k.trim().toLowerCase()).filter(Boolean);
+  const exclude = (channel.sources.excludeKeywords ?? []).map((k) => k.trim().toLowerCase()).filter(Boolean);
+  const maxAgeHours = channel.sources.maxAgeHours;
+
+  const haystack = `${c.title} ${c.summary}`.toLowerCase();
+  if (include.length > 0 && !include.some((kw) => haystack.includes(kw))) {
+    return false;
+  }
+  if (exclude.length > 0 && exclude.some((kw) => haystack.includes(kw))) {
+    return false;
+  }
+  if (maxAgeHours && c.publishedAt) {
+    const ts = Date.parse(c.publishedAt);
+    if (Number.isFinite(ts)) {
+      const ageHours = (Date.now() - ts) / 3_600_000;
+      if (ageHours > maxAgeHours) return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * Fetches ALL fresh (unseen) candidates for a channel across its Queue, specialized native feeds
+ * (Nepal IPO Live API / LeetCode GraphQL), custom REST APIs (Hugging Face News), and RSS feeds.
  */
 export async function fetchChannelCandidates(
   channel: ChannelConfig,
@@ -332,22 +726,41 @@ export async function fetchChannelCandidates(
   // 1. Curated local queue.csv / .xlsx first (highest editorial priority)
   all.push(...fetchQueueCandidates(channel, workspaceRoot));
 
-  // 2. Configured GET/POST JSON APIs (e.g., Hugging Face News API)
+  // 2. Specialized native feeds (Nepal IPO Live API / Official LeetCode GraphQL)
+  if (channel.sources.nepalIpo?.enabled) {
+    try {
+      const ipos = await fetchNepalIpoCandidates(channel.sources.nepalIpo, limit);
+      all.push(...ipos);
+    } catch (err) {
+      errors.push(`Nepal IPO API: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }
+
+  if (channel.sources.leetcode?.enabled) {
+    try {
+      const problems = await fetchLeetCodeCandidates(channel.sources.leetcode, seen, limit);
+      all.push(...problems);
+    } catch (err) {
+      errors.push(`LeetCode GraphQL: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }
+
+  // 3. Configured GET/POST JSON APIs (e.g., Hugging Face Nepali News Dataset with category & digest support)
   for (const apiSrc of channel.sources.apiEndpoints ?? []) {
     if (!apiSrc.enabled) continue;
     try {
-      const items = await fetchApiEndpointCandidates(apiSrc, limit);
-      all.push(...items);
+      const items = await fetchApiEndpointCandidates(apiSrc, limit, seen);
+      all.push(...items.filter((c) => passesKeywordAndAgeFilters(c, channel)));
     } catch (err) {
       errors.push(`API "${apiSrc.name}": ${err instanceof Error ? err.message : String(err)}`);
     }
   }
 
-  // 3. Configured RSS / Atom / YouTube Channel XML feeds
+  // 4. Configured RSS / Atom / YouTube Channel XML feeds
   for (const feedUrl of channel.sources.rssFeeds ?? []) {
     try {
       const items = await fetchRssFeedCandidates(feedUrl, limit);
-      all.push(...items);
+      all.push(...items.filter((c) => passesKeywordAndAgeFilters(c, channel)));
     } catch (err) {
       errors.push(`RSS "${feedUrl}": ${err instanceof Error ? err.message : String(err)}`);
     }

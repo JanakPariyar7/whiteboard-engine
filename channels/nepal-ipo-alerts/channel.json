@@ -1,0 +1,130 @@
+{
+  "id": "nepal-ipo-alerts",
+  "name": "Nepal NEPSE & IPO Alerts",
+  "niche": "Complete Nepal NEPSE Share Market, IPO, FPO, Dividends, SEBON & Stock Updates",
+  "description": "Automated 60-second Nepali 9:16 NEPSE & IPO explainers covering live Open/Nearing IPOs (NepaliPaisa API), daily NEPSE index & turnover, dividend/bonus/right shares, SEBON rules, and bank/hydro stock news (HF Nepali Business Dataset + ArthaSarokar, ArthaSansar, Bizmandu RSS).",
+  "enabled": true,
+  "autonomyMode": "approval",
+  "video": {
+    "videoType": "kinetic-info",
+    "videoFormat": "9:16",
+    "language": "ne",
+    "targetDurationSec": 60,
+    "presentationStyle": "mindmap-organic",
+    "fps": 24,
+    "ttsProvider": "local-nepali",
+    "ttsVoice": "piper-kala",
+    "enableCursor": false,
+    "useDynamicAssets": true,
+    "allowOpenMedia": true,
+    "useBrandKit": true
+  },
+  "promptTuning": {
+    "tonePreset": "youtube-storyteller",
+    "customInstructions": "Act as a clear, trusted Nepali NEPSE & Share Market analyst for retail investors. Cover both IPO alerts AND broader NEPSE market news (index movement, turnover, dividends, bonus/right shares, book close dates, AGM, SEBON/NRB policies, hydro/bank/microfinance stocks). When reporting an IPO, state Company Name, Opening/Closing B.S. dates, Total Kitta, Price/Unit, Min/Max Kitta, Rating & Registrar. When reporting NEPSE news, state exact index points, turnover, or dividend percentages ONLY from the source context. STRICT RULE: Never invent numbers, dates, or buy/sell price targets; close with a brief investor caution reminder.",
+    "enableCriticPass": true
+  },
+  "brand": {
+    "brandName": "NEPSE & IPO Pulse",
+    "tagline": "NEPSE • IPO • सेयर बजार अपडेट",
+    "primaryColor": "#052e16",
+    "accentColor": "#34d399",
+    "secondaryColor": "#38bdf8",
+    "successColor": "#4ade80",
+    "highlightColor": "#fbbf24",
+    "backgroundColor": "#0a1613",
+    "includePromoOutro": true
+  },
+  "sources": {
+    "nepalIpo": {
+      "enabled": true,
+      "statuses": [
+        "Open",
+        "Nearing"
+      ],
+      "includeMutualFunds": false
+    },
+    "apiEndpoints": [
+      {
+        "id": "hf-nepse-business",
+        "name": "HF Nepali News — NEPSE & Share Market",
+        "url": "https://huggingface.co/datasets/thegauravgiri/nepali-news-dataset/resolve/main/data/today.json",
+        "method": "GET",
+        "itemsPath": "articles",
+        "titleField": "title",
+        "summaryField": "summary",
+        "bodyField": "summary",
+        "urlField": "source_url",
+        "categoryField": "category",
+        "categories": [
+          "business"
+        ],
+        "languageField": "language",
+        "languages": [
+          "np"
+        ],
+        "digestCount": 1,
+        "ingestAs": "topic",
+        "promptPrefix": "Create a crisp 60-second Nepali NEPSE share market update based on this verified Nepal business/stock market report:",
+        "enabled": true
+      }
+    ],
+    "rssFeeds": [
+      "https://arthasarokar.com/category/share-market/feed",
+      "https://www.arthasansar.com/feed",
+      "https://bizmandu.com/feed",
+      "https://news.google.com/rss/search?q=%22NEPSE%22+OR+%22SEBON%22+OR+%22MeroShare%22+when:7d&hl=en-US&gl=US&ceid=US:en"
+    ],
+    "includeKeywords": [
+      "NEPSE",
+      "नेप्से",
+      "SEBON",
+      "सेबोन",
+      "IPO",
+      "FPO",
+      "MeroShare",
+      "CDSC",
+      "आइपीओ",
+      "आईपीओ",
+      "सेयर",
+      "शेयर",
+      "पुँजी बजार",
+      "धितोपत्र",
+      "लाभांश",
+      "बोनस सेयर",
+      "हकप्रद",
+      "बुक क्लोज",
+      "साधारण सभा",
+      "सूचीकरण",
+      "बाँडफाँट",
+      "ब्रोकर",
+      "डिबेन्चर",
+      "म्युचुअल फण्ड",
+      "dividend",
+      "bonus share",
+      "right share",
+      "share market",
+      "stock market"
+    ],
+    "excludeKeywords": [],
+    "maxAgeHours": 168,
+    "queueFile": "queue.csv",
+    "telegramEnabled": true
+  },
+  "schedule": {
+    "enabled": true,
+    "postsPerDay": 2,
+    "utcHours": [
+      4,
+      13
+    ],
+    "timezone": "Asia/Kathmandu"
+  },
+  "platforms": [
+    "facebook",
+    "tiktok_draft",
+    "youtube"
+  ],
+  "createdAt": "2026-12-23T11:30:00.000Z",
+  "updatedAt": "2026-12-23T11:45:00.000Z"
+}

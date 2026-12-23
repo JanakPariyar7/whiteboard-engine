@@ -1,0 +1,72 @@
+{
+  "id": "leetcode-daily-explainer",
+  "name": "LeetCode Daily Explainer",
+  "niche": "Daily LeetCode Algorithms, Data Structures & Coding Interview Shorts",
+  "description": "Automated 75-second English 9:16 blueprint whiteboard coding explainers powered by the official LeetCode GraphQL Daily Coding Challenge API + Blind 75 interview classics and free Chatterbox-Turbo voice.",
+  "enabled": true,
+  "autonomyMode": "approval",
+  "video": {
+    "videoType": "whiteboard",
+    "videoFormat": "9:16",
+    "language": "en",
+    "targetDurationSec": 75,
+    "presentationStyle": "blueprint-architect",
+    "fps": 24,
+    "ttsProvider": "chatterbox-turbo",
+    "ttsVoice": "turbo-male",
+    "enableCursor": true,
+    "useDynamicAssets": true,
+    "allowOpenMedia": false,
+    "useBrandKit": true
+  },
+  "promptTuning": {
+    "tonePreset": "deep-educator",
+    "customInstructions": "Act as a crisp FAANG coding-interview coach teaching on an engineering blueprint whiteboard. Always follow this tight 5-beat arc: (1) Hook with the problem number & a tiny concrete input example (e.g., [2, 7, 11, 15], target = 9), (2) Explain why the obvious brute-force nested loop hits Time Limit Exceeded (exact Big-O), (3) Reveal the single core data-structure or pattern aha-moment (Hash Map, Two Pointers, Sliding Window, DP state, Monotonic Stack, BFS/DFS), (4) Trace 2 concrete steps on the small example visually, (5) Close with the exact optimal Time & Space Big-O complexity and the reusable pattern name to remember in interviews. Avoid reading raw brackets/symbols aloud — say 'array', 'hash map', 'O of n' naturally for clean TTS audio.",
+    "enableCriticPass": true
+  },
+  "brand": {
+    "brandName": "LeetCode Daily",
+    "tagline": "1 Algorithm a Day • Visualized",
+    "primaryColor": "#0f172a",
+    "accentColor": "#2563eb",
+    "secondaryColor": "#7c3aed",
+    "successColor": "#16a34a",
+    "highlightColor": "#f59e0b",
+    "backgroundColor": "#f8fafc",
+    "includePromoOutro": true
+  },
+  "sources": {
+    "leetcode": {
+      "enabled": true,
+      "includeDailyChallenge": true,
+      "includeCuratedFallback": true,
+      "difficulties": [
+        "Easy",
+        "Medium",
+        "Hard"
+      ]
+    },
+    "apiEndpoints": [],
+    "rssFeeds": [],
+    "includeKeywords": [],
+    "excludeKeywords": [],
+    "queueFile": "queue.csv",
+    "telegramEnabled": true
+  },
+  "schedule": {
+    "enabled": true,
+    "postsPerDay": 2,
+    "utcHours": [
+      6,
+      15
+    ],
+    "timezone": "Asia/Kathmandu"
+  },
+  "platforms": [
+    "facebook",
+    "tiktok_draft",
+    "youtube"
+  ],
+  "createdAt": "2026-12-23T11:30:00.000Z",
+  "updatedAt": "2026-12-23T11:30:00.000Z"
+}

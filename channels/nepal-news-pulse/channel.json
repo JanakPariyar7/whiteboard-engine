@@ -1,8 +1,8 @@
 {
   "id": "nepal-news-pulse",
   "name": "Nepal News Pulse",
-  "niche": "Nepali Tech, Economy & Daily News Breakdowns",
-  "description": "Automated Nepali 9:16 kinetic-info news explainers powered by your Hugging Face GET News API + free local Piper Kala Nepali voice.",
+  "niche": "Nepali Daily News Highlights (National, Business, Sports & Tech)",
+  "description": "Automated 60-second Nepali 9:16 news highlights & explainers powered by the live Hugging Face Nepali News Dataset (944+ daily articles across 16 portals with category filtering & 3-story highlight digests) + RSS fallback.",
   "enabled": true,
   "autonomyMode": "approval",
   "telegramTopicId": 4,
@@ -17,11 +17,17 @@
     "ttsVoice": "piper-kala",
     "enableCursor": false,
     "useDynamicAssets": true,
+    "allowOpenMedia": true,
     "useBrandKit": true
+  },
+  "promptTuning": {
+    "tonePreset": "high-energy-breakdown",
+    "customInstructions": "Act as a sharp, trusted Nepali news anchor delivering daily highlights. Open with the biggest headline in the first 3 seconds, state WHO is involved and WHAT happened using ONLY verified facts from the provided stories (never invent figures or quotes), keep transitions crisp between stories when doing a Top-3 highlights roundup, and close with why it matters to everyday Nepali viewers.",
+    "enableCriticPass": true
   },
   "brand": {
     "brandName": "Nepal News Pulse",
-    "tagline": "दैनिक समाचार • सरल विश्लेषण",
+    "tagline": "आजका मुख्य समाचार • ६० सेकेन्डमा",
     "primaryColor": "#0f172a",
     "accentColor": "#38bdf8",
     "secondaryColor": "#a78bfa",
@@ -33,22 +39,88 @@
   "sources": {
     "apiEndpoints": [
       {
-        "id": "hf-news-api",
-        "name": "Hugging Face News GET API",
-        "url": "https://YOUR-SPACE-NAME.hf.space/api/news",
+        "id": "hf-nepal-top-digest",
+        "name": "HF Nepali News — National & Politics",
+        "url": "https://huggingface.co/datasets/thegauravgiri/nepali-news-dataset/resolve/main/data/today.json",
         "method": "GET",
-        "authHeaderEnv": "HF_NEWS_API_TOKEN",
-        "itemsPath": "",
+        "itemsPath": "articles",
         "titleField": "title",
         "summaryField": "summary",
-        "bodyField": "content",
-        "urlField": "url",
+        "bodyField": "summary",
+        "urlField": "source_url",
+        "categoryField": "category",
+        "categories": [
+          "national",
+          "politics"
+        ],
+        "languageField": "language",
+        "languages": [
+          "np"
+        ],
+        "digestCount": 3,
         "ingestAs": "topic",
-        "promptPrefix": "Create an engaging 60-second Nepali news explainer covering the key facts and why it matters to everyday people:",
-        "enabled": false
+        "promptPrefix": "Create an engaging 60-second Nepali Top-3 National News Highlights video covering these 3 verified stories clearly and accurately:",
+        "enabled": true
+      },
+      {
+        "id": "hf-nepal-business-digest",
+        "name": "HF Nepali News — Business & Economy",
+        "url": "https://huggingface.co/datasets/thegauravgiri/nepali-news-dataset/resolve/main/data/today.json",
+        "method": "GET",
+        "itemsPath": "articles",
+        "titleField": "title",
+        "summaryField": "summary",
+        "bodyField": "summary",
+        "urlField": "source_url",
+        "categoryField": "category",
+        "categories": [
+          "business",
+          "technology"
+        ],
+        "languageField": "language",
+        "languages": [
+          "np"
+        ],
+        "digestCount": 3,
+        "ingestAs": "topic",
+        "promptPrefix": "Create a crisp 60-second Nepali Business & Tech Highlights video covering these 3 verified updates:",
+        "enabled": true
+      },
+      {
+        "id": "hf-nepal-sports-digest",
+        "name": "HF Nepali News — Sports Highlights",
+        "url": "https://huggingface.co/datasets/thegauravgiri/nepali-news-dataset/resolve/main/data/today.json",
+        "method": "GET",
+        "itemsPath": "articles",
+        "titleField": "title",
+        "summaryField": "summary",
+        "bodyField": "summary",
+        "urlField": "source_url",
+        "categoryField": "category",
+        "categories": [
+          "sports"
+        ],
+        "languageField": "language",
+        "languages": [
+          "np"
+        ],
+        "digestCount": 3,
+        "ingestAs": "topic",
+        "promptPrefix": "Create an energetic 60-second Nepali Sports News Highlights video covering these 3 verified sports stories:",
+        "enabled": true
       }
     ],
-    "rssFeeds": [],
+    "rssFeeds": [
+      "https://www.onlinekhabar.com/feed",
+      "https://www.setopati.com/feed",
+      "https://www.ratopati.com/feed"
+    ],
+    "includeKeywords": [],
+    "excludeKeywords": [
+      "राशिफल",
+      "Horoscope"
+    ],
+    "maxAgeHours": 36,
     "queueFile": "queue.csv",
     "telegramEnabled": true
   },
@@ -56,8 +128,8 @@
     "enabled": true,
     "postsPerDay": 2,
     "utcHours": [
-      3,
-      12
+      2,
+      11
     ],
     "timezone": "Asia/Kathmandu"
   },
@@ -67,5 +139,5 @@
     "youtube"
   ],
   "createdAt": "2026-12-20T10:20:57.834Z",
-  "updatedAt": "2026-12-20T10:20:57.874Z"
+  "updatedAt": "2026-12-23T11:45:00.000Z"
 }

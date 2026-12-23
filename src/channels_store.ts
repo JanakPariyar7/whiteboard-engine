@@ -41,6 +41,14 @@ export const ApiFeedSourceSchema = z.object({
   summaryField: z.string().default('summary'),
   bodyField: z.string().default('content'),
   urlField: z.string().default('url'),
+  /** Optional category filtering (e.g. categories: ["sports"], ["business"], ["national"]) */
+  categoryField: z.string().default('category'),
+  categories: z.array(z.string()).default([]),
+  /** Optional language filtering inside multi-language APIs (e.g. languages: ["np"] or ["en"]) */
+  languageField: z.string().default('language'),
+  languages: z.array(z.string()).default([]),
+  /** Optional roundup mode: bundle top N stories (e.g. 3) into a single daily highlights video! */
+  digestCount: z.number().int().min(1).max(6).default(1),
   /** How to feed the fetched article into whiteboard-engine */
   ingestAs: z.enum(['topic', 'script', 'youtube']).default('topic'),
   /** Optional prompt framing prepended when generating a video from this news/API item */
@@ -131,12 +139,37 @@ export const ChannelConfigSchema = z.object({
     .object({
       apiEndpoints: z.array(ApiFeedSourceSchema).default([]),
       rssFeeds: z.array(z.string().url()).default([]),
+      /** Optional case-insensitive keywords: RSS/API items must match at least one (great for IPO-only feeds!) */
+      includeKeywords: z.array(z.string()).default([]),
+      /** Optional case-insensitive keywords to skip noisy RSS/API items */
+      excludeKeywords: z.array(z.string()).default([]),
+      /** Optional freshness cap in hours for RSS/API items (e.g. 48 for daily news) */
+      maxAgeHours: z.number().finite().positive().optional(),
+      /** Native structured Nepal NEPSE/SEBON IPO feed (nepalipaisa.com live JSON API) */
+      nepalIpo: z
+        .object({
+          enabled: z.boolean().default(false),
+          statuses: z.array(z.string()).default(['Open', 'Nearing']),
+          includeMutualFunds: z.boolean().default(false),
+        })
+        .optional(),
+      /** Native official LeetCode GraphQL feed (Daily Coding Challenge + Blind 75 curated fallback) */
+      leetcode: z
+        .object({
+          enabled: z.boolean().default(false),
+          includeDailyChallenge: z.boolean().default(true),
+          includeCuratedFallback: z.boolean().default(true),
+          difficulties: z.array(z.enum(['Easy', 'Medium', 'Hard'])).default(['Easy', 'Medium', 'Hard']),
+        })
+        .optional(),
       queueFile: z.string().default('queue.csv'),
       telegramEnabled: z.boolean().default(true),
     })
     .default({
       apiEndpoints: [],
       rssFeeds: [],
+      includeKeywords: [],
+      excludeKeywords: [],
       queueFile: 'queue.csv',
       telegramEnabled: true,
     }),
