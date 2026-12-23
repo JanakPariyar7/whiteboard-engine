@@ -4,17 +4,17 @@
   "niche": "Nepali Daily News Highlights (National, Business, Sports & Tech)",
   "description": "Automated 60-second Nepali 9:16 news highlights & explainers powered by the live Hugging Face Nepali News Dataset (944+ daily articles across 16 portals with category filtering & 3-story highlight digests) + RSS fallback.",
   "enabled": true,
-  "autonomyMode": "approval",
+  "autonomyMode": "autopilot",
   "telegramTopicId": 4,
   "video": {
     "videoType": "kinetic-info",
     "videoFormat": "9:16",
     "language": "ne",
-    "targetDurationSec": 60,
+    "targetDurationSec": 90,
     "presentationStyle": "chalkboard-lecture",
     "fps": 24,
     "ttsProvider": "local-nepali",
-    "ttsVoice": "piper-kala",
+    "ttsVoice": "piper-google-0",
     "enableCursor": false,
     "useDynamicAssets": true,
     "allowOpenMedia": true,
@@ -126,10 +126,11 @@
   },
   "schedule": {
     "enabled": true,
-    "postsPerDay": 2,
+    "postsPerDay": 3,
     "utcHours": [
       2,
-      11
+      7,
+      13
     ],
     "timezone": "Asia/Kathmandu"
   },
@@ -139,5 +140,5 @@
     "youtube"
   ],
   "createdAt": "2026-12-20T10:20:57.834Z",
-  "updatedAt": "2026-12-23T11:45:00.000Z"
+  "updatedAt": "2026-12-23T14:38:15.424Z"
 }
