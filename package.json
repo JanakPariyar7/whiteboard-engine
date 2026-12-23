@@ -6,6 +6,8 @@
   "scripts": {
     "generate": "tsx src/cli.ts",
     "auto": "tsx src/autonomous_runner.ts",
+    "app:import": "tsx scripts/app_marketing_cli.ts import",
+    "app:promo": "tsx scripts/app_marketing_cli.ts promo",
     "assets": "tsx src/asset_cli.ts",
     "ui": "tsx watch src/ui_server.ts",
     "typecheck": "tsc --noEmit",

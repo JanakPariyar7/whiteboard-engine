@@ -784,6 +784,9 @@ function buildCfgDraftFromChannel(raw, threadId) {
       customInstructions: String(raw.promptTuning?.customInstructions || ''),
     },
     sourcesSummary: sourcesSummary.join(' • ') || 'Telegram /start & queue.csv',
+    appPromoName: raw.appMarketing?.appName || '',
+    appPromoMode: raw.appMarketing?.mode || '',
+    appPromoEnabled: Boolean(raw.appMarketing?.enabled),
     dirty: false,
     step: 'browsing',
     cardMessageId: null,
@@ -826,8 +829,11 @@ function renderSettingsView(c, view = 'main') {
       `<b>🚦 Status, Autonomy &amp; Publish Targets</b>`,
       `Status: <b>${statusLine}</b>`,
       `Platforms: <code>${escapeHtml(c.platforms.join(', ') || 'none')}</code>`,
+      c.appPromoName
+        ? `📱 Play Store Promo: <b>${c.appPromoEnabled ? 'ON' : 'OFF'}</b> (${escapeHtml(c.appPromoName)} • ${escapeHtml(c.appPromoMode)})`
+        : '',
       `Auto Feeds: <code>${escapeHtml(c.sourcesSummary)}</code>`,
-    ].join('\n');
+    ].filter(Boolean).join('\n');
     const rows = [
       [
         { text: mark(c.enabled, '🟢 Enabled'), callback_data: 'cfg:set:enabled:true' },
@@ -841,6 +847,14 @@ function renderSettingsView(c, view = 'main') {
         text: mark(c.platforms.includes(p.id), p.label),
         callback_data: `cfg:plat:${p.id}`,
       })),
+      ...(c.appPromoName
+        ? [
+            [
+              { text: mark(c.appPromoEnabled, '📱 App Promo ON'), callback_data: 'cfg:set:appPromoEnabled:true' },
+              { text: mark(!c.appPromoEnabled, '📱 App Promo OFF'), callback_data: 'cfg:set:appPromoEnabled:false' },
+            ],
+          ]
+        : []),
       [{ text: '⬅️ Back to Channel Settings', callback_data: 'cfg:nav:main' }],
     ];
     return { html, replyMarkup: { inline_keyboard: rows } };
@@ -1021,6 +1035,9 @@ function applyCfgSetting(c, field, value) {
     nextView = 'mode';
   } else if (field === 'autonomyMode') {
     next.autonomyMode = value === 'autopilot' ? 'autopilot' : 'approval';
+    nextView = 'mode';
+  } else if (field === 'appPromoEnabled') {
+    next.appPromoEnabled = value === 'true';
     nextView = 'mode';
   } else if (field === 'videoType') {
     next.video.videoType = value === 'whiteboard' ? 'whiteboard' : 'kinetic-info';
@@ -1351,6 +1368,7 @@ export default {
                 video: cfgState.video,
                 schedule: cfgState.schedule,
                 promptTuning: cfgState.promptTuning,
+                ...(cfgState.appPromoName ? { appPromoEnabled: cfgState.appPromoEnabled } : {}),
               },
             });
             await clearCfgSession(env, chatId, threadId);

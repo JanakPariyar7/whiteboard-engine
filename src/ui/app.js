@@ -3641,6 +3641,38 @@ function bindEvents() {
   $('channel-form')?.addEventListener('submit', handleSaveChannel);
   $('btn-ch-refresh')?.addEventListener('click', () => void loadChannelsNetwork());
   $('btn-ch-reset')?.addEventListener('click', resetChannelForm);
+  $('btn-app-import')?.addEventListener('click', async () => {
+    const urlInput = $('app-import-url')?.value.trim();
+    const lang = $('app-import-lang')?.value || 'ne';
+    const statusEl = $('app-import-status');
+    const btn = $('btn-app-import');
+    if (!urlInput) {
+      if (statusEl) statusEl.textContent = '⚠️ Paste a Google Play Store URL or package ID first.';
+      return;
+    }
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = '⏳ Importing…';
+    }
+    if (statusEl) statusEl.textContent = 'Scraping Play Store icon, HD screenshots & building 30-video queue…';
+    try {
+      const res = await api('/api/channels/import-app', {
+        method: 'POST',
+        body: JSON.stringify({ playStoreUrl: urlInput, language: lang }),
+      });
+      if (statusEl) {
+        statusEl.textContent = `✅ Imported @${res.channel.id} (${res.profile.appName}): ${res.profile.screenshotPaths.length} HD screens + ${res.queueCount} queued videos!`;
+      }
+      await loadChannelsTab();
+    } catch (err) {
+      if (statusEl) statusEl.textContent = `⚠️ Import failed: ${err.message}`;
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '📱 Import App + 30 Videos';
+      }
+    }
+  });
 }
 
 let cachedChannels = [];

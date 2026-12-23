@@ -1083,9 +1083,12 @@ export async function alignVoiceover(
     const pausePath = path.join(tempDir, 'pause.wav');
     const outroPath = path.join(tempDir, 'outro.wav');
 
+    const outroTargetMs = storyboard.appPromo?.enabled
+      ? Math.max(OUTRO_HOLD_MS, storyboard.appPromo.outroDurationMs || 3600)
+      : OUTRO_HOLD_MS;
     await createSilenceWav(LEAD_IN_MS, leadInPath);
     await createSilenceWav(PAUSE_BETWEEN_BEATS_MS, pausePath);
-    await createSilenceWav(OUTRO_HOLD_MS, outroPath);
+    await createSilenceWav(outroTargetMs, outroPath);
 
     const exactLeadInMs = await probeDurationMs(leadInPath);
     const exactPauseMs = await probeDurationMs(pausePath);

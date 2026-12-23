@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fetchYouTubeContext } from './0_youtube_ingestor.js';
 import { planStoryboard } from './1_script_planner.js';
+import { discoverChannelAppMedia } from './app_ingestor.js';
 import {
   alignVoiceover,
   CHATTERBOX_TURBO_VOICE_IDS,
@@ -244,6 +245,21 @@ export async function runAutonomousChannel(options: {
     useDynamicAssets: channel.video.useDynamicAssets,
     brandKit: channel.video.useBrandKit ? loadChannelBrandKit(channel) : undefined,
   });
+
+  // Attach Play Store App Marketing config (dedicated phone mockups + outro OR cross-promo outro on content channels)
+  if (channel.appMarketing?.enabled) {
+    const chDir = path.join(process.cwd(), 'channels', channel.id);
+    const localMedia = discoverChannelAppMedia(chDir);
+    storyboard.appPromo = {
+      ...channel.appMarketing,
+      screenshotPaths: Array.from(
+        new Set([...(channel.appMarketing.screenshotPaths ?? []), ...localMedia.screenshotPaths]),
+      ),
+      demoVideoPaths: Array.from(
+        new Set([...(channel.appMarketing.demoVideoPaths ?? []), ...localMedia.demoVideoPaths]),
+      ),
+    };
+  }
   writeFileSync(path.join(outputDir, 'storyboard.json'), JSON.stringify(storyboard, null, 2), 'utf8');
 
   // 2. Synthesize Narration (Chatterbox-Turbo EN / Local Nepali Piper-Kala / Edge Neural — $0 TTS!)
@@ -546,6 +562,7 @@ async function main() {
         video?: Partial<ChannelConfig['video']>;
         schedule?: Partial<ChannelConfig['schedule']>;
         promptTuning?: Partial<ChannelConfig['promptTuning']>;
+        appPromoEnabled?: boolean;
       };
     };
     let ch: ChannelConfig | null = null;
@@ -579,6 +596,14 @@ async function main() {
         ...ch.promptTuning,
         ...(patch.promptTuning || {}),
       },
+      ...(ch.appMarketing && typeof patch.appPromoEnabled === 'boolean'
+        ? {
+            appMarketing: {
+              ...ch.appMarketing,
+              enabled: patch.appPromoEnabled,
+            },
+          }
+        : {}),
     };
     const saved = saveChannel(merged);
     console.log(`✓ Saved updated permanent settings for @${saved.id}`);

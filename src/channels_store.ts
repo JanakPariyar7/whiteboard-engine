@@ -3,6 +3,7 @@ import path from 'node:path';
 import { z } from 'zod';
 import type { ResolvedBrandKit } from './brand_kit.js';
 import {
+  AppPromoConfigSchema,
   PRESENTATION_STYLES,
   TTS_PROVIDERS,
   VIDEO_FORMATS,
@@ -135,6 +136,8 @@ export const ChannelConfigSchema = z.object({
       backgroundColor: '#ffffff',
       includePromoOutro: false,
     }),
+  /** Optional Play Store App Marketing config (dedicated app channel OR cross-promo outro on any content channel!) */
+  appMarketing: AppPromoConfigSchema.optional(),
   sources: z
     .object({
       apiEndpoints: z.array(ApiFeedSourceSchema).default([]),

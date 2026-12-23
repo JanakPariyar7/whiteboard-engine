@@ -36,9 +36,34 @@
     "backgroundColor": "#0b1120",
     "includePromoOutro": true
   },
+  "appMarketing": {
+    "enabled": true,
+    "mode": "cross-promo-outro",
+    "appName": "EK Patro: Nepali Calendar Hub",
+    "tagline": "Nepali Patro 2083: All your school, bank & office calendars in one hub.",
+    "packageId": "com.ekpatro.app",
+    "playStoreUrl": "https://play.google.com/store/apps/details?id=com.ekpatro.app",
+    "ratingText": "FREE on Google Play",
+    "ctaText": "Google Play मा \"EK Patro\" खोज्नुहोस्",
+    "iconPath": "channels/ek-patro-promo/logo.png",
+    "screenshotPaths": [
+      "channels/ek-patro-promo/screens/screen_01.png",
+      "channels/ek-patro-promo/screens/screen_02.png",
+      "channels/ek-patro-promo/screens/screen_03.png",
+      "channels/ek-patro-promo/screens/screen_04.png",
+      "channels/ek-patro-promo/screens/screen_05.png",
+      "channels/ek-patro-promo/screens/screen_06.png",
+      "channels/ek-patro-promo/screens/screen_07.png",
+      "channels/ek-patro-promo/screens/screen_08.png"
+    ],
+    "demoVideoPaths": [],
+    "outroDurationMs": 3600
+  },
   "sources": {
     "apiEndpoints": [],
     "rssFeeds": [],
+    "includeKeywords": [],
+    "excludeKeywords": [],
     "queueFile": "queue.csv",
     "telegramEnabled": true
   },
@@ -57,5 +82,5 @@
     "youtube"
   ],
   "createdAt": "2026-12-22T13:26:00.000Z",
-  "updatedAt": "2026-12-23T11:17:50.397Z"
+  "updatedAt": "2026-12-23T16:21:47.515Z"
 }

@@ -1,8 +1,9 @@
-import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { chromium } from 'playwright';
+import { extractAppDemoVideoFrames } from './app_ingestor.js';
 import {
   resolveVisualForContext,
   type ResolvedContextVisual,
@@ -254,7 +255,8 @@ type KineticLayoutKind =
   | 'bullet-checklist'
   | 'media-showcase'
   | 'echarts-viz'
-  | 'undraw-editorial';
+  | 'undraw-editorial'
+  | 'phone-showcase';
 
 function mapSceneTypeToKineticLayout(
   beat: TimedStoryboardBeat,
@@ -329,6 +331,24 @@ interface KineticBeatPayload {
   secondaryIconSvg: string | null;
   animation: VisualAnimation;
   viralTag: string;
+  /** Optional Play Store App screenshot or screen-recording frames for phone-showcase beats */
+  phoneScreenUrl?: string;
+  phoneDemoFrames?: string[];
+  phoneDemoFps?: number;
+  phoneAppBadge?: string;
+}
+
+interface KineticAppOutroPayload {
+  enabled: boolean;
+  mode: 'dedicated-app' | 'cross-promo-outro';
+  appName: string;
+  tagline: string;
+  ratingText: string;
+  ctaText: string;
+  iconDataUrl?: string;
+  screenDataUrl?: string;
+  startTimeMs: number;
+  durationMs: number;
 }
 
 interface KineticRenderPayload {
@@ -343,6 +363,7 @@ interface KineticRenderPayload {
   tagline: string;
   theme: KineticTheme;
   beats: KineticBeatPayload[];
+  appOutro?: KineticAppOutroPayload;
 }
 
 function buildKineticHtml(payload: KineticRenderPayload): string {
@@ -838,6 +859,190 @@ function buildKineticHtml(payload: KineticRenderPayload): string {
     object-fit: contain;
   }
 
+  /* Animated Smartphone Mockup Scene (Play Store App Marketing) */
+  .phone-showcase-wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: ${isPortrait ? 'column' : 'row'};
+    align-items: center;
+    justify-content: center;
+    gap: ${isPortrait ? 26 : 54}px;
+  }
+  .phone-device-bezel {
+    position: relative;
+    width: ${isPortrait ? 390 : 300}px;
+    height: ${isPortrait ? 760 : 590}px;
+    border-radius: ${isPortrait ? 48 : 38}px;
+    padding: ${isPortrait ? 13 : 10}px;
+    background: linear-gradient(145deg, #273244 0%, #0b0f19 52%, #1e293b 100%);
+    box-shadow:
+      0 30px 75px rgba(0, 0, 0, 0.58),
+      0 0 0 2.5px rgba(255, 255, 255, 0.16),
+      0 0 65px color-mix(in srgb, var(--beat-accent) 34%, transparent);
+    flex-shrink: 0;
+  }
+  .phone-screen-viewport {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: ${isPortrait ? 37 : 29}px;
+    overflow: hidden;
+    background: #020617;
+  }
+  .phone-screen-viewport img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .phone-notch {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: ${isPortrait ? 110 : 86}px;
+    height: ${isPortrait ? 24 : 20}px;
+    border-radius: 999px;
+    background: #020617;
+    z-index: 6;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+  }
+  .phone-glass-glare {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(125deg, rgba(255,255,255,0.14) 0%, transparent 38%, transparent 100%);
+    pointer-events: none;
+    z-index: 5;
+  }
+  .phone-tap-ring {
+    position: absolute;
+    width: 58px;
+    height: 58px;
+    border-radius: 999px;
+    border: 4px solid var(--beat-accent);
+    background: color-mix(in srgb, var(--beat-accent) 26%, transparent);
+    box-shadow: 0 0 26px color-mix(in srgb, var(--beat-accent) 70%, transparent);
+    pointer-events: none;
+    z-index: 7;
+  }
+  .phone-text-col {
+    display: flex;
+    flex-direction: column;
+    align-items: ${isPortrait ? 'center' : 'flex-start'};
+    gap: ${isPortrait ? 16 : 22}px;
+    flex: 1;
+    min-width: 0;
+    max-width: ${isPortrait ? 920 : 620}px;
+  }
+
+  /* Play Store Cross-Promo & App Download Outro Overlay */
+  #app-outro-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 35;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: ${isPortrait ? '130px 56px 120px' : '70px 100px'};
+    background: radial-gradient(circle at 22% 18%, color-mix(in srgb, ${theme.accent} 26%, transparent), transparent 52%),
+      radial-gradient(circle at 80% 82%, color-mix(in srgb, ${theme.highlight} 20%, transparent), transparent 54%),
+      rgba(9, 13, 24, 0.95);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .outro-card {
+    width: 100%;
+    max-width: ${isPortrait ? 940 : 1240}px;
+    display: flex;
+    flex-direction: ${isPortrait ? 'column' : 'row'};
+    align-items: center;
+    justify-content: center;
+    gap: ${isPortrait ? 38 : 64}px;
+  }
+  .outro-phone {
+    position: relative;
+    width: ${isPortrait ? 320 : 270}px;
+    height: ${isPortrait ? 620 : 530}px;
+    border-radius: 40px;
+    padding: 11px;
+    background: linear-gradient(145deg, #334155 0%, #090d18 55%, #1e293b 100%);
+    box-shadow:
+      0 32px 80px rgba(0,0,0,0.65),
+      0 0 0 2.5px rgba(255,255,255,0.18),
+      0 0 70px color-mix(in srgb, ${theme.accent} 38%, transparent);
+    flex-shrink: 0;
+  }
+  .outro-info-col {
+    display: flex;
+    flex-direction: column;
+    align-items: ${isPortrait ? 'center' : 'flex-start'};
+    text-align: ${isPortrait ? 'center' : 'left'};
+    gap: 20px;
+    color: #f8fafc;
+  }
+  .outro-app-header {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .outro-app-icon {
+    width: ${isPortrait ? 114 : 104}px;
+    height: ${isPortrait ? 114 : 104}px;
+    border-radius: 26px;
+    object-fit: cover;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.5), 0 0 0 2px rgba(255,255,255,0.2);
+    background: #1e293b;
+  }
+  .outro-rating-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(250, 204, 21, 0.16);
+    border: 1.5px solid rgba(250, 204, 21, 0.5);
+    color: #fde047;
+    font-size: ${isPortrait ? 22 : 20}px;
+    font-weight: 800;
+  }
+  .outro-app-title {
+    font-size: ${isPortrait ? 64 : 58}px;
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+  .outro-app-tagline {
+    font-size: ${isPortrait ? 30 : 26}px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: #cbd5e1;
+    max-width: ${isPortrait ? 820 : 620}px;
+  }
+  .gplay-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 34px;
+    border-radius: 22px;
+    background: #000000;
+    border: 2.5px solid rgba(255,255,255,0.38);
+    box-shadow: 0 18px 44px rgba(0,0,0,0.55), 0 0 38px color-mix(in srgb, ${theme.accent} 38%, transparent);
+    color: #ffffff;
+  }
+  .gplay-cta-sub {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 26px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, ${theme.accent}, ${theme.highlight});
+    color: #090d18;
+    font-size: ${isPortrait ? 25 : 22}px;
+    font-weight: 900;
+    box-shadow: 0 12px 32px color-mix(in srgb, ${theme.accent} 45%, transparent);
+  }
+
   /* Word-by-Word Highlighted Subtitle Dock */
   #subtitle-dock {
     position: absolute;
@@ -922,6 +1127,8 @@ function buildKineticHtml(payload: KineticRenderPayload): string {
 
     <div id="visual-stage"></div>
 
+    <div id="app-outro-overlay"></div>
+
     <div id="subtitle-dock">
       <div id="subtitle-box"></div>
     </div>
@@ -933,6 +1140,7 @@ function buildKineticHtml(payload: KineticRenderPayload): string {
 (function() {
   const DATA = ${safeJson};
   const visualStage = document.getElementById('visual-stage');
+  const appOutroOverlay = document.getElementById('app-outro-overlay');
   const subtitleDock = document.getElementById('subtitle-dock');
   const subtitleBox = document.getElementById('subtitle-box');
   const hudStep = document.getElementById('hud-step');
@@ -1107,7 +1315,46 @@ function buildKineticHtml(payload: KineticRenderPayload): string {
 
     let html = '';
 
-    if (beat.layout === 'echarts-viz' && Array.isArray(beat.chartFramesSvg) && beat.chartFramesSvg.length > 0) {
+    if (beat.layout === 'phone-showcase' && (beat.phoneScreenUrl || (Array.isArray(beat.phoneDemoFrames) && beat.phoneDemoFrames.length > 0))) {
+      const phoneP = easeOutBack((localMs - 80) / 480);
+      const floatY = Math.sin(localMs / 580) * 7;
+      const tiltDeg = Math.sin(localMs / 820) * 1.6 - 1.2;
+      const kbScale = 1.0 + 0.06 * clamp(localMs / Math.max(1000, beatDurMs), 0, 1);
+      let screenSrc = beat.phoneScreenUrl || '';
+      if (Array.isArray(beat.phoneDemoFrames) && beat.phoneDemoFrames.length >= 2) {
+        const demoFps = beat.phoneDemoFps || 12;
+        const fIdx = Math.floor((localMs / 1000) * demoFps) % beat.phoneDemoFrames.length;
+        screenSrc = beat.phoneDemoFrames[fIdx];
+      }
+      // Pulsing tap-ripple pointer on the phone screen
+      const tapCycle = ((localMs + 400) % 1600) / 1600;
+      const tapScale = 0.45 + tapCycle * 1.15;
+      const tapOp = tapCycle < 0.2 ? tapCycle * 4.5 : Math.max(0, 1 - (tapCycle - 0.2) / 0.8);
+      const kpHtml = kps.slice(0, 2).map((kp, i) => {
+        const p = easeOutCubic((localMs - cueStartFor(i)) / 360);
+        const isAct = activeCue === i + 1;
+        return '<div class="info-card' + (isAct ? ' active-cue' : '') + '" style="width:100%;opacity:' + p.toFixed(3) + ';transform:translateY(' + ((1 - p) * 20).toFixed(1) + 'px)"><div class="kp-num">' + (i + 1) + '</div><div class="kp-text">' + esc(kp) + '</div></div>';
+      }).join('');
+
+      html = '<div class="beat-scene" style="--beat-accent:' + accent + ';opacity:' + sceneOp.toFixed(3) + ';transform:translateY(' + sceneY.toFixed(1) + 'px)">' +
+        kickerHtml +
+        '<div class="phone-showcase-wrap">' +
+          '<div class="phone-device-bezel" style="opacity:' + clamp(phoneP, 0, 1).toFixed(3) + ';transform:translateY(' + (floatY + (1 - clamp(phoneP, 0, 1)) * 45).toFixed(1) + 'px) rotate(' + tiltDeg.toFixed(2) + 'deg) scale(' + (0.86 + 0.14 * clamp(phoneP, 0, 1)).toFixed(3) + ')">' +
+            '<div class="phone-screen-viewport">' +
+              '<div class="phone-notch"></div>' +
+              '<img src="' + screenSrc + '" style="transform:scale(' + kbScale.toFixed(3) + ')" />' +
+              '<div class="phone-glass-glare"></div>' +
+              '<div class="phone-tap-ring" style="left:58%;top:54%;opacity:' + (tapOp * 0.9).toFixed(3) + ';transform:translate(-50%,-50%) scale(' + tapScale.toFixed(3) + ')"></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="phone-text-col">' +
+            '<div class="big-headline" style="font-size:' + (DATA.isPortrait ? 52 : 54) + 'px;text-align:' + (DATA.isPortrait ? 'center' : 'left') + '">' + renderHeadlineWithHighlight(beat.title, beat.highlightPhrase, sweepPct) + '</div>' +
+            (kpHtml ? '<div class="kp-row" style="justify-content:' + (DATA.isPortrait ? 'center' : 'flex-start') + '">' + kpHtml + '</div>' : '') +
+            (beat.calloutNote ? '<div class="callout-pill">✦ ' + esc(beat.calloutNote) + '</div>' : '') +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    } else if (beat.layout === 'echarts-viz' && Array.isArray(beat.chartFramesSvg) && beat.chartFramesSvg.length > 0) {
       const chartP = easeOutCubic((localMs - 80) / 1050);
       const frameIdx = Math.min(
         beat.chartFramesSvg.length - 1,
@@ -1374,6 +1621,55 @@ function buildKineticHtml(payload: KineticRenderPayload): string {
     subtitleBox.innerHTML = wordsHtml;
   }
 
+  const GPLAY_TRIANGLE_SVG = '<svg width="42" height="46" viewBox="0 0 40 44" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.1 1.4C1.4 2.1 1 3.2 1 4.6V39.4C1 40.8 1.4 41.9 2.1 42.6L2.4 42.9L22.1 23.2V22.5V21.8L2.4 2.1L2.1 1.4Z" fill="#00D2FF"/><path d="M28.6 29.7L22.1 23.2V22.5V21.8L28.6 15.3L28.9 15.5L36.7 19.9C38.9 21.2 38.9 23.3 36.7 24.5L28.9 28.9L28.6 29.7Z" fill="#FFCE00"/><path d="M28.9 28.9L22.1 22.1L2.1 42.1C2.9 42.9 4.1 43 5.5 42.2L28.9 28.9Z" fill="#FF3A44"/><path d="M28.9 15.5L5.5 2.2C4.1 1.4 2.9 1.5 2.1 2.3L22.1 22.3L28.9 15.5Z" fill="#00F076"/></svg>';
+
+  function renderAppOutro(tMs) {
+    const o = DATA.appOutro;
+    if (!o || !o.enabled || tMs < o.startTimeMs) {
+      appOutroOverlay.style.opacity = '0';
+      return false;
+    }
+    const localMs = Math.max(0, tMs - o.startTimeMs);
+    const enterP = easeOutCubic(localMs / 480);
+    const cardP = easeOutBack((localMs - 100) / 520);
+    const ctaPulse = 1 + 0.035 * Math.sin(localMs / 240);
+    const phoneFloat = Math.sin(localMs / 520) * 6;
+
+    appOutroOverlay.style.opacity = enterP.toFixed(3);
+    subtitleDock.style.opacity = String(Math.max(0, 1 - enterP * 2.4).toFixed(3));
+
+    const phoneHtml = o.screenDataUrl
+      ? '<div class="outro-phone" style="transform:translateY(' + (phoneFloat + (1 - clamp(cardP, 0, 1)) * 40).toFixed(1) + 'px) rotate(-2.2deg)"><div class="phone-screen-viewport"><div class="phone-notch"></div><img src="' + o.screenDataUrl + '" /><div class="phone-glass-glare"></div></div></div>'
+      : '';
+    const iconHtml = o.iconDataUrl
+      ? '<img class="outro-app-icon" src="' + o.iconDataUrl + '" />'
+      : '';
+
+    appOutroOverlay.innerHTML =
+      '<div class="outro-card" style="transform:translateY(' + ((1 - enterP) * 36).toFixed(1) + 'px)">' +
+        phoneHtml +
+        '<div class="outro-info-col">' +
+          '<div class="outro-app-header">' +
+            iconHtml +
+            '<div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">' +
+              (o.ratingText ? '<div class="outro-rating-pill">' + esc(o.ratingText) + '</div>' : '') +
+              '<div class="outro-app-title">' + esc(o.appName) + '</div>' +
+            '</div>' +
+          '</div>' +
+          (o.tagline ? '<div class="outro-app-tagline">' + esc(o.tagline) + '</div>' : '') +
+          '<div class="gplay-badge" style="transform:scale(' + (0.9 + 0.1 * clamp(cardP, 0, 1)).toFixed(3) + ')">' +
+            GPLAY_TRIANGLE_SVG +
+            '<div style="display:flex;flex-direction:column;text-align:left;line-height:1.15">' +
+              '<span style="font-size:16px;font-weight:700;letter-spacing:0.12em;opacity:0.85">GET IT ON</span>' +
+              '<span style="font-size:34px;font-weight:900;letter-spacing:-0.01em">Google Play</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="gplay-cta-sub" style="transform:scale(' + ctaPulse.toFixed(3) + ')">🔍 ' + esc(o.ctaText || ('Search "' + o.appName + '"')) + '</div>' +
+        '</div>' +
+      '</div>';
+    return true;
+  }
+
   window.__renderKineticFrame = function(tMs) {
     // 1. Timeline progress fill (static cached background gradient keeps Chromium Skia rasterization ultra-fast!)
     const pct = clamp((tMs / Math.max(1, DATA.totalDurationMs)) * 100, 0, 100);
@@ -1388,6 +1684,9 @@ function buildKineticHtml(payload: KineticRenderPayload): string {
       renderBeatVisual(beat, localMs, beatDurMs);
       renderSubtitles(beatIdx, tMs);
     }
+
+    // 3. Optional Play Store App Download / Cross-Promo Outro Card
+    renderAppOutro(tMs);
   };
 
   window.__renderKineticFrame(0);
@@ -1471,6 +1770,61 @@ export async function renderKineticInfoFrames(
     }),
   );
 
+  // Load Play Store App Marketing screenshots, optional demo video frames, and icon data URL
+  const toDataUrl = (fileRelOrAbs?: string): string | undefined => {
+    if (!fileRelOrAbs) return undefined;
+    const abs = path.isAbsolute(fileRelOrAbs)
+      ? fileRelOrAbs
+      : path.resolve(process.cwd(), fileRelOrAbs);
+    if (!existsSync(abs)) return undefined;
+    const ext = path.extname(abs).toLowerCase();
+    const mime = ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : ext === '.webp' ? 'image/webp' : 'image/png';
+    return `data:${mime};base64,${readFileSync(abs).toString('base64')}`;
+  };
+
+  const appPromo = storyboard.appPromo?.enabled ? storyboard.appPromo : undefined;
+  const appScreenDataUrls: string[] = [];
+  const appDemoFrameSets: Array<{ frames: string[]; fps: number }> = [];
+  let appOutroPayload: KineticAppOutroPayload | undefined;
+
+  if (appPromo) {
+    for (const sp of appPromo.screenshotPaths ?? []) {
+      const du = toDataUrl(sp);
+      if (du) appScreenDataUrls.push(du);
+    }
+    if (appPromo.mode === 'dedicated-app') {
+      for (const vp of (appPromo.demoVideoPaths ?? []).slice(0, 3)) {
+        const absVid = path.isAbsolute(vp) ? vp : path.resolve(process.cwd(), vp);
+        const extracted = await extractAppDemoVideoFrames(absVid);
+        if (extracted && extracted.frameCount >= 4) {
+          const frameFiles = readdirSync(extracted.framesDir)
+            .filter((f) => /^frame_\d+\.jpg$/i.test(f))
+            .sort();
+          const frames = frameFiles.map(
+            (f) => `data:image/jpeg;base64,${readFileSync(path.join(extracted.framesDir, f)).toString('base64')}`,
+          );
+          appDemoFrameSets.push({ frames, fps: extracted.fps });
+        }
+      }
+    }
+    const lastBeatEnd = storyboard.beats[storyboard.beats.length - 1]?.endTimeMs ?? storyboard.totalDurationMs;
+    const outroDur = Math.max(2000, appPromo.outroDurationMs || 3600);
+    const outroStart = Math.max(lastBeatEnd - 150, storyboard.totalDurationMs - outroDur);
+    appOutroPayload = {
+      enabled: true,
+      mode: appPromo.mode,
+      appName: appPromo.appName,
+      tagline: appPromo.tagline,
+      ratingText: appPromo.ratingText,
+      ctaText: appPromo.ctaText,
+      iconDataUrl: toDataUrl(appPromo.iconPath),
+      screenDataUrl: appScreenDataUrls[0],
+      startTimeMs: outroStart,
+      durationMs: Math.max(1800, storyboard.totalDurationMs - outroStart),
+    };
+  }
+
+  let phoneBeatCursor = 0;
   const beatsPayload: KineticBeatPayload[] = storyboard.beats.map((b, idx) => {
     const ic = resolvedMap.get(b.beatId);
     const primary: ResolvedContextVisual = ic?.primary ?? {
@@ -1505,12 +1859,36 @@ export async function renderKineticInfoFrames(
       }
     }
 
+    // For dedicated Play Store app channels: keep opening hook beats pure UGC (0, 1),
+    // then showcase real app screenshots / demo screen recordings inside the animated smartphone bezel!
+    const hasAppMedia = appScreenDataUrls.length > 0 || appDemoFrameSets.length > 0;
+    const isPhoneRevealBeat =
+      Boolean(appPromo && appPromo.mode === 'dedicated-app' && hasAppMedia) &&
+      (idx >= 2 && (idx === storyboard.beats.length - 1 || idx % 2 === 0));
+
+    let layout = mapSceneTypeToKineticLayout(b, idx, primary);
+    let phoneScreenUrl: string | undefined;
+    let phoneDemoFrames: string[] | undefined;
+    let phoneDemoFps: number | undefined;
+
+    if (isPhoneRevealBeat) {
+      layout = 'phone-showcase';
+      if (appDemoFrameSets.length > 0 && phoneBeatCursor < appDemoFrameSets.length) {
+        phoneDemoFrames = appDemoFrameSets[phoneBeatCursor].frames;
+        phoneDemoFps = appDemoFrameSets[phoneBeatCursor].fps;
+      }
+      if (appScreenDataUrls.length > 0) {
+        phoneScreenUrl = appScreenDataUrls[phoneBeatCursor % appScreenDataUrls.length];
+      }
+      phoneBeatCursor += 1;
+    }
+
     return {
       index: idx,
       beatId: b.beatId,
       title: b.title,
       narration: b.narration,
-      layout: mapSceneTypeToKineticLayout(b, idx, primary),
+      layout,
       accentColor: b.accentColor || theme.accent,
       highlightPhrase: b.highlightPhrase || '',
       keyPoints: b.keyPoints ?? [],
@@ -1540,6 +1918,10 @@ export async function renderKineticInfoFrames(
       secondaryIconSvg: ic?.secondary?.svg ?? null,
       animation: b.visualDirective?.animation ?? 'stroke-draw',
       viralTag: b.visualDirective?.viralTag ?? '',
+      phoneScreenUrl,
+      phoneDemoFrames,
+      phoneDemoFps,
+      phoneAppBadge: appPromo?.appName,
     };
   });
 
@@ -1587,6 +1969,7 @@ export async function renderKineticInfoFrames(
     tagline: storyboard.brandTheme?.tagline || '',
     theme,
     beats: beatsPayload,
+    appOutro: appOutroPayload,
   });
 
   const totalFrames = Math.max(1, Math.ceil((storyboard.totalDurationMs / 1000) * fps));

@@ -14,6 +14,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchYouTubeContext, type YouTubeVideoContext } from './0_youtube_ingestor.js';
 import {
+  attachCrossPromoToChannels,
+  onboardPlayStoreAppChannel,
+} from './app_ingestor.js';
+import {
   detectLlmProvider,
   MissingLlmConfigError,
   planStoryboard,
@@ -1242,6 +1246,42 @@ export function createUiServer() {
         }
         const saved = saveChannel({ ...body, id: body.id.trim(), name: body.name.trim() });
         sendJson(res, 200, { ok: true, channel: saved });
+        return;
+      }
+
+      if (method === 'POST' && pathname === '/api/channels/import-app') {
+        const body = await readJsonBody<{
+          playStoreUrl?: string;
+          channelId?: string;
+          language?: 'en' | 'ne';
+          telegramTopicId?: number;
+          durationSec?: number;
+        }>(req);
+        if (!body.playStoreUrl?.trim()) {
+          sendJson(res, 400, { error: 'playStoreUrl or packageId is required' });
+          return;
+        }
+        const imported = await onboardPlayStoreAppChannel({
+          playStoreUrlOrId: body.playStoreUrl.trim(),
+          channelId: body.channelId?.trim() || undefined,
+          language: body.language === 'ne' ? 'ne' : 'en',
+          telegramTopicId: body.telegramTopicId ? Number(body.telegramTopicId) : undefined,
+          durationSec: body.durationSec ? Number(body.durationSec) : 45,
+        });
+        sendJson(res, 200, { ok: true, ...imported });
+        return;
+      }
+
+      if (method === 'POST' && pathname === '/api/channels/attach-promo') {
+        const body = await readJsonBody<{ appChannelId?: string; targetChannelIds?: string[]; ctaText?: string }>(req);
+        if (!body.appChannelId?.trim() || !Array.isArray(body.targetChannelIds) || body.targetChannelIds.length === 0) {
+          sendJson(res, 400, { error: 'appChannelId and targetChannelIds[] are required' });
+          return;
+        }
+        const updated = attachCrossPromoToChannels(body.appChannelId.trim(), body.targetChannelIds, {
+          ctaText: body.ctaText?.trim() || undefined,
+        });
+        sendJson(res, 200, { ok: true, updatedCount: updated.length, channels: updated });
         return;
       }
 

@@ -1,0 +1,38 @@
+{
+  "packageId": "com.ekpatro.app",
+  "playStoreUrl": "https://play.google.com/store/apps/details?id=com.ekpatro.app",
+  "appName": "EK Patro: Nepali Calendar Hub",
+  "developer": "Kabi Sir",
+  "category": "PRODUCTIVITY",
+  "shortDescription": "Nepali Patro 2083: All your school, bank & office calendars in one hub.",
+  "fullDescription": "EK Patro: Nepali Calendar Hub (नेपाली क्यालेन्डर हब) is the ultimate multi-calendar ecosystem designed for Nepal. Bring all your personal, school, college, corporate, and financial calendars together into a single, organized dashboard. Why juggle multiple apps when you can unify your daily schedule, exam routines, and official notices in one smart Nepali Patro? 🌟 WHY EK PATRO IS THE BEST NEPALI CALENDAR: • Unified Calendar Hub: Subscribe to independent channels—your children's school, college, bank, cooperative, or financial spaces—and view all schedules merged into one clean calendar grid. • Multi-Tenant Channel Spaces: Join public channels or unlock private institutional channels instantly using secure access codes. • Zero-Noise Filtered Alerts: No spam. Receive push alerts, fee payment deadlines, and exam schedules filtered strictly for your specific role or grade. • Direct Notice & PDF Viewer: Download official circulars, exam timetables, and academic guidelines directly within the app. • Dual Bikram Sambat (BS) & Gregorian (AD) Engine: Accurate BS 2083 dates, Tithi, Panchanga, and Government of Nepal Gazetted Holidays. • 1-Tap Date Converter: Effortlessly convert any date between Bikram Sambat (BS) and Gregorian (AD) formats • 100% Offline Access: Smart caching ensures your active schedules, routines, and tithi remain fully accessible even without an internet connection • Personal Notepad & Alarms: Securely store personal notes, daily tasks, and calendar-linked reminders right on your device[cite: 1, 2]. Bring your institutional, financial, and daily schedules together in one place[cite: 1, 2]. Download EK Patro: Nepali Calendar Hub today and experience a smarter way to manage time[cite: 1, 2]!",
+  "ratingValue": "",
+  "ratingCount": "",
+  "ratingText": "FREE on Google Play",
+  "iconUrl": "https://play-lh.googleusercontent.com/gtNcnLeR4gSm_9gWWslNoJP1eVLB6gB5gXJrT7Zqp1A6BSZqEHog8p8LygKJXXmB5lNe-5sO1_faFlDpscqdfw=w512",
+  "screenshotUrls": [
+    "https://play-lh.googleusercontent.com/R1xlSePh9ZWdrx5VmdOGKN05xr1aJDPjvfnS2F3MQVx-6N1r_kepe_GrJiNVW5y_Ob5NtMYgpCgKmvTojtWXpw=w1080",
+    "https://play-lh.googleusercontent.com/q6lGrySHRhWYH0GJRLpAhnkxpGHD07atqELstMMUuSyicBM8yZpQ_FBr0NmQ93xr6LUoYb1ISjHG2OHx29ww5A=w1080",
+    "https://play-lh.googleusercontent.com/ma-cfWMl6vZrhb9Y5x4XOAzkDH2QxLRIzy46VZFP-ENRP0VMvwOIDOp_SQPriEhwVyn3UtjRD2QF-4sGZeaR8g=w1080",
+    "https://play-lh.googleusercontent.com/tHfa-_LEK8tDTppnXaBLp2fYdNXjLpV0wMLEHi9JIebQZyjBfo1LIQKejS1h8y_PIr4H3Twaxcr8hNGpuUrE6A=w1080",
+    "https://play-lh.googleusercontent.com/UWU86ehIv7nD-nheIpHGL-R7WkG7VYlg0mw_oGjGeT60vSuYUSxl86-7Zc2AicXYZv1phRQ-ZfgVnwxiNXIjPQ=w1080",
+    "https://play-lh.googleusercontent.com/L0VcZZaQ7fgVagsj1u5u8PawHFqW_Uq2QL0t0WKvC2_QBEo5V1igSvYvDemfQtb_1Qh1afUfZq3NVZobMWPWDA=w1080",
+    "https://play-lh.googleusercontent.com/H01wdzkDfhZnRZ2VUPZ4Asd-6YlO1k-6og_sl2dv3_43hBfrYSN4TLfVyLc4RkQxasGYG72ARXC3ZfX3JnuJhg=w1080",
+    "https://play-lh.googleusercontent.com/obNltXFJgsIuIglD5aciekZAVlpeEuwNregXCB2V2Nsp2cZtqd57ztciQFJar3Tlz9n3_-rpqWCvt0p1nivOgA=w1080"
+  ],
+  "positiveReviews": [],
+  "scrapedAt": "2026-12-23T16:17:29.805Z",
+  "channelId": "ek-patro-promo",
+  "iconPath": "channels/ek-patro-promo/logo.png",
+  "screenshotPaths": [
+    "channels/ek-patro-promo/screens/screen_01.png",
+    "channels/ek-patro-promo/screens/screen_02.png",
+    "channels/ek-patro-promo/screens/screen_03.png",
+    "channels/ek-patro-promo/screens/screen_04.png",
+    "channels/ek-patro-promo/screens/screen_05.png",
+    "channels/ek-patro-promo/screens/screen_06.png",
+    "channels/ek-patro-promo/screens/screen_07.png",
+    "channels/ek-patro-promo/screens/screen_08.png"
+  ],
+  "demoVideoPaths": []
+}

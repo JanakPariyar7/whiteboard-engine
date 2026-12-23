@@ -1,0 +1,85 @@
+{
+  "id": "ek-patro-promo",
+  "name": "EK Patro: Nepali Calendar Hub Official",
+  "niche": "EK Patro: Nepali Calendar Hub — Organic App Growth, Pain-Point Fixes & Feature Demos",
+  "description": "Automated Play Store app marketing channel for EK Patro: Nepali Calendar Hub (com.ekpatro.app) with animated phone mockups, 8 real screenshots, and a 30-video 5-pillar content queue.",
+  "enabled": true,
+  "autonomyMode": "approval",
+  "telegramTopicId": 203,
+  "video": {
+    "videoType": "kinetic-info",
+    "videoFormat": "9:16",
+    "language": "ne",
+    "targetDurationSec": 45,
+    "presentationStyle": "chalkboard-lecture",
+    "fps": 24,
+    "ttsProvider": "local-nepali",
+    "ttsVoice": "piper-kala",
+    "enableCursor": false,
+    "useDynamicAssets": true,
+    "allowOpenMedia": true,
+    "useBrandKit": true
+  },
+  "promptTuning": {
+    "tonePreset": "high-energy-breakdown",
+    "customInstructions": "You are creating a high-retention 45-second organic short-form video promoting \"EK Patro: Nepali Calendar Hub\" (Nepali Patro 2083: All your school, bank & office calendars in one hub.). FOLLOW THE 80/20 UGC RULE: Spend the first 60-70% hooking a real relatable pain point or teaching a genuinely useful tip — NEVER open with \"Download our app!\" Then naturally reveal \"EK Patro: Nepali Calendar Hub\" as the effortless 1-tap fix using ONLY verified features from the app description (never invent features or fake download counts). Close with a warm, non-pushy call to search \"EK Patro: Nepali Calendar Hub\" free on Google Play.",
+    "enableCriticPass": true
+  },
+  "brand": {
+    "brandName": "EK Patro: Nepali Calendar Hub",
+    "tagline": "Nepali Patro 2083: All your school, bank & office calendars ",
+    "primaryColor": "#0f172a",
+    "accentColor": "#38bdf8",
+    "secondaryColor": "#a78bfa",
+    "successColor": "#34d399",
+    "highlightColor": "#fbbf24",
+    "backgroundColor": "#0b1120",
+    "includePromoOutro": true,
+    "logoFile": "logo.png"
+  },
+  "appMarketing": {
+    "enabled": true,
+    "mode": "dedicated-app",
+    "appName": "EK Patro: Nepali Calendar Hub",
+    "tagline": "Nepali Patro 2083: All your school, bank & office calendars in one hub.",
+    "packageId": "com.ekpatro.app",
+    "playStoreUrl": "https://play.google.com/store/apps/details?id=com.ekpatro.app",
+    "ratingText": "FREE on Google Play",
+    "ctaText": "Google Play मा \"EK Patro: Nepali Calendar Hub\" खोज्नुहोस्",
+    "iconPath": "channels/ek-patro-promo/logo.png",
+    "screenshotPaths": [
+      "channels/ek-patro-promo/screens/screen_01.png",
+      "channels/ek-patro-promo/screens/screen_02.png",
+      "channels/ek-patro-promo/screens/screen_03.png",
+      "channels/ek-patro-promo/screens/screen_04.png",
+      "channels/ek-patro-promo/screens/screen_05.png",
+      "channels/ek-patro-promo/screens/screen_06.png",
+      "channels/ek-patro-promo/screens/screen_07.png",
+      "channels/ek-patro-promo/screens/screen_08.png"
+    ],
+    "demoVideoPaths": [],
+    "outroDurationMs": 3600
+  },
+  "sources": {
+    "apiEndpoints": [],
+    "rssFeeds": [],
+    "includeKeywords": [],
+    "excludeKeywords": [],
+    "queueFile": "queue.csv",
+    "telegramEnabled": true
+  },
+  "schedule": {
+    "enabled": true,
+    "postsPerDay": 1,
+    "utcHours": [
+      9
+    ],
+    "timezone": "Asia/Kathmandu"
+  },
+  "platforms": [
+    "facebook",
+    "youtube"
+  ],
+  "createdAt": "2026-12-23T16:17:41.183Z",
+  "updatedAt": "2026-12-23T16:17:41.183Z"
+}

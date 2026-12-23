@@ -355,7 +355,8 @@ export function fetchQueueCandidates(
       .map((r) => {
         const inputMode: IngestedTopicCandidate['inputMode'] =
           r.sourceMode === 'youtube' ? 'youtube' : r.sourceMode === 'script' ? 'script' : 'topic';
-        const title = r.displayTitle || r.topic || r.youtubeUrl || `Queue Row ${r.rowNumber}`;
+        const rawTitle = r.displayTitle || r.topic || r.youtubeUrl || `Queue Row ${r.rowNumber}`;
+        const title = rawTitle.split(' — ')[0].trim().slice(0, 96);
         return {
           dedupeKey: makeDedupeKey(r.youtubeUrl, r.userScript?.slice(0, 120) || title),
           sourceKind: 'queue' as const,

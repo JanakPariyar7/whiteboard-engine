@@ -437,6 +437,27 @@ export const BrandThemeSchema = z.object({
 
 export type BrandTheme = z.infer<typeof BrandThemeSchema>;
 
+export const AppPromoConfigSchema = z.object({
+  enabled: z.boolean().default(true),
+  /** 'dedicated-app' renders animated phone mockup beats + outro; 'cross-promo-outro' appends a 3.6s Play Store card at video end */
+  mode: z.enum(['dedicated-app', 'cross-promo-outro']).default('dedicated-app'),
+  appName: z.string().min(1),
+  tagline: z.string().default(''),
+  packageId: z.string().default(''),
+  playStoreUrl: z.string().default(''),
+  ratingText: z.string().default(''),
+  ctaText: z.string().default('Free on Google Play'),
+  /** Path relative to repo root or absolute path to app icon PNG */
+  iconPath: z.string().optional(),
+  /** Local Play Store screenshot PNG/JPG paths (relative to repo root or absolute) */
+  screenshotPaths: z.array(z.string()).default([]),
+  /** Optional local phone screen-recording MP4 paths for moving UI inside the phone bezel */
+  demoVideoPaths: z.array(z.string()).default([]),
+  /** Outro card hold duration in ms (default 3600ms) */
+  outroDurationMs: z.number().int().min(1800).max(8000).default(3600),
+});
+export type AppPromoConfig = z.infer<typeof AppPromoConfigSchema>;
+
 export const SourceVideoSchema = z.object({
   platform: z.literal('youtube'),
   videoId: z.string().min(1),
@@ -524,6 +545,8 @@ export const StoryboardSchema = z.object({
   wordCount: z.number().int().nonnegative(),
   beats: z.array(StoryboardBeatSchema).min(1).max(40),
   brandTheme: BrandThemeSchema.optional(),
+  /** Optional Play Store App Marketing / Animated Phone Mockup & Download Outro config */
+  appPromo: AppPromoConfigSchema.optional(),
   sourceVideo: SourceVideoSchema.optional(),
   /** Pass-0 Viral Content & Major-Takeaway Analysis Brief */
   viralBrief: ViralContentBriefSchema.optional(),
