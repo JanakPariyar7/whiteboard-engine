@@ -30,6 +30,8 @@ export interface ScrapedPlayStoreApp {
   iconUrl: string;
   screenshotUrls: string[];
   positiveReviews: string[];
+  whatsNew: string;
+  updatedOn: string;
   scrapedAt: string;
 }
 
@@ -161,7 +163,15 @@ export async function scrapePlayStoreApp(urlOrId: string): Promise<ScrapedPlaySt
     if (screenshotUrls.length >= 8) break;
   }
 
-  // 4. Positive 4-5 star user reviews (skip 1-3 star bug reports!)
+  // 4. What's New release notes & Updated On date
+  const wnMatch = /What(?:&#39;|'|’)?s new[\s\S]{0,600}?itemprop="description"[^>]*>([\s\S]*?)<\/div>/i.exec(html);
+  const whatsNew = wnMatch?.[1]
+    ? decodeHtmlEntities(wnMatch[1].replace(/<br\s*\/?>/gi, ' • ').replace(/<[^>]+>/g, ' '))
+    : '';
+  const updMatch = /Updated on[\s\S]{0,200}?<div[^>]*>([^<]+)<\/div>/i.exec(html);
+  const updatedOn = updMatch?.[1] ? decodeHtmlEntities(updMatch[1]) : '';
+
+  // 5. Positive 4-5 star user reviews (skip 1-3 star bug reports!)
   const positiveReviews: string[] = [];
   const reviewBlocks = html.split(/class="EGFGHd"/);
   for (const block of reviewBlocks.slice(1, 20)) {
@@ -191,6 +201,8 @@ export async function scrapePlayStoreApp(urlOrId: string): Promise<ScrapedPlaySt
     iconUrl,
     screenshotUrls,
     positiveReviews,
+    whatsNew,
+    updatedOn,
     scrapedAt: new Date().toISOString(),
   };
 }
@@ -461,7 +473,7 @@ export async function onboardPlayStoreAppChannel(options: OnboardAppOptions): Pr
         )}`,
     ),
   ];
-  writeFileSync(path.join(channelDir, 'queue.csv'), csvLines.join('\n') + '\n', 'utf8');
+  writeFileSync(path.join(channelDir, 'queue.csv'), '\uFEFF' + csvLines.join('\n') + '\n', 'utf8');
 
   const appMarketing: AppPromoConfig = {
     enabled: true,
@@ -593,4 +605,162 @@ export function attachCrossPromoToChannels(
     updated.push(saved);
   }
   return updated;
+}
+
+export interface PlayStoreSyncCandidate {
+  dedupeKey: string;
+  sourceKind: 'api';
+  sourceName: string;
+  sourceUrl: string;
+  title: string;
+  summary: string;
+  inputMode: 'topic';
+  topicPrompt: string;
+  publishedAt?: string;
+}
+
+/**
+ * Live Google Play Auto-Sync (called automatically by feed_ingestor before queue.csv!):
+ *  1. Detects new "What's New" app updates -> generates a breaking "New Update!" video candidate
+ *  2. Detects new 4-5 star user reviews -> generates a "User Review Spotlight" video candidate
+ *  3. Auto-refreshes changed ratingText, tagline, icon & HD screenshots on the app channel
+ *     AND propagates fresh ratingText/tagline to all cross-promo channels sharing the same packageId!
+ */
+export async function syncPlayStoreAppLive(
+  channel: ChannelConfig,
+  workspaceRoot = process.cwd(),
+): Promise<PlayStoreSyncCandidate[]> {
+  const pkg = channel.appMarketing?.packageId?.trim();
+  if (!pkg) return [];
+
+  const chDir = path.join(getChannelsRoot(workspaceRoot), channel.id);
+  const profilePath = path.join(chDir, 'app_profile.json');
+  let prev: Partial<ImportedAppProfile> | null = null;
+  if (existsSync(profilePath)) {
+    try {
+      prev = JSON.parse(readFileSync(profilePath, 'utf8')) as Partial<ImportedAppProfile>;
+    } catch {
+      prev = null;
+    }
+  }
+
+  const live = await scrapePlayStoreApp(pkg);
+  const out: PlayStoreSyncCandidate[] = [];
+  const isNe = channel.video.language === 'ne';
+
+  // 1. Auto-refresh icon/screenshots if Play Store image URLs changed!
+  let refreshedScreens = prev?.screenshotPaths ?? channel.appMarketing?.screenshotPaths ?? [];
+  let refreshedIcon = prev?.iconPath ?? channel.appMarketing?.iconPath;
+  const prevScreenKey = (prev?.screenshotUrls ?? []).join('|');
+  const liveScreenKey = live.screenshotUrls.join('|');
+  if (live.screenshotUrls.length > 0 && liveScreenKey !== prevScreenKey) {
+    const screensDir = path.join(chDir, 'screens');
+    mkdirSync(screensDir, { recursive: true });
+    const downloaded: string[] = [];
+    for (let i = 0; i < live.screenshotUrls.length; i += 1) {
+      const screenAbs = path.join(screensDir, `screen_${String(i + 1).padStart(2, '0')}.png`);
+      if (await downloadImageAsPng(live.screenshotUrls[i], screenAbs)) {
+        downloaded.push(path.relative(workspaceRoot, screenAbs).replace(/\\/g, '/'));
+      }
+    }
+    if (downloaded.length > 0) {
+      refreshedScreens = downloaded;
+      console.log(`[app-sync:${channel.id}] Refreshed ${downloaded.length} updated Play Store screenshots!`);
+    }
+  }
+  if (live.iconUrl && live.iconUrl !== prev?.iconUrl) {
+    const logoAbs = path.join(chDir, 'logo.png');
+    if (await downloadImageAsPng(live.iconUrl, logoAbs)) {
+      refreshedIcon = path.relative(workspaceRoot, logoAbs).replace(/\\/g, '/');
+      console.log(`[app-sync:${channel.id}] Refreshed updated Play Store icon!`);
+    }
+  }
+
+  // 2. Sync updated ratingText / tagline / screens back into channel.json AND cross-promo channels
+  const ratingChanged = live.ratingText && live.ratingText !== channel.appMarketing?.ratingText;
+  const taglineChanged = live.shortDescription && live.shortDescription.slice(0, 72) !== channel.appMarketing?.tagline;
+  const screensChanged = refreshedScreens.join('|') !== (channel.appMarketing?.screenshotPaths ?? []).join('|');
+  if (ratingChanged || taglineChanged || screensChanged) {
+    const { listChannels } = await import('./channels_store.js');
+    for (const ch of listChannels(workspaceRoot)) {
+      if (ch.appMarketing?.packageId !== pkg) continue;
+      saveChannel(
+        {
+          ...ch,
+          appMarketing: {
+            ...ch.appMarketing,
+            ratingText: live.ratingText || ch.appMarketing.ratingText,
+            tagline: live.shortDescription.slice(0, 72) || ch.appMarketing.tagline,
+            iconPath: refreshedIcon || ch.appMarketing.iconPath,
+            screenshotPaths: refreshedScreens.length ? refreshedScreens : ch.appMarketing.screenshotPaths,
+          },
+        },
+        workspaceRoot,
+      );
+    }
+    console.log(`[app-sync:${channel.id}] Synced latest Play Store metadata (${live.ratingText}) across all linked channels!`);
+  }
+
+  // Save fresh app_profile.json snapshot
+  const discovered = discoverChannelAppMedia(chDir, workspaceRoot);
+  const nextProfile: ImportedAppProfile = {
+    ...live,
+    channelId: channel.id,
+    iconPath: refreshedIcon,
+    screenshotPaths: Array.from(new Set([...refreshedScreens, ...discovered.screenshotPaths])),
+    demoVideoPaths: discovered.demoVideoPaths,
+  };
+  mkdirSync(chDir, { recursive: true });
+  writeFileSync(profilePath, JSON.stringify(nextProfile, null, 2), 'utf8');
+
+  // 3. If a new "What's New" changelog exists, emit a HIGH-PRIORITY Update Announcement candidate!
+  if (live.whatsNew && live.whatsNew.length >= 18) {
+    const wnHash = createHash('sha1').update(`${pkg}:${live.whatsNew}`).digest('hex').slice(0, 14);
+    out.push({
+      dedupeKey: `play-whatsnew:${wnHash}`,
+      sourceKind: 'api',
+      sourceName: 'Google Play What’s New',
+      sourceUrl: live.playStoreUrl,
+      title: isNe
+        ? `${live.appName} नयाँ अपडेट आयो! (${live.updatedOn || 'New Version'})`
+        : `${live.appName} Just Dropped a New Update! (${live.updatedOn || 'New'})`,
+      summary: live.whatsNew.slice(0, 280),
+      inputMode: 'topic',
+      topicPrompt: [
+        `Create an exciting 45-second ${isNe ? 'Nepali' : 'English'} app update announcement spotlighting what just shipped in "${live.appName}"!`,
+        live.updatedOn ? `Update Date: ${live.updatedOn}` : '',
+        `Official Google Play Release Notes ("What's New"):\n${live.whatsNew}`,
+        `Verified App Info: ${live.shortDescription} (${live.ratingText})`,
+        `Show how this update helps everyday users immediately, and invite viewers to update or download "${live.appName}" free on Google Play.`,
+      ]
+        .filter(Boolean)
+        .join('\n\n'),
+      publishedAt: live.updatedOn || live.scrapedAt,
+    });
+  }
+
+  // 4. Emit Social-Proof Review Spotlight candidates for every 4-5 star review!
+  for (const rev of live.positiveReviews.slice(0, 3)) {
+    const revHash = createHash('sha1').update(`${pkg}:${rev}`).digest('hex').slice(0, 14);
+    out.push({
+      dedupeKey: `play-review:${revHash}`,
+      sourceKind: 'api',
+      sourceName: 'Google Play 5-Star Review',
+      sourceUrl: live.playStoreUrl,
+      title: isNe
+        ? `प्रयोगकर्ताले ${live.appName} बारे के भने? ★`
+        : `Real User Review on ${live.appName} ★`,
+      summary: rev.slice(0, 280),
+      inputMode: 'topic',
+      topicPrompt: [
+        `Create an authentic 45-second ${isNe ? 'Nepali' : 'English'} social-proof video opening with this REAL verified Google Play user review of "${live.appName}":`,
+        `Verified Review Quote: "${rev}"`,
+        `Verified App Info: ${live.shortDescription} (${live.ratingText})`,
+        `Open with a quote-spotlight beat showing what the user praised, demonstrate that exact capability clearly, and end with a warm Google Play CTA.`,
+      ].join('\n\n'),
+      publishedAt: live.scrapedAt,
+    });
+  }
+
+  return out;
 }

@@ -150,6 +150,7 @@ jobs:
           git config user.name "whiteboard-engine-bot"
           git config user.email "bot@users.noreply.github.com"
           git add channels/*/history.json channels/*/channel.json
+          git add channels/*/app_profile.json channels/*/logo.png channels/*/screens/ 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "chore(channels): telegram action update [skip ci]"
             for i in 1 2 3; do

@@ -300,7 +300,9 @@ export function parseBatchSpreadsheet(
   buffer: Buffer,
   fileName: string,
 ): BatchParseResult {
-  const workbook = XLSX.read(buffer, { type: 'buffer' });
+  const workbook = /\.csv$/i.test(fileName)
+    ? XLSX.read(buffer.toString('utf8').replace(/^\uFEFF/, ''), { type: 'string' })
+    : XLSX.read(buffer, { type: 'buffer' });
   const sheetName =
     workbook.SheetNames.find((n) => n.toLowerCase() === 'videos') ||
     workbook.SheetNames[0];

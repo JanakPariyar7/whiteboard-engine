@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { parseBatchSpreadsheet } from './batch_excel.js';
+import { syncPlayStoreAppLive } from './app_ingestor.js';
 import {
   getChannelsRoot,
   loadChannelHistory,
@@ -723,6 +724,16 @@ export async function fetchChannelCandidates(
   const seen = new Set(history.seenKeys);
   const errors: string[] = [];
   const all: IngestedTopicCandidate[] = [];
+
+  // 0. Live Google Play Auto-Sync for Dedicated App Channels (new "What's New" updates, new 5-star reviews & fresh rating/screens!)
+  if (channel.appMarketing?.enabled && channel.appMarketing.mode === 'dedicated-app' && channel.appMarketing.packageId) {
+    try {
+      const liveAppItems = await syncPlayStoreAppLive(channel, workspaceRoot);
+      all.push(...liveAppItems);
+    } catch (err) {
+      errors.push(`Play Store Sync: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }
 
   // 1. Curated local queue.csv / .xlsx first (highest editorial priority)
   all.push(...fetchQueueCandidates(channel, workspaceRoot));
