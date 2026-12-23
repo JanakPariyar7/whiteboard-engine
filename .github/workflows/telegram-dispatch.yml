@@ -8,6 +8,7 @@ on:
       - telegram_discard
       - telegram_toggle_mode
       - telegram_set_prompt
+      - telegram_update_settings
 
 permissions:
   contents: write
@@ -138,6 +139,8 @@ jobs:
             npm run auto -- "${TOGGLE_ARGS[@]}"
           elif [ "$TG_ACTION" = "telegram_set_prompt" ]; then
             npm run auto -- --set-prompt-env TG_PAYLOAD_JSON
+          elif [ "$TG_ACTION" = "telegram_update_settings" ]; then
+            npm run auto -- --update-settings-env TG_PAYLOAD_JSON
           elif [ "$TG_ACTION" = "telegram_generate" ]; then
             npm run auto -- --telegram-source --telegram-payload-env TG_PAYLOAD_JSON
           fi

@@ -639,6 +639,449 @@ export function buildGitHubPayloadFromSession(s) {
   };
 }
 
+const TONE_OPTIONS = [
+  { id: 'youtube-storyteller', label: '🎙 Storyteller' },
+  { id: 'high-energy-breakdown', label: '⚡ Sharp News' },
+  { id: 'deep-educator', label: '🧠 Deep Educator' },
+  { id: 'executive-brief', label: '💼 Executive' },
+  { id: 'witty-sketch', label: '😄 Witty' },
+];
+
+const SCHEDULE_PRESETS = [
+  { id: '2,7,13', label: '📰 3× News (7:45a/12:45p/7p NPT)' },
+  { id: '6,15', label: '💻 2× Daily (11:45a/8:45p NPT)' },
+  { id: '3,5,8,11,14', label: '📈 5× Market Watch (NEPSE)' },
+  { id: '1,10', label: '📚 2× Books (6:45a/3:45p NPT)' },
+  { id: '2', label: '☀️ 1× Morning (7:45a NPT)' },
+  { id: '13', label: '🌙 1× Evening (~7:00p NPT)' },
+];
+
+const CFG_DURATION_OPTIONS = [
+  { id: 30, label: '30s' },
+  { id: 60, label: '60s' },
+  { id: 75, label: '75s' },
+  { id: 90, label: '90s' },
+  { id: 120, label: '120s' },
+  { id: 180, label: '180s' },
+];
+
+const PLATFORM_OPTIONS = [
+  { id: 'facebook', label: '📘 Facebook' },
+  { id: 'tiktok_draft', label: '🎵 TikTok Draft' },
+  { id: 'youtube', label: '▶️ YouTube' },
+];
+
+function cfgSessionKey(chatId, threadId) {
+  return `cfg:${chatId}:${threadId || 0}`;
+}
+
+async function loadCfgSession(env, chatId, threadId) {
+  if (!env.WIZARD_KV) return null;
+  const raw = await env.WIZARD_KV.get(cfgSessionKey(chatId, threadId));
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+}
+
+async function saveCfgSession(env, chatId, threadId, cfgState) {
+  if (!env.WIZARD_KV) return;
+  await env.WIZARD_KV.put(cfgSessionKey(chatId, threadId), JSON.stringify(cfgState), {
+    expirationTtl: 1800,
+  });
+}
+
+async function clearCfgSession(env, chatId, threadId) {
+  if (!env.WIZARD_KV) return;
+  await env.WIZARD_KV.delete(cfgSessionKey(chatId, threadId));
+}
+
+async function fetchRawChannelConfig(env, channelId, threadId) {
+  const repo = cleanRepoSlug(env.GITHUB_REPO);
+  if (!repo) return null;
+  const ghHeaders = {
+    Accept: 'application/vnd.github+json',
+    'User-Agent': 'whiteboard-engine-tg-bridge/2.2',
+    ...(env.GITHUB_PAT ? { Authorization: `Bearer ${env.GITHUB_PAT}` } : {}),
+  };
+  const loadOne = async (id) => {
+    const res = await fetch(
+      `https://raw.githubusercontent.com/${repo}/main/channels/${encodeURIComponent(id)}/channel.json?t=${Date.now()}`,
+      { headers: { 'User-Agent': 'whiteboard-engine-tg-bridge/2.2' } },
+    );
+    if (!res.ok) return null;
+    return res.json().catch(() => null);
+  };
+  if (channelId) return loadOne(channelId);
+  if (threadId > 0) {
+    const listRes = await fetch(`https://api.github.com/repos/${repo}/contents/channels`, {
+      headers: ghHeaders,
+    });
+    if (!listRes.ok) return null;
+    const dirs = (await listRes.json()).filter((d) => d.type === 'dir');
+    const configs = await Promise.all(dirs.map((d) => loadOne(d.name)));
+    return configs.find((c) => c && Number(c.telegramTopicId) === Number(threadId)) || null;
+  }
+  return null;
+}
+
+function buildCfgDraftFromChannel(raw, threadId) {
+  const lang = raw.video?.language === 'en' ? 'en' : 'ne';
+  const provList = PROVIDER_OPTIONS_BY_LANG[lang];
+  let ttsProvider = raw.video?.ttsProvider || provList[0].id;
+  if (!provList.some((p) => p.id === ttsProvider)) ttsProvider = provList[0].id;
+  const vList = getVoiceOptions(ttsProvider, lang);
+  const ttsVoice =
+    raw.video?.ttsVoice && vList.some((v) => v.id === raw.video.ttsVoice)
+      ? raw.video.ttsVoice
+      : vList[0].id;
+
+  const sourcesSummary = [];
+  if (raw.sources?.nepalIpo?.enabled) sourcesSummary.push('Nepal IPO Live API');
+  if (raw.sources?.leetcode?.enabled) sourcesSummary.push('LeetCode GraphQL');
+  const enabledApis = (raw.sources?.apiEndpoints || []).filter((a) => a.enabled);
+  if (enabledApis.length) sourcesSummary.push(`${enabledApis.length} JSON API(s)`);
+  const rssCount = (raw.sources?.rssFeeds || []).length;
+  if (rssCount) sourcesSummary.push(`${rssCount} RSS Feed(s)`);
+
+  return {
+    channelId: raw.id,
+    channelName: raw.name || raw.id,
+    threadId: raw.telegramTopicId || threadId || 0,
+    enabled: raw.enabled !== false,
+    autonomyMode: raw.autonomyMode === 'autopilot' ? 'autopilot' : 'approval',
+    platforms:
+      Array.isArray(raw.platforms) && raw.platforms.length
+        ? raw.platforms
+        : ['facebook', 'tiktok_draft', 'youtube'],
+    video: {
+      videoType: raw.video?.videoType === 'whiteboard' ? 'whiteboard' : 'kinetic-info',
+      videoFormat: FORMAT_OPTIONS.some((f) => f.id === raw.video?.videoFormat) ? raw.video.videoFormat : '9:16',
+      language: lang,
+      targetDurationSec: Number(raw.video?.targetDurationSec) || 60,
+      presentationStyle: STYLE_OPTIONS.some((s) => s.id === raw.video?.presentationStyle)
+        ? raw.video.presentationStyle
+        : 'chalkboard-lecture',
+      fps: FPS_OPTIONS.some((f) => f.id === Number(raw.video?.fps)) ? Number(raw.video.fps) : 24,
+      ttsProvider,
+      ttsVoice,
+      enableCursor: Boolean(raw.video?.enableCursor),
+      allowOpenMedia: raw.video?.allowOpenMedia !== false,
+    },
+    schedule: {
+      enabled: raw.schedule?.enabled !== false,
+      postsPerDay: Number(raw.schedule?.postsPerDay) || 2,
+      utcHours:
+        Array.isArray(raw.schedule?.utcHours) && raw.schedule.utcHours.length ? raw.schedule.utcHours : [2, 11],
+    },
+    promptTuning: {
+      tonePreset: TONE_OPTIONS.some((t) => t.id === raw.promptTuning?.tonePreset)
+        ? raw.promptTuning.tonePreset
+        : 'youtube-storyteller',
+      enableCriticPass: raw.promptTuning?.enableCriticPass !== false,
+      customInstructions: String(raw.promptTuning?.customInstructions || ''),
+    },
+    sourcesSummary: sourcesSummary.join(' • ') || 'Telegram /start & queue.csv',
+    dirty: false,
+    step: 'browsing',
+    cardMessageId: null,
+  };
+}
+
+function formatUtcToNptLabel(utcHours) {
+  return (utcHours || [])
+    .map((h) => {
+      const totalMin = (((Number(h) * 60 + 345) % 1440) + 1440) % 1440;
+      const nh = Math.floor(totalMin / 60);
+      const nm = totalMin % 60;
+      const ampm = nh >= 12 ? 'PM' : 'AM';
+      const h12 = nh % 12 || 12;
+      return `${h12}:${String(nm).padStart(2, '0')}${ampm}`;
+    })
+    .join(', ');
+}
+
+function renderSettingsView(c, view = 'main') {
+  const v = c.video;
+  const sc = c.schedule;
+  const pt = c.promptTuning;
+  const provList = PROVIDER_OPTIONS_BY_LANG[v.language] || PROVIDER_OPTIONS_BY_LANG.ne;
+  const voiceList = getVoiceOptions(v.ttsProvider, v.language);
+  const mark = (isSelected, text) => (isSelected ? `✓ ${text}` : text);
+
+  const statusLine = `${c.enabled ? '🟢 Active' : '🔴 Paused'} • ${c.autonomyMode === 'autopilot' ? '🚀 Autopilot' : '✋ Approval'}`;
+  const header = [
+    `<b>⚙️ Channel Settings — ${escapeHtml(c.channelName)}</b> (<code>@${escapeHtml(c.channelId)}</code>)`,
+    c.dirty
+      ? `<i>● Unsaved changes — tap 💾 Save to GitHub when done</i>`
+      : `<i>Permanent config saved in channels/${escapeHtml(c.channelId)}/channel.json</i>`,
+    ``,
+  ];
+
+  if (view === 'mode') {
+    const html = [
+      ...header,
+      `<b>🚦 Status, Autonomy &amp; Publish Targets</b>`,
+      `Status: <b>${statusLine}</b>`,
+      `Platforms: <code>${escapeHtml(c.platforms.join(', ') || 'none')}</code>`,
+      `Auto Feeds: <code>${escapeHtml(c.sourcesSummary)}</code>`,
+    ].join('\n');
+    const rows = [
+      [
+        { text: mark(c.enabled, '🟢 Enabled'), callback_data: 'cfg:set:enabled:true' },
+        { text: mark(!c.enabled, '🔴 Paused'), callback_data: 'cfg:set:enabled:false' },
+      ],
+      [
+        { text: mark(c.autonomyMode === 'approval', '✋ Approval Mode'), callback_data: 'cfg:set:autonomyMode:approval' },
+        { text: mark(c.autonomyMode === 'autopilot', '🚀 Autopilot'), callback_data: 'cfg:set:autonomyMode:autopilot' },
+      ],
+      PLATFORM_OPTIONS.map((p) => ({
+        text: mark(c.platforms.includes(p.id), p.label),
+        callback_data: `cfg:plat:${p.id}`,
+      })),
+      [{ text: '⬅️ Back to Channel Settings', callback_data: 'cfg:nav:main' }],
+    ];
+    return { html, replyMarkup: { inline_keyboard: rows } };
+  }
+
+  if (view === 'style') {
+    const html = [
+      ...header,
+      `<b>🎨 Default Style &amp; Visual Theme</b>`,
+      `Type: <b>${escapeHtml(labelOf(TYPE_OPTIONS, v.videoType))}</b> • Theme: <b>${escapeHtml(labelOf(STYLE_OPTIONS, v.presentationStyle))}</b>`,
+      `Open Media: <b>${v.allowOpenMedia ? 'ON' : 'OFF'}</b> • Pen Cursor: <b>${v.enableCursor ? 'ON' : 'OFF'}</b>`,
+    ].join('\n');
+    const rows = [
+      TYPE_OPTIONS.map((o) => ({ text: mark(v.videoType === o.id, o.label), callback_data: `cfg:set:videoType:${o.id}` })),
+      ...chunkButtons(
+        STYLE_OPTIONS.filter((s) => s.id !== 'auto').map((o) => ({
+          text: mark(v.presentationStyle === o.id, o.label),
+          callback_data: `cfg:set:presentationStyle:${o.id}`,
+        })),
+        3,
+      ),
+      [
+        { text: mark(v.allowOpenMedia, '🌐 Open Media ON'), callback_data: 'cfg:set:allowOpenMedia:true' },
+        { text: mark(!v.allowOpenMedia, '🚫 Open Media OFF'), callback_data: 'cfg:set:allowOpenMedia:false' },
+      ],
+      [
+        { text: mark(v.enableCursor, '✏️ Cursor ON'), callback_data: 'cfg:set:enableCursor:true' },
+        { text: mark(!v.enableCursor, 'Cursor OFF'), callback_data: 'cfg:set:enableCursor:false' },
+      ],
+      [{ text: '⬅️ Back to Channel Settings', callback_data: 'cfg:nav:main' }],
+    ];
+    return { html, replyMarkup: { inline_keyboard: rows } };
+  }
+
+  if (view === 'voice') {
+    const html = [
+      ...header,
+      `<b>🎙 Language, Voice Model &amp; Narrator</b>`,
+      `Language: <b>${escapeHtml(labelOf(LANG_OPTIONS, v.language))}</b>`,
+      `Model: <b>${escapeHtml(labelOf(provList, v.ttsProvider))}</b> • Voice: <b>${escapeHtml(labelOf(voiceList, v.ttsVoice))}</b>`,
+    ].join('\n');
+    const rows = [
+      LANG_OPTIONS.map((o) => ({ text: mark(v.language === o.id, o.label), callback_data: `cfg:set:language:${o.id}` })),
+      ...chunkButtons(
+        provList.map((o) => ({ text: mark(v.ttsProvider === o.id, o.label), callback_data: `cfg:set:ttsProvider:${o.id}` })),
+        2,
+      ),
+      ...chunkButtons(
+        voiceList.map((o) => ({ text: mark(v.ttsVoice === o.id, o.label), callback_data: `cfg:set:ttsVoice:${o.id}` })),
+        3,
+      ),
+      [{ text: '⬅️ Back to Channel Settings', callback_data: 'cfg:nav:main' }],
+    ];
+    return { html, replyMarkup: { inline_keyboard: rows } };
+  }
+
+  if (view === 'format') {
+    const html = [
+      ...header,
+      `<b>📐 Format, Length &amp; Quality</b>`,
+      `Format: <b>${escapeHtml(v.videoFormat)}</b> • Length: <b>${v.targetDurationSec}s</b> • Quality: <b>${v.fps}fps</b>`,
+    ].join('\n');
+    const rows = [
+      ...chunkButtons(
+        FORMAT_OPTIONS.map((o) => ({ text: mark(v.videoFormat === o.id, o.label), callback_data: `cfg:set:videoFormat:${o.id}` })),
+        2,
+      ),
+      ...chunkButtons(
+        CFG_DURATION_OPTIONS.map((o) => ({ text: mark(v.targetDurationSec === o.id, o.label), callback_data: `cfg:set:targetDurationSec:${o.id}` })),
+        3,
+      ),
+      FPS_OPTIONS.map((o) => ({ text: mark(v.fps === o.id, o.label), callback_data: `cfg:set:fps:${o.id}` })),
+      [{ text: '⬅️ Back to Channel Settings', callback_data: 'cfg:nav:main' }],
+    ];
+    return { html, replyMarkup: { inline_keyboard: rows } };
+  }
+
+  if (view === 'schedule') {
+    const hoursKey = sc.utcHours.join(',');
+    const html = [
+      ...header,
+      `<b>⏰ Auto-Schedule &amp; Daily Limit</b>`,
+      `Cron Schedule: <b>${sc.enabled ? '🟢 ON' : '🔴 OFF'}</b> • Max Posts/Day: <b>${sc.postsPerDay}</b>`,
+      `UTC Hours: <code>[${escapeHtml(hoursKey)}]</code>`,
+      `Nepal Time: <b>${escapeHtml(formatUtcToNptLabel(sc.utcHours))}</b>`,
+    ].join('\n');
+    const rows = [
+      [
+        { text: mark(sc.enabled, '⏰ Schedule ON'), callback_data: 'cfg:set:schedEnabled:true' },
+        { text: mark(!sc.enabled, '⏸ Schedule OFF'), callback_data: 'cfg:set:schedEnabled:false' },
+      ],
+      [1, 2, 3, 4, 5, 6].map((n) => ({
+        text: mark(sc.postsPerDay === n, `${n}/day`),
+        callback_data: `cfg:set:postsPerDay:${n}`,
+      })),
+      ...chunkButtons(
+        SCHEDULE_PRESETS.map((p) => ({ text: mark(hoursKey === p.id, p.label), callback_data: `cfg:set:utcHours:${p.id}` })),
+        1,
+      ),
+      [{ text: '⌨️ Type Custom UTC Hours (e.g. 2,7,13)', callback_data: 'cfg:ask:hours' }],
+      [{ text: '⬅️ Back to Channel Settings', callback_data: 'cfg:nav:main' }],
+    ];
+    return { html, replyMarkup: { inline_keyboard: rows } };
+  }
+
+  if (view === 'prompt') {
+    const html = [
+      ...header,
+      `<b>📝 Permanent Channel Prompt &amp; Tone</b>`,
+      `Tone: <b>${escapeHtml(labelOf(TONE_OPTIONS, pt.tonePreset))}</b> • AI Critic Pass: <b>${pt.enableCriticPass ? 'ON' : 'OFF'}</b>`,
+      ``,
+      pt.customInstructions
+        ? `<code>${escapeHtml(pt.customInstructions.slice(0, 700))}</code>`
+        : `<i>(No custom channel prompt set — using core design &amp; storytelling prompt.)</i>`,
+    ].join('\n');
+    const rows = [
+      ...chunkButtons(
+        TONE_OPTIONS.map((o) => ({ text: mark(pt.tonePreset === o.id, o.label), callback_data: `cfg:set:tonePreset:${o.id}` })),
+        2,
+      ),
+      [
+        { text: mark(pt.enableCriticPass, '🛡 Critic Pass ON'), callback_data: 'cfg:set:enableCriticPass:true' },
+        { text: mark(!pt.enableCriticPass, '⚡ Fast (No Critic)'), callback_data: 'cfg:set:enableCriticPass:false' },
+      ],
+      [
+        { text: '✏️ Edit Permanent Prompt', callback_data: 'cfg:ask:prompt' },
+        { text: '🧹 Clear Prompt', callback_data: 'cfg:set:clearPrompt:1' },
+      ],
+      [{ text: '⬅️ Back to Channel Settings', callback_data: 'cfg:nav:main' }],
+    ];
+    return { html, replyMarkup: { inline_keyboard: rows } };
+  }
+
+  // Main Channel Settings Overview Card
+  const promptPreview = pt.customInstructions
+    ? pt.customInstructions.slice(0, 120) + (pt.customInstructions.length > 120 ? '…' : '')
+    : '(Default core prompt)';
+  const html = [
+    ...header,
+    `• <b>Status:</b> ${statusLine}`,
+    `• <b>Platforms:</b> <code>${escapeHtml(c.platforms.join(', '))}</code>`,
+    `• <b>Style:</b> ${escapeHtml(labelOf(TYPE_OPTIONS, v.videoType))} • ${escapeHtml(labelOf(STYLE_OPTIONS, v.presentationStyle))} • Media ${v.allowOpenMedia ? 'ON' : 'OFF'}`,
+    `• <b>Voice:</b> ${escapeHtml(labelOf(LANG_OPTIONS, v.language))} • ${escapeHtml(labelOf(provList, v.ttsProvider))} • <b>${escapeHtml(labelOf(voiceList, v.ttsVoice))}</b>`,
+    `• <b>Format:</b> ${escapeHtml(v.videoFormat)} • ${v.targetDurationSec}s • ${v.fps}fps`,
+    `• <b>Schedule:</b> ${sc.enabled ? 'ON' : 'OFF'} • <b>${sc.postsPerDay}/day</b> at <b>${escapeHtml(formatUtcToNptLabel(sc.utcHours))}</b> NPT`,
+    `• <b>Auto Feeds:</b> <code>${escapeHtml(c.sourcesSummary)}</code>`,
+    `• <b>Prompt:</b> <i>${escapeHtml(promptPreview)}</i>`,
+  ].join('\n');
+
+  const rows = [
+    [
+      { text: '🚦 Status & Platforms', callback_data: 'cfg:nav:mode' },
+      { text: '⏰ Schedule & Cap', callback_data: 'cfg:nav:schedule' },
+    ],
+    [
+      { text: '🎨 Style & Theme', callback_data: 'cfg:nav:style' },
+      { text: '📐 Format & FPS', callback_data: 'cfg:nav:format' },
+    ],
+    [
+      { text: '🎙 Language & Voice', callback_data: 'cfg:nav:voice' },
+      { text: '📝 Prompt & Tone', callback_data: 'cfg:nav:prompt' },
+    ],
+    [
+      { text: c.dirty ? '💾 Save Changes to GitHub' : '💾 Save to GitHub', callback_data: 'cfg:save' },
+      { text: '✕ Close', callback_data: 'cfg:close' },
+    ],
+  ];
+  return { html, replyMarkup: { inline_keyboard: rows } };
+}
+
+function applyCfgSetting(c, field, value) {
+  const next = JSON.parse(JSON.stringify(c));
+  next.dirty = true;
+  let nextView = 'main';
+
+  if (field === 'enabled') {
+    next.enabled = value === 'true';
+    nextView = 'mode';
+  } else if (field === 'autonomyMode') {
+    next.autonomyMode = value === 'autopilot' ? 'autopilot' : 'approval';
+    nextView = 'mode';
+  } else if (field === 'videoType') {
+    next.video.videoType = value === 'whiteboard' ? 'whiteboard' : 'kinetic-info';
+    nextView = 'style';
+  } else if (field === 'presentationStyle') {
+    next.video.presentationStyle = value;
+    nextView = 'style';
+  } else if (field === 'allowOpenMedia') {
+    next.video.allowOpenMedia = value === 'true';
+    nextView = 'style';
+  } else if (field === 'enableCursor') {
+    next.video.enableCursor = value === 'true';
+    nextView = 'style';
+  } else if (field === 'language') {
+    next.video.language = value === 'en' ? 'en' : 'ne';
+    const provs = PROVIDER_OPTIONS_BY_LANG[next.video.language];
+    next.video.ttsProvider = provs[0].id;
+    next.video.ttsVoice = getVoiceOptions(next.video.ttsProvider, next.video.language)[0].id;
+    nextView = 'voice';
+  } else if (field === 'ttsProvider') {
+    next.video.ttsProvider = value;
+    next.video.ttsVoice = getVoiceOptions(next.video.ttsProvider, next.video.language)[0].id;
+    nextView = 'voice';
+  } else if (field === 'ttsVoice') {
+    next.video.ttsVoice = value;
+    nextView = 'voice';
+  } else if (field === 'videoFormat') {
+    next.video.videoFormat = value;
+    nextView = 'format';
+  } else if (field === 'targetDurationSec') {
+    next.video.targetDurationSec = Number(value) || 60;
+    nextView = 'format';
+  } else if (field === 'fps') {
+    next.video.fps = Number(value) || 24;
+    nextView = 'format';
+  } else if (field === 'schedEnabled') {
+    next.schedule.enabled = value === 'true';
+    nextView = 'schedule';
+  } else if (field === 'postsPerDay') {
+    next.schedule.postsPerDay = Math.max(1, Math.min(6, Number(value) || 2));
+    nextView = 'schedule';
+  } else if (field === 'utcHours') {
+    const parsed = value
+      .split(',')
+      .map((x) => Number.parseInt(x.trim(), 10))
+      .filter((n) => Number.isFinite(n) && n >= 0 && n <= 23);
+    if (parsed.length > 0) next.schedule.utcHours = Array.from(new Set(parsed)).sort((a, b) => a - b);
+    nextView = 'schedule';
+  } else if (field === 'tonePreset') {
+    next.promptTuning.tonePreset = value;
+    nextView = 'prompt';
+  } else if (field === 'enableCriticPass') {
+    next.promptTuning.enableCriticPass = value === 'true';
+    nextView = 'prompt';
+  } else if (field === 'clearPrompt') {
+    next.promptTuning.customInstructions = '';
+    nextView = 'prompt';
+  }
+  return { cfg: next, nextView };
+}
+
 function parseChannelAndRest(rawArgs) {
   const trimmed = (rawArgs || '').trim();
   const match = /^@([a-z0-9-]+)(?:\s+([\s\S]*))?$/i.exec(trimmed);
@@ -799,6 +1242,129 @@ export default {
       const parts = data.split(':');
 
       try {
+        // 1Z. Permanent Channel Settings Menus (`cfg:...`)
+        if (parts[0] === 'cfg' && parts.length >= 2) {
+          const action = parts[1];
+          const cfgState = await loadCfgSession(env, chatId, threadId);
+
+          if (action === 'close') {
+            await clearCfgSession(env, chatId, threadId);
+            await tgApi(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: 'Closed' });
+            await tgApi(env, 'editMessageText', {
+              chat_id: chatId,
+              message_id: messageId,
+              text: '⚙️ Channel settings closed. Send <code>/setting</code> anytime to open again.',
+              parse_mode: 'HTML',
+            });
+            return new Response('OK', { status: 200 });
+          }
+
+          if (!cfgState) {
+            await tgApi(env, 'answerCallbackQuery', {
+              callback_query_id: cq.id,
+              text: 'Settings session expired — send /setting again!',
+              show_alert: true,
+            });
+            return new Response('OK', { status: 200 });
+          }
+
+          if (action === 'nav' && parts[2]) {
+            const { html, replyMarkup } = renderSettingsView(cfgState, parts[2]);
+            await tgApi(env, 'answerCallbackQuery', { callback_query_id: cq.id });
+            await tgApi(env, 'editMessageText', {
+              chat_id: chatId,
+              message_id: messageId,
+              text: html,
+              parse_mode: 'HTML',
+              reply_markup: replyMarkup,
+            });
+            return new Response('OK', { status: 200 });
+          }
+
+          if (action === 'set' && parts.length >= 4) {
+            const field = parts[2];
+            const val = parts.slice(3).join(':');
+            const { cfg: updated, nextView } = applyCfgSetting(cfgState, field, val);
+            updated.cardMessageId = messageId;
+            await saveCfgSession(env, chatId, threadId, updated);
+            const { html, replyMarkup } = renderSettingsView(updated, nextView);
+            await tgApi(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: '✓ Updated (tap Save)' });
+            await tgApi(env, 'editMessageText', {
+              chat_id: chatId,
+              message_id: messageId,
+              text: html,
+              parse_mode: 'HTML',
+              reply_markup: replyMarkup,
+            });
+            return new Response('OK', { status: 200 });
+          }
+
+          if (action === 'plat' && parts[2]) {
+            const plat = parts[2];
+            const set = new Set(cfgState.platforms || []);
+            if (set.has(plat)) {
+              if (set.size > 1) set.delete(plat);
+            } else {
+              set.add(plat);
+            }
+            cfgState.platforms = Array.from(set);
+            cfgState.dirty = true;
+            cfgState.cardMessageId = messageId;
+            await saveCfgSession(env, chatId, threadId, cfgState);
+            const { html, replyMarkup } = renderSettingsView(cfgState, 'mode');
+            await tgApi(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: '✓ Platform toggled' });
+            await tgApi(env, 'editMessageText', {
+              chat_id: chatId,
+              message_id: messageId,
+              text: html,
+              parse_mode: 'HTML',
+              reply_markup: replyMarkup,
+            });
+            return new Response('OK', { status: 200 });
+          }
+
+          if (action === 'ask' && parts[2]) {
+            cfgState.step = parts[2] === 'hours' ? 'awaiting_hours' : 'awaiting_prompt';
+            cfgState.cardMessageId = messageId;
+            await saveCfgSession(env, chatId, threadId, cfgState);
+            await tgApi(env, 'answerCallbackQuery', { callback_query_id: cq.id });
+            await tgApi(env, 'sendMessage', {
+              chat_id: chatId,
+              ...(threadId > 0 ? { message_thread_id: threadId } : {}),
+              text:
+                parts[2] === 'hours'
+                  ? `⏰ <b>Reply with comma-separated UTC hours (0–23)</b> for <code>@${escapeHtml(cfgState.channelId)}</code>:\n<i>Example:</i> <code>2,7,13</code> (= 7:45 AM, 12:45 PM, 6:45 PM NPT)`
+                  : `📝 <b>Reply with the new Permanent Channel Prompt</b> for <code>@${escapeHtml(cfgState.channelId)}</code>:\n<i>(Applies to all future videos alongside the core design prompt!)</i>`,
+              parse_mode: 'HTML',
+            });
+            return new Response('OK', { status: 200 });
+          }
+
+          if (action === 'save') {
+            await dispatchGitHub(env, 'telegram_update_settings', {
+              channelId: cfgState.channelId,
+              telegramTopicId: cfgState.threadId || threadId || 0,
+              patch: {
+                enabled: cfgState.enabled,
+                autonomyMode: cfgState.autonomyMode,
+                platforms: cfgState.platforms,
+                video: cfgState.video,
+                schedule: cfgState.schedule,
+                promptTuning: cfgState.promptTuning,
+              },
+            });
+            await clearCfgSession(env, chatId, threadId);
+            await tgApi(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: 'Saving to GitHub…' });
+            await tgApi(env, 'editMessageText', {
+              chat_id: chatId,
+              message_id: messageId,
+              text: `⏳ <b>Saving permanent settings for ${escapeHtml(cfgState.channelName)}</b> (<code>@${escapeHtml(cfgState.channelId)}</code>) into GitHub (~15s)…`,
+              parse_mode: 'HTML',
+            });
+            return new Response('OK', { status: 200 });
+          }
+        }
+
         // 1A. Sub-Menu Navigation (`menu:<view>`)
         if (parts[0] === 'menu' && parts.length >= 2) {
           const session = await loadSession(env, chatId, threadId);
@@ -1033,7 +1599,7 @@ export default {
             `3. Tap any setting button to see all choices at once &amp; pick with 1 tap`,
             `4. Send <code>/make</code> (or tap 🚀 Generate) — then <code>/start</code> for your next video!`,
             ``,
-            `<b>Commands:</b> <code>/channels</code> • <code>/topicid</code> • <code>/showprompt</code> • <code>/setprompt ...</code> • <code>/prompt ...</code> • <code>/fast ...</code> • <code>/run</code> • <code>/auto on|off</code> • <code>/cancel</code>`,
+            `<b>Commands:</b> <code>/setting</code> • <code>/channels</code> • <code>/topicid</code> • <code>/showprompt</code> • <code>/setprompt ...</code> • <code>/prompt ...</code> • <code>/fast ...</code> • <code>/run</code> • <code>/auto on|off</code> • <code>/cancel</code>`,
           ].join('\n'),
         );
         return new Response('OK', { status: 200 });
@@ -1081,6 +1647,31 @@ export default {
       if (cmd === 'cancel') {
         await clearSession(env, chatId, threadId);
         await reply('✕ Active video draft cleared. Send <code>/start</code> anytime for a new video.');
+        return new Response('OK', { status: 200 });
+      }
+
+      if (cmd === 'setting' || cmd === 'settings') {
+        if (!env.WIZARD_KV) {
+          await reply('⚠️ Bind Cloudflare KV <code>WIZARD_KV</code> first to use interactive /setting.');
+          return new Response('OK', { status: 200 });
+        }
+        const { channelId } = parseChannelAndRest(rawArgs);
+        if (!channelId && !threadId) {
+          await reply('Send <code>/setting @channel-id</code> in DM, or send <code>/setting</code> inside any channel Forum Topic!');
+          return new Response('OK', { status: 200 });
+        }
+        const raw = await fetchRawChannelConfig(env, channelId, threadId);
+        if (!raw) {
+          await reply(
+            `⚠️ No channel config found for <code>${escapeHtml(channelId || 'topic #' + threadId)}</code>.\nSend <code>/channels</code> to see configured channels &amp; topic IDs.`,
+          );
+          return new Response('OK', { status: 200 });
+        }
+        const cfgDraft = buildCfgDraftFromChannel(raw, threadId);
+        const { html, replyMarkup } = renderSettingsView(cfgDraft, 'main');
+        const sent = await reply(html, replyMarkup);
+        cfgDraft.cardMessageId = sent?.result?.message_id || null;
+        await saveCfgSession(env, chatId, threadId, cfgDraft);
         return new Response('OK', { status: 200 });
       }
 
@@ -1238,8 +1829,57 @@ export default {
         return new Response('OK', { status: 200 });
       }
 
-      // Plain text replies during `/start` conversation
+      // Plain text replies during `/setting` or `/start` conversation
       if (!cmd) {
+        const cfgState = await loadCfgSession(env, chatId, threadId);
+        if (cfgState && (cfgState.step === 'awaiting_prompt' || cfgState.step === 'awaiting_hours')) {
+          if (cfgState.step === 'awaiting_hours') {
+            const parsed = text
+              .split(/[,\s]+/)
+              .map((x) => Number.parseInt(x.trim(), 10))
+              .filter((n) => Number.isFinite(n) && n >= 0 && n <= 23);
+            if (parsed.length === 0) {
+              await reply('⚠️ Please reply with numbers 0–23 separated by commas, e.g. <code>2,7,13</code>.');
+              return new Response('OK', { status: 200 });
+            }
+            cfgState.schedule.utcHours = Array.from(new Set(parsed)).sort((a, b) => a - b);
+            cfgState.dirty = true;
+            cfgState.step = 'browsing';
+            await saveCfgSession(env, chatId, threadId, cfgState);
+            const { html, replyMarkup } = renderSettingsView(cfgState, 'schedule');
+            if (cfgState.cardMessageId) {
+              await tgApi(env, 'editMessageText', {
+                chat_id: chatId,
+                message_id: cfgState.cardMessageId,
+                text: html,
+                parse_mode: 'HTML',
+                reply_markup: replyMarkup,
+              });
+            }
+            await reply(
+              `✅ Schedule hours updated to UTC <code>[${cfgState.schedule.utcHours.join(', ')}]</code> (<b>${escapeHtml(formatUtcToNptLabel(cfgState.schedule.utcHours))}</b> NPT). Tap <b>💾 Save Changes to GitHub</b> on the card above!`,
+            );
+            return new Response('OK', { status: 200 });
+          }
+
+          cfgState.promptTuning.customInstructions = text.trim();
+          cfgState.dirty = true;
+          cfgState.step = 'browsing';
+          await saveCfgSession(env, chatId, threadId, cfgState);
+          const { html, replyMarkup } = renderSettingsView(cfgState, 'prompt');
+          if (cfgState.cardMessageId) {
+            await tgApi(env, 'editMessageText', {
+              chat_id: chatId,
+              message_id: cfgState.cardMessageId,
+              text: html,
+              parse_mode: 'HTML',
+              reply_markup: replyMarkup,
+            });
+          }
+          await reply('✅ Updated permanent channel prompt draft! Tap <b>⬅️ Back</b> → <b>💾 Save Changes to GitHub</b> to commit it.');
+          return new Response('OK', { status: 200 });
+        }
+
         const session = await loadSession(env, chatId, threadId);
         if (!session) return new Response('OK', { status: 200 });
 

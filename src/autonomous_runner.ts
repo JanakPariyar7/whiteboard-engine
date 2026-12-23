@@ -125,6 +125,15 @@ function inferProviderForVoice(voice: string, fallback: TtsProviderChoice): TtsP
   return fallback;
 }
 
+class NoNewTopicsError extends Error {
+  constructor(channelId: string) {
+    super(
+      `No new unseen topics available for channel "${channelId}". Add an API/RSS feed, queue.csv row, or send a topic via Telegram.`,
+    );
+    this.name = 'NoNewTopicsError';
+  }
+}
+
 export async function runAutonomousChannel(options: {
   channel: ChannelConfig;
   manualTopic?: string;
@@ -177,9 +186,7 @@ export async function runAutonomousChannel(options: {
       console.warn(`[Auto:${channel.id}] Feed warnings:\n  - ${errors.join('\n  - ')}`);
     }
     if (candidates.length === 0) {
-      throw new Error(
-        `No new unseen topics available for channel "${channel.id}". Add an API/RSS feed, queue.csv row, or send a topic via Telegram.`,
-      );
+      throw new NoNewTopicsError(channel.id);
     }
     candidate = candidates[0];
     sourceKind = candidate.sourceKind;
@@ -526,6 +533,69 @@ async function main() {
     return;
   }
 
+  if (typeof args['update-settings-env'] === 'string') {
+    const rawJson = process.env[args['update-settings-env']]?.trim() || '';
+    if (!rawJson) throw new Error(`Missing env payload in ${args['update-settings-env']}`);
+    const p = JSON.parse(rawJson) as {
+      channelId?: string;
+      telegramTopicId?: number | string;
+      patch?: {
+        enabled?: boolean;
+        autonomyMode?: AutonomyMode;
+        platforms?: ChannelPlatform[];
+        video?: Partial<ChannelConfig['video']>;
+        schedule?: Partial<ChannelConfig['schedule']>;
+        promptTuning?: Partial<ChannelConfig['promptTuning']>;
+      };
+    };
+    let ch: ChannelConfig | null = null;
+    if (p.channelId && String(p.channelId).trim()) {
+      ch = getChannel(String(p.channelId).trim());
+    } else if (p.telegramTopicId) {
+      ch = findChannelByTelegramTopic(Number.parseInt(String(p.telegramTopicId), 10));
+    }
+    if (!ch) {
+      throw new Error('Channel not found for --update-settings-env');
+    }
+    const patch = p.patch || {};
+    const merged: ChannelConfig = {
+      ...ch,
+      enabled: typeof patch.enabled === 'boolean' ? patch.enabled : ch.enabled,
+      autonomyMode:
+        patch.autonomyMode === 'autopilot' || patch.autonomyMode === 'approval'
+          ? patch.autonomyMode
+          : ch.autonomyMode,
+      platforms:
+        Array.isArray(patch.platforms) && patch.platforms.length > 0 ? patch.platforms : ch.platforms,
+      video: {
+        ...ch.video,
+        ...(patch.video || {}),
+      },
+      schedule: {
+        ...ch.schedule,
+        ...(patch.schedule || {}),
+      },
+      promptTuning: {
+        ...ch.promptTuning,
+        ...(patch.promptTuning || {}),
+      },
+    };
+    const saved = saveChannel(merged);
+    console.log(`✓ Saved updated permanent settings for @${saved.id}`);
+    await sendTelegramMessage({
+      topicId: saved.telegramTopicId,
+      text: [
+        `✅ <b>Channel Settings Saved — ${saved.name}</b> (<code>@${saved.id}</code>)`,
+        `• <b>Status:</b> ${saved.enabled ? '🟢 Active' : '🔴 Paused'} • <b>${saved.autonomyMode.toUpperCase()}</b>`,
+        `• <b>Video:</b> <code>${saved.video.videoType}</code> (${saved.video.presentationStyle}) • <code>${saved.video.videoFormat}</code> • ${saved.video.targetDurationSec}s • ${saved.video.fps}fps`,
+        `• <b>Voice:</b> <code>${saved.video.language.toUpperCase()}</code> • <code>${saved.video.ttsProvider}</code> / <code>${saved.video.ttsVoice}</code>`,
+        `• <b>Schedule:</b> ${saved.schedule.enabled ? 'ON' : 'OFF'} • ${saved.schedule.postsPerDay}/day @ UTC <code>[${saved.schedule.utcHours.join(', ')}]</code>`,
+        `• <b>Platforms:</b> <code>${saved.platforms.join(', ')}</code>`,
+      ].join('\n'),
+    });
+    return;
+  }
+
   if (typeof args['set-prompt-env'] === 'string') {
     const rawJson = process.env[args['set-prompt-env']]?.trim() || '';
     if (!rawJson) throw new Error(`Missing env payload in ${args['set-prompt-env']}`);
@@ -622,6 +692,10 @@ async function main() {
         await runAutonomousChannel({ channel: ch });
         ran += 1;
       } catch (err) {
+        if (err instanceof NoNewTopicsError) {
+          console.log(`[Cron] Skipping @${ch.id}: no fresh unseen news/topics yet (silent check).`);
+          continue;
+        }
         const msg = err instanceof Error ? err.message : String(err);
         console.error(`[Cron] Failed @${ch.id}: ${msg}`);
         await sendTelegramMessage({
