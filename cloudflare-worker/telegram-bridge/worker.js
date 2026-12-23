@@ -1607,17 +1607,47 @@ export default {
         return new Response('OK', { status: 200 });
       }
 
+      if (cmd === 'commands' || cmd === 'menu') {
+        await reply(
+          [
+            `<b>📋 Studio Bot Commands Cheat Sheet</b>`,
+            ``,
+            `<b>🎬 Create Videos (in any Channel Topic)</b>`,
+            `• <code>/start</code> — Interactive 8-option wizard (Topic, YouTube URL, or Script)`,
+            `• <code>/make</code> — Generate active draft (or <code>/make Your topic</code>)`,
+            `• <code>/run</code> — Auto-pull next item from News / IPO / LeetCode / Play Store / queue.csv`,
+            `• <code>/fast &lt;topic&gt;</code> — Instant video using channel defaults`,
+            `• <code>/prompt &lt;rule&gt;</code> — One-video-only prompt tweak (<code>/clearprompt</code> to clear)`,
+            `• <code>/cancel</code> — Cancel active <code>/start</code> draft`,
+            ``,
+            `<b>⚙️ Channel Configuration (Saved to GitHub)</b>`,
+            `• <code>/setting</code> — Full interactive panel (Status, Platforms, 📱 App Promo, Schedule, Style, Voice, Prompt)`,
+            `• <code>/showprompt</code> — View this channel’s permanent prompt`,
+            `• <code>/setprompt &lt;rules&gt;</code> — Save permanent channel prompt (<code>/setprompt clear</code> to reset)`,
+            `• <code>/auto on</code> | <code>/auto off</code> — Toggle Autopilot vs 1-Tap Approval`,
+            ``,
+            `<b>🌐 General Topic &amp; Overview</b>`,
+            `• <code>/channels</code> — List all channels, topic IDs, modes &amp; schedules`,
+            `• <code>/topicid</code> — Get this topic’s ID when adding a new channel`,
+            `• <code>/commands</code> — Show this cheat sheet anytime`,
+            ``,
+            `<i>💡 In General topic or DM, target any channel with <code>@channel-id</code> (e.g. <code>/setting @ek-patro-promo</code> or <code>/run @nepal-ipo-news</code>).</i>`,
+          ].join('\n'),
+        );
+        return new Response('OK', { status: 200 });
+      }
+
       if (cmd === 'help') {
         await reply(
           [
             `<b>🎬 Whiteboard Engine Video Bot</b>`,
             ``,
-            `1. Send <code>/start</code> (or <code>/start @channel</code> in DM)`,
+            `1. Send <code>/start</code> (or <code>/start @channel</code> in General/DM)`,
             `2. Reply with your <b>Topic / Title</b>, <b>YouTube URL</b>, or <b>Script</b>`,
             `3. Tap any setting button to see all choices at once &amp; pick with 1 tap`,
             `4. Send <code>/make</code> (or tap 🚀 Generate) — then <code>/start</code> for your next video!`,
             ``,
-            `<b>Commands:</b> <code>/setting</code> • <code>/channels</code> • <code>/topicid</code> • <code>/showprompt</code> • <code>/setprompt ...</code> • <code>/prompt ...</code> • <code>/fast ...</code> • <code>/run</code> • <code>/auto on|off</code> • <code>/cancel</code>`,
+            `<b>Full Cheat Sheet:</b> Send <code>/commands</code> anytime!`,
           ].join('\n'),
         );
         return new Response('OK', { status: 200 });
