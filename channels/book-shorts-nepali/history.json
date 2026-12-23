@@ -123,6 +123,36 @@
       "telegramMessageId": 130,
       "createdAt": "2026-12-22T16:31:10.873Z",
       "publishedAt": "2026-12-22T16:33:03.836Z"
+    },
+    {
+      "jobId": "jxzs8z4hs4z",
+      "channelId": "book-shorts-nepali",
+      "slug": "book-shorts-nepali-how-to-win-friends-influence-people-in-20--jxzs8z4hs4z",
+      "title": "मानिसहरूलाई प्रभावित पार्ने ४ नियमहरू #Shorts",
+      "topic": "How To Win Friends & Influence People (in 20 Minutes)",
+      "sourceKind": "telegram",
+      "status": "pending_approval",
+      "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/book-shorts-nepali_jxzs8z4hs4z.mp4",
+      "stagedAssetId": 926410134,
+      "caption": "डेल कार्नेगीका प्रसिद्ध पुस्तकबाट सिकौँ सम्बन्ध सुधार्ने ४ प्रभावकारी नियमहरू।\nकसैको आलोचना नगरी र गहिरो चासो दिएर कसरी मन जित्ने?\nतपाईँको विचारमा यीमध्ये सबैभन्दा महत्त्वपूर्ण नियम कुन हो?",
+      "hashtags": [
+        "#BookShortsNepali",
+        "#NepaliMotivation",
+        "#DaleCarnegie",
+        "#SelfImprovement",
+        "#NepaliPodcast",
+        "#LifeLessons",
+        "#BookSummary",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "tiktok_draft",
+        "youtube"
+      ],
+      "platformResults": [],
+      "telegramMessageId": 137,
+      "createdAt": "2026-12-23T07:10:04.285Z"
     }
   ]
 }
