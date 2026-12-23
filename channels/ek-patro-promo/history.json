@@ -13,7 +13,7 @@
       "sourceKind": "api",
       "sourceRef": "https://play.google.com/store/apps/details?id=com.ekpatro.app",
       "dedupeKey": "play-whatsnew:cefeb96d50228a",
-      "status": "pending_approval",
+      "status": "failed",
       "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/ek-patro-promo_jy0d1yzpnec.mp4",
       "stagedAssetId": 929199225,
       "caption": "छरिएर रहेका क्यालेन्डर र नोटिसहरूले हैरान हुनुहुन्छ? अब स्कुल, बैंक र अफिसका सबै अपडेटहरू एउटै सुरक्षित हबमा पाउनुहोस्।\n\nतपाईंको संस्थामा यो सुविधा जोडिएको छ कि छैन?",
@@ -32,7 +32,14 @@
         "facebook",
         "youtube"
       ],
-      "platformResults": [],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": false,
+          "status": "skipped",
+          "message": "META_ACCESS_TOKEN / META_FB_PAGE_ID not configured for this channel"
+        }
+      ],
       "telegramMessageId": 214,
       "createdAt": "2026-12-23T16:45:46.376Z"
     }
