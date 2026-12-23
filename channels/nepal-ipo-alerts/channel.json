@@ -1,10 +1,11 @@
 {
-  "id": "nepal-ipo-alerts",
+  "id": "nepal-ipo-news",
   "name": "Nepal NEPSE & IPO Alerts",
   "niche": "Complete Nepal NEPSE Share Market, IPO, FPO, Dividends, SEBON & Stock Updates",
   "description": "Automated 60-second Nepali 9:16 NEPSE & IPO explainers covering live Open/Nearing IPOs (NepaliPaisa API), daily NEPSE index & turnover, dividend/bonus/right shares, SEBON rules, and bank/hydro stock news (HF Nepali Business Dataset + ArthaSarokar, ArthaSansar, Bizmandu RSS).",
   "enabled": true,
   "autonomyMode": "approval",
+  "telegramTopicId": 3,
   "video": {
     "videoType": "kinetic-info",
     "videoFormat": "9:16",
@@ -113,16 +114,18 @@
   },
   "schedule": {
     "enabled": true,
-    "postsPerDay": 2,
+    "postsPerDay": 4,
     "utcHours": [
-      4,
-      13
+      3,
+      5,
+      8,
+      11,
+      14
     ],
     "timezone": "Asia/Kathmandu"
   },
   "platforms": [
     "facebook",
-    "tiktok_draft",
     "youtube"
   ],
   "createdAt": "2026-12-23T11:30:00.000Z",
