@@ -48,6 +48,50 @@
       "telegramMessageId": 247,
       "createdAt": "2026-12-24T11:13:06.553Z",
       "publishedAt": "2026-12-24T11:12:59.297Z"
+    },
+    {
+      "jobId": "jy1o4ck4qiy",
+      "channelId": "nepal-ipo-news",
+      "slug": "nepal-ipo-news-cyber-security-and-why-it-is-important-in--jy1o4ck4qiy",
+      "title": "Cyber Security in the Age of AI #Shorts",
+      "topic": "Cyber security and why it is important in this era of AI",
+      "sourceKind": "telegram",
+      "status": "published",
+      "caption": "AI is writing code and launching hyper-personalized phishing attacks at a massive scale in mere seconds. Traditional passwords and manual defenses are simply too slow to keep up.\n\nAre you ready for the future of predictive cybersecurity?",
+      "hashtags": [
+        "#CyberSecurity",
+        "#ArtificialIntelligence",
+        "#AITech",
+        "#InfoSec",
+        "#Phishing",
+        "#TechTrends",
+        "#DigitalDefense",
+        "#NepseAndIpoPulse",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "4646184225527083",
+          "remoteUrl": "https://www.facebook.com/1656693764183459/videos/4646184225527083",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Unauthorized"
+        }
+      ],
+      "telegramMessageId": 255,
+      "createdAt": "2026-12-24T14:43:29.089Z",
+      "publishedAt": "2026-12-24T14:43:21.168Z"
     }
   ]
 }
