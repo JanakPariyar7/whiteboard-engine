@@ -1,7 +1,8 @@
 {
   "channelId": "ek-patro-promo",
   "seenKeys": [
-    "play-whatsnew:cefeb96d50228a"
+    "play-whatsnew:cefeb96d50228a",
+    "title:354e938b9110fa"
   ],
   "jobs": [
     {
@@ -42,6 +43,38 @@
       ],
       "telegramMessageId": 214,
       "createdAt": "2026-12-23T16:45:46.376Z"
+    },
+    {
+      "jobId": "jy1uy2qtyn3",
+      "channelId": "ek-patro-promo",
+      "slug": "ek-patro-promo-pain-point-creative-direction-hook-the-vie-jy1uy2qtyn3",
+      "title": "नोटिफिकेसनको झन्झटबाट मुक्ति #Shorts",
+      "topic": "[pain-point] स्कूल र बैंकको नोटिफिकेसनले वाक्क हुनुहुन्छ?",
+      "sourceKind": "queue",
+      "sourceRef": "queue.csv",
+      "dedupeKey": "title:354e938b9110fa",
+      "status": "pending_approval",
+      "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/ek-patro-promo_jy1uy2qtyn3.mp4",
+      "stagedAssetId": 935947227,
+      "caption": "स्कुल र बैंकका छरिएका नोटिफिकेसनले वाक्क हुनुहुन्छ? अब यी सबै सूचनाहरूलाई 'EK Patro' मार्फत एकै ठाउँमा सजिलै व्यवस्थित गर्नुहोस्। आजै यो एप डाउनलोड गरी आफ्नो मोबाइलको स्क्रिन क्लिन राख्नुहोस्!\n\nतपाईंको फोनमा पनि यस्तै नोटिफिकेसनको भिडभाड हुन्छ कि हुन्न?",
+      "hashtags": [
+        "#EKPatro",
+        "#NepaliCalendar",
+        "#NepaliPatro",
+        "#SmartNotification",
+        "#SchoolUpdate",
+        "#BankUpdate",
+        "#TechNepal",
+        "#ProductivityApps",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [],
+      "telegramMessageId": 257,
+      "createdAt": "2026-12-24T17:54:21.954Z"
     }
   ]
 }

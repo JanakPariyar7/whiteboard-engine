@@ -1,7 +1,8 @@
 {
   "channelId": "nepal-ipo-news",
   "seenKeys": [
-    "nepal-ipo:515:nearing"
+    "nepal-ipo:515:nearing",
+    "url:cbc3c4c323627e"
   ],
   "jobs": [
     {
@@ -92,6 +93,52 @@
       "telegramMessageId": 255,
       "createdAt": "2026-12-24T14:43:29.089Z",
       "publishedAt": "2026-12-24T14:43:21.168Z"
+    },
+    {
+      "jobId": "jy1v2j60blo",
+      "channelId": "nepal-ipo-news",
+      "slug": "nepal-ipo-news-context-continue-reading-jy1v2j60blo",
+      "title": "दुई नयाँ कम्पनीले पाए आईपीओ जारी गर्ने अनुमति! #Shorts",
+      "topic": "नीलगिरी हाइड्रो र एनसी एग्रो टेकलाई आईपीओ जारी गर्न धितोपत्र बोर्डको अनुमति, कहिले आउँदैछ आईपीओ ?",
+      "sourceKind": "rss",
+      "sourceRef": "https://arthasarokar.com/2026/12/the-securities-board-has-approved-nilgiri-hydro-and-nc-agro-tech-to-issue-ipos-when-is-the-ipo-coming.html",
+      "dedupeKey": "url:cbc3c4c323627e",
+      "status": "published",
+      "caption": "नेपाल धितोपत्र बोर्डबाट नीलगिरी खोला हाइड्रोपावर र एनसी एग्रो टेकले आईपीओ जारी गर्न अनुमति पाएका छन्।\nअब छिट्टै यी कम्पनीहरूको सेयर साधारण जनताका लागि निष्कासन हुनेछ।\nतपाईं यीमध्ये कुन कम्पनीको आईपीओमा आवेदन दिँदै हुनुहुन्छ?",
+      "hashtags": [
+        "#IPO",
+        "#NEPSE",
+        "#NilgiriKholaHydro",
+        "#NCAgroTech",
+        "#ShareMarketNepal",
+        "#NepaliShare",
+        "#IPONews",
+        "#StockMarketNepal",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1675109987695446",
+          "remoteUrl": "https://www.facebook.com/1656693764183459/videos/1675109987695446",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Unauthorized"
+        }
+      ],
+      "telegramMessageId": 258,
+      "createdAt": "2026-12-24T18:03:34.127Z",
+      "publishedAt": "2026-12-24T18:03:28.023Z"
     }
   ]
 }
