@@ -1,0 +1,53 @@
+{
+  "channelId": "nepal-ipo-news",
+  "seenKeys": [
+    "nepal-ipo:515:nearing"
+  ],
+  "jobs": [
+    {
+      "jobId": "jy1gi8ooa4k",
+      "channelId": "nepal-ipo-news",
+      "slug": "nepal-ipo-news-create-an-accurate-crisp-60-second-nepali--jy1gi8ooa4k",
+      "title": "कान्तिपुर फर्मास्युटिकल्स आईपीओ विवरण #Shorts",
+      "topic": "Kantipur Pharmaceuticals Lab Limited (KPL) IPO — Nearing",
+      "sourceKind": "api",
+      "sourceRef": "https://www.nepalipaisa.com/ipo",
+      "dedupeKey": "nepal-ipo:515:nearing",
+      "status": "published",
+      "caption": "कान्तिपुर फर्मास्युटिकल्स ल्याब लिमिटेडले ल्याउँदैछ साधारण शेयर (IPO), जसमा पुस १७ गते देखि आवेदन दिन सकिनेछ।\nप्रति कित्ता १०० रुपैयाँ अंकित मूल्य रहेको यस आईपीओमा न्यूनतम १० कित्तासम्म आवेदन दिन पाइनेछ।\nतपाईं यो आईपीओमा आवेदन दिने तयारी गर्दै हुनुहुन्छ?",
+      "hashtags": [
+        "#KantipurPharmaceuticals",
+        "#IPO",
+        "#NepalShareMarket",
+        "#NEPSE",
+        "#IPOPulse",
+        "#ShareBazarNepal",
+        "#NepaliIPO",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1847073006508826",
+          "remoteUrl": "https://www.facebook.com/1656693764183459/videos/1847073006508826",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Unauthorized"
+        }
+      ],
+      "telegramMessageId": 247,
+      "createdAt": "2026-12-24T11:13:06.553Z",
+      "publishedAt": "2026-12-24T11:12:59.297Z"
+    }
+  ]
+}
