@@ -2,7 +2,8 @@
   "channelId": "nepal-ipo-news",
   "seenKeys": [
     "nepal-ipo:515:nearing",
-    "url:cbc3c4c323627e"
+    "url:cbc3c4c323627e",
+    "url:6a08c9f8db6730"
   ],
   "jobs": [
     {
@@ -139,6 +140,52 @@
       "telegramMessageId": 258,
       "createdAt": "2026-12-24T18:03:34.127Z",
       "publishedAt": "2026-12-24T18:03:28.023Z"
+    },
+    {
+      "jobId": "jy266x8u5ia",
+      "channelId": "nepal-ipo-news",
+      "slug": "nepal-ipo-news-context-continue-reading-jy266x8u5ia",
+      "title": "बुधबारको नेप्से अपडेट: बजारमा कस्तो रह्यो कारोबार? #Shorts",
+      "topic": "बुधबार ४.८२ अंकले बढ्यो नेप्से परिसूचक, बजार २५७३.५८ बिन्दुमा",
+      "sourceKind": "rss",
+      "sourceRef": "https://arthasarokar.com/2026/12/on-wednesday-the-nepse-index-rose-by-4-82-points-with-the-market-at-2573-58-points.html",
+      "dedupeKey": "url:6a08c9f8db6730",
+      "status": "published",
+      "caption": "बुधबार नेप्से परिसूचक ४.८२ अंकले बढेर २५७३.५८ बिन्दुमा पुगेको छ भने ४ अर्ब ३१ करोडभन्दा बढीको सेयर कारोबार भएको छ।\nआजको बजारको यो अवस्थालाई तपाईले कसरी लिनुभएको छ?\nकमेन्टमा आफ्नो विचार साझा गर्नुहोस्!",
+      "hashtags": [
+        "#NepseUpdate",
+        "#ShareMarketNepal",
+        "#Nepse",
+        "#StockMarketNepal",
+        "#IpoPulse",
+        "#NepaliShareMarket",
+        "#FinanceNepal",
+        "#NepseIndex",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1015539387875773",
+          "remoteUrl": "https://www.facebook.com/1656693764183459/videos/1015539387875773",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Unauthorized"
+        }
+      ],
+      "telegramMessageId": 261,
+      "createdAt": "2026-12-24T23:10:13.990Z",
+      "publishedAt": "2026-12-24T23:10:03.812Z"
     }
   ]
 }

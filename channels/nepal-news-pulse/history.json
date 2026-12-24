@@ -2,7 +2,8 @@
   "channelId": "nepal-news-pulse",
   "seenKeys": [
     "title:0f4da2d3d4a807",
-    "title:962a05724a2028"
+    "title:962a05724a2028",
+    "title:24a37a20497fe8"
   ],
   "jobs": [
     {
@@ -457,6 +458,38 @@
       ],
       "telegramMessageId": 235,
       "createdAt": "2026-12-24T05:23:20.234Z"
+    },
+    {
+      "jobId": "jy26cqnctxo",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-create-a-crisp-60-second-nepali-business-t-jy26cqnctxo",
+      "title": "नेपाल बिजनेस र टेक अपडेट: याडिया, एमएडब्लू र होटल एक्स्पो #Shorts",
+      "topic": "HF Nepali News — Business & Economy: Top 3 BUSINESS & TECHNOLOGY Highlights (2026-12-24)",
+      "sourceKind": "api",
+      "sourceRef": "https://www.news24nepal.com/detail/14318",
+      "dedupeKey": "title:24a37a20497fe8",
+      "status": "pending_approval",
+      "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/nepal-news-pulse_jy26cqnctxo.mp4",
+      "stagedAssetId": 937279279,
+      "caption": "नेपालको बिजनेस र टेक संसारमा भइरहेका यी ३ ठूला अपडेटबारे जान्नुहोस्।\nयाडिया डिलर्स मिटदेखि एमएडब्लू कार्निभल र द होटल एक्स्पोसम्मका मुख्य समाचारहरू!\nतपाईलाई यीमध्ये कुन अपडेट सबैभन्दा रोचक लाग्यो?",
+      "hashtags": [
+        "#NepalBusiness",
+        "#TechUpdate",
+        "#YadeaNepal",
+        "#MAWVriddhi",
+        "#HotelExpo2027",
+        "#NepalNewsPulse",
+        "#EVNepal",
+        "#BusinessNews",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [],
+      "telegramMessageId": 263,
+      "createdAt": "2026-12-24T23:17:41.460Z"
     }
   ]
 }
