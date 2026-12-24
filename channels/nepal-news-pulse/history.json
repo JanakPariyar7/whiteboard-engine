@@ -1,7 +1,8 @@
 {
   "channelId": "nepal-news-pulse",
   "seenKeys": [
-    "title:0f4da2d3d4a807"
+    "title:0f4da2d3d4a807",
+    "title:962a05724a2028"
   ],
   "jobs": [
     {
@@ -415,6 +416,47 @@
       "platformResults": [],
       "telegramMessageId": 170,
       "createdAt": "2026-12-23T12:00:48.781Z"
+    },
+    {
+      "jobId": "jy13xj2xiic",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-create-an-engaging-60-second-nepali-top-3--jy13xj2xiic",
+      "title": "नेपालका ३ मुख्य समाचार: संसद्देखि रास्वपाको आन्तरिक संघर्षसम्म! #Shorts",
+      "topic": "HF Nepali News — National & Politics: Top 3 NATIONAL & POLITICS Highlights (2026-12-24)",
+      "sourceKind": "api",
+      "sourceRef": "https://www.news24nepal.com/detail/14326",
+      "dedupeKey": "title:962a05724a2028",
+      "status": "failed",
+      "caption": "संसद्को विशेष अधिवेशन, मनाङ-मुस्ताङको डेटा सेन्टरको वास्तविकता र रास्वपाभित्रको शक्ति संघर्षबारे ६० सेकेन्डको ताजा अपडेट। यी घटनाक्रमले नेपाली राजनीतिमा कस्तो संकेत गरिरहेको छ?\n\nतपाईलाई के लाग्छ, राजनीति कुन मोडतिर जाँदैछ?",
+      "hashtags": [
+        "#NepalNews",
+        "#NepaliPolitics",
+        "#RSP",
+        "#Parliament",
+        "#DataCenter",
+        "#NepalNewsPulse",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": false,
+          "status": "skipped",
+          "message": "META_ACCESS_TOKEN / META_FB_PAGE_ID not configured for this channel"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "skipped",
+          "message": "YouTube OAuth credentials not configured for this channel"
+        }
+      ],
+      "telegramMessageId": 235,
+      "createdAt": "2026-12-24T05:23:20.234Z"
     }
   ]
 }
