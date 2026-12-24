@@ -3,7 +3,7 @@
   "name": "LeetCode Daily Explainer",
   "niche": "Daily LeetCode Algorithms, Data Structures & Coding Interview Shorts",
   "description": "Automated 75-second English 9:16 blueprint whiteboard coding explainers powered by the official LeetCode GraphQL Daily Coding Challenge API + Blind 75 interview classics and free Chatterbox-Turbo voice.",
-  "enabled": true,
+  "enabled": false,
   "autonomyMode": "approval",
   "video": {
     "videoType": "whiteboard",

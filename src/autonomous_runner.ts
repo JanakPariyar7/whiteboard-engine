@@ -699,7 +699,7 @@ async function main() {
     const nowUtcHour = new Date().getUTCHours();
     const force = Boolean(args.force);
     const channels = listChannels().filter((c) => c.enabled && c.schedule.enabled);
-    console.log(`[Cron] UTC hour=${nowUtcHour} | Checking ${channels.length} enabled scheduled channels...`);
+    console.log(`[Cron] UTC hour=${nowUtcHour} | Checking ${channels.length} enabled scheduled channels (Smart Catch-Up ON)...`);
     let ran = 0;
 
     for (const ch of channels) {
@@ -709,9 +709,20 @@ async function main() {
         console.log(`[Cron] Skipping @${ch.id}: already reached ${todayCount}/${ch.schedule.postsPerDay} posts today.`);
         continue;
       }
-      if (!force && !ch.schedule.utcHours.includes(nowUtcHour)) {
-        console.log(`[Cron] Skipping @${ch.id}: UTC hour ${nowUtcHour} not in schedule [${ch.schedule.utcHours.join(', ')}].`);
+      const elapsedSlots = ch.schedule.utcHours.filter((h) => h <= nowUtcHour).length;
+      if (!force && todayCount >= elapsedSlots) {
+        console.log(
+          `[Cron] Skipping @${ch.id}: on track (${todayCount}/${elapsedSlots} elapsed slots at UTC ${nowUtcHour}:xx; schedule=[${ch.schedule.utcHours.join(', ')}]).`,
+        );
         continue;
+      }
+      const lastJob = hist.jobs[hist.jobs.length - 1];
+      if (!force && lastJob?.createdAt) {
+        const ageMin = (Date.now() - Date.parse(lastJob.createdAt)) / 60_000;
+        if (Number.isFinite(ageMin) && ageMin < 45) {
+          console.log(`[Cron] Skipping @${ch.id}: cooldown active (${Math.round(ageMin)}m < 45m).`);
+          continue;
+        }
       }
       try {
         await runAutonomousChannel({ channel: ch });

@@ -6,6 +6,10 @@
   "enabled": true,
   "autonomyMode": "approval",
   "telegramTopicId": 203,
+  "secretAliases": [
+    "ek-patro-app",
+    "ek-patro"
+  ],
   "video": {
     "videoType": "kinetic-info",
     "videoFormat": "9:16",

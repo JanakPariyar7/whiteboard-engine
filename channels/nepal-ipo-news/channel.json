@@ -6,6 +6,11 @@
   "enabled": true,
   "autonomyMode": "autopilot",
   "telegramTopicId": 3,
+  "secretAliases": [
+    "nepal-ipo-alerts",
+    "nepal-ipo-updates",
+    "nepal-ipo"
+  ],
   "video": {
     "videoType": "kinetic-info",
     "videoFormat": "9:16",
@@ -152,9 +157,5 @@
     "youtube"
   ],
   "createdAt": "2026-12-23T11:30:00.000Z",
-<<<<<<< Updated upstream
-  "updatedAt": "2026-12-23T15:40:36.734Z"
-=======
   "updatedAt": "2026-12-23T16:21:47.513Z"
->>>>>>> Stashed changes
 }

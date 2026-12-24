@@ -6,6 +6,11 @@
   "enabled": true,
   "autonomyMode": "approval",
   "telegramTopicId": 4,
+  "secretAliases": [
+    "nepal-highlights",
+    "nepal-highlight",
+    "nepal-news"
+  ],
   "video": {
     "videoType": "kinetic-info",
     "videoFormat": "9:16",

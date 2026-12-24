@@ -6,6 +6,10 @@
   "enabled": true,
   "autonomyMode": "autopilot",
   "telegramTopicId": 103,
+  "secretAliases": [
+    "book-shorts-nepal",
+    "book-shorts"
+  ],
   "video": {
     "videoType": "kinetic-info",
     "videoFormat": "9:16",

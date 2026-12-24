@@ -72,6 +72,8 @@ export const ChannelConfigSchema = z.object({
   autonomyMode: z.enum(AUTONOMY_MODES).default('approval'),
   /** Optional Telegram Forum Topic thread ID (message_thread_id) inside your private Telegram Supergroup */
   telegramTopicId: z.number().int().positive().optional(),
+  /** Optional alternate keys accepted when looking up CHANNELS_SECRETS_JSON (e.g. renamed topic slugs) */
+  secretAliases: z.array(z.string()).default([]),
   video: z
     .object({
       videoType: z.enum(VIDEO_TYPES).default('kinetic-info'),
@@ -402,6 +404,7 @@ export function countPostsPublishedToday(history: ChannelHistory): number {
  */
 export function resolveChannelSecrets(channelId: string): ChannelSecrets {
   const id = normalizeChannelId(channelId);
+  const chCfg = getChannel(id);
   const envPrefix = `CH_${id.toUpperCase().replace(/-/g, '_')}_`;
 
   let jsonBundle: Record<string, Record<string, string>> = {};
@@ -409,11 +412,45 @@ export function resolveChannelSecrets(channelId: string): ChannelSecrets {
   if (rawBundle) {
     try {
       jsonBundle = JSON.parse(rawBundle) as Record<string, Record<string, string>>;
-    } catch {
-      console.warn('[channels] CHANNELS_SECRETS_JSON is not valid JSON; falling back to env vars.');
+    } catch (firstErr) {
+      // Auto-heal trailing commas (very common when manually editing JSON in GitHub Secrets!)
+      try {
+        const healed = rawBundle.replace(/,\s*([}\]])/g, '$1');
+        jsonBundle = JSON.parse(healed) as Record<string, Record<string, string>>;
+        console.warn('[channels] Auto-healed trailing comma in CHANNELS_SECRETS_JSON.');
+      } catch (secondErr) {
+        console.error(
+          `[channels] FATAL: CHANNELS_SECRETS_JSON is invalid JSON (${secondErr instanceof Error ? secondErr.message : String(firstErr)}). Fix JSON syntax in GitHub Repo Settings -> Secrets -> CHANNELS_SECRETS_JSON!`,
+        );
+      }
     }
   }
-  const perChJson = jsonBundle[id] ?? {};
+
+  // Match exact channel ID, configured secretAliases, telegramTopicId, or normalized slug
+  const normKey = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const candidateKeys: string[] = [
+    id,
+    ...(chCfg?.secretAliases ?? []),
+    ...(chCfg?.telegramTopicId ? [`topic:${chCfg.telegramTopicId}`, String(chCfg.telegramTopicId)] : []),
+  ];
+
+  let matchedKey: string | null = null;
+  let perChJson: Record<string, string> = {};
+  const bundleKeys = Object.keys(jsonBundle);
+  for (const ck of candidateKeys) {
+    if (jsonBundle[ck]) {
+      matchedKey = ck;
+      perChJson = jsonBundle[ck];
+      break;
+    }
+    const ckNorm = normKey(ck);
+    const fuzzy = bundleKeys.find((bk) => normKey(bk) === ckNorm);
+    if (fuzzy && jsonBundle[fuzzy]) {
+      matchedKey = fuzzy;
+      perChJson = jsonBundle[fuzzy];
+      break;
+    }
+  }
 
   const pick = (key: keyof ChannelSecrets): string | undefined => {
     const v =
@@ -423,7 +460,7 @@ export function resolveChannelSecrets(channelId: string): ChannelSecrets {
     return v || undefined;
   };
 
-  return {
+  const resolved: ChannelSecrets = {
     META_ACCESS_TOKEN: pick('META_ACCESS_TOKEN'),
     META_FB_PAGE_ID: pick('META_FB_PAGE_ID'),
     META_IG_USER_ID: pick('META_IG_USER_ID'),
@@ -438,6 +475,13 @@ export function resolveChannelSecrets(channelId: string): ChannelSecrets {
     PUBLISH_WEBHOOK_SECRET: pick('PUBLISH_WEBHOOK_SECRET'),
     AYRSHARE_API_KEY: pick('AYRSHARE_API_KEY'),
   };
+
+  // Safe diagnostic log (prints ONLY key names & yes/no flags — NEVER secret values!)
+  console.log(
+    `[channels] Secrets lookup for @${id}: matched=${matchedKey ? `"${matchedKey}"` : 'NONE'} | FB=${Boolean(resolved.META_ACCESS_TOKEN && resolved.META_FB_PAGE_ID) ? 'yes' : 'no'} YT=${Boolean(resolved.YOUTUBE_CLIENT_ID && resolved.YOUTUBE_CLIENT_SECRET && resolved.YOUTUBE_REFRESH_TOKEN) ? 'yes' : 'no'} TT=${Boolean(resolved.TIKTOK_REFRESH_TOKEN || resolved.TIKTOK_ACCESS_TOKEN) ? 'yes' : 'no'} | available keys=[${bundleKeys.join(', ')}]`,
+  );
+
+  return resolved;
 }
 
 /**
