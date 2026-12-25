@@ -5,7 +5,8 @@
     "title:962a05724a2028",
     "title:24a37a20497fe8",
     "title:b721b9d92453bc",
-    "title:90d9f5881e4b2f"
+    "title:90d9f5881e4b2f",
+    "title:70220a25cedccf"
   ],
   "jobs": [
     {
@@ -601,6 +602,53 @@
       "telegramMessageId": 287,
       "createdAt": "2026-12-25T11:03:55.817Z",
       "publishedAt": "2026-12-25T11:03:47.131Z"
+    },
+    {
+      "jobId": "jy3ah5ba850",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-create-a-crisp-60-second-nepali-business-t-jy3ah5ba850",
+      "title": "नेपाल व्यापार तथा प्रविधि अपडेट: हिमालयन बुलियनदेखि MAW वृद्धिसम्म #Shorts",
+      "topic": "HF Nepali News — Business & Economy: Top 3 BUSINESS & TECHNOLOGY Highlights (2026-12-25)",
+      "sourceKind": "api",
+      "sourceRef": "https://www.news24nepal.com/detail/14320",
+      "dedupeKey": "title:70220a25cedccf",
+      "status": "published",
+      "caption": "नेपालको व्यापार बजारमा आएका आजका तीन मुख्य कर्पोरेट अपडेटहरू थाहा पाउनुहोस्।\nहिमालयन बुलियनको खण्डनदेखि याडियाको डिलर्स मिट र MAW वृद्धिको मेगा एक्सचेन्ज कार्निभलसम्मका सम्पूर्ण खबरहरू।\nतपाईंलाई कुन चाहिँ कर्पोरेट अपडेट सबैभन्दा रोचक लाग्यो? कमेन्ट गर्नुहोस्!",
+      "hashtags": [
+        "#NepalBusiness",
+        "#HimalayanBullion",
+        "#YadeaNepal",
+        "#MAWVridhi",
+        "#ExchangeCarnival",
+        "#CorporateNews",
+        "#NepalNewsPulse",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1486493479785913",
+          "remoteUrl": "https://www.facebook.com/1491994937333895/videos/1486493479785913",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": true,
+          "status": "published",
+          "remoteId": "4_XiOHfbR_I",
+          "remoteUrl": "https://youtube.com/shorts/4_XiOHfbR_I",
+          "message": "Published to YouTube (https://youtube.com/shorts/4_XiOHfbR_I)"
+        }
+      ],
+      "telegramMessageId": 291,
+      "createdAt": "2026-12-25T18:01:10.611Z",
+      "publishedAt": "2026-12-25T18:01:03.847Z"
     }
   ]
 }

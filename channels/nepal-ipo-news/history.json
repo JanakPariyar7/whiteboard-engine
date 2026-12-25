@@ -5,7 +5,8 @@
     "url:cbc3c4c323627e",
     "url:6a08c9f8db6730",
     "url:dc718769eae839",
-    "url:1be8ac386e9ea3"
+    "url:1be8ac386e9ea3",
+    "url:f80e45b13c5766"
   ],
   "jobs": [
     {
@@ -279,6 +280,51 @@
       "telegramMessageId": 285,
       "createdAt": "2026-12-25T10:56:58.531Z",
       "publishedAt": "2026-12-25T10:56:53.679Z"
+    },
+    {
+      "jobId": "jy3aej55myj",
+      "channelId": "nepal-ipo-news",
+      "slug": "nepal-ipo-news-context-jy3aej55myj",
+      "title": "हिमालयन रिइन्स्योरेन्सको ७ करोडभन्दा बढी सेयरको लकइन अवधि खुल्यो! #Shorts",
+      "topic": "हिमालयन रिइन्स्योरेन्सको सेयर विक्रीका बाटो खुल्यो",
+      "sourceKind": "rss",
+      "sourceRef": "https://arthasansar.com/news/84894",
+      "dedupeKey": "url:f80e45b13c5766",
+      "status": "published",
+      "caption": "हिमालयन रिइन्स्योरेन्सको ७ करोड ६७ लाखभन्दा बढी कित्ता सेयरको लकइन अवधि शुक्रबारदेखि खुलेको छ। अब यो सेयर दोस्रो बजारमा स्वतन्त्र रूपमा खरिदबिक्री गर्न बाटो खुलेको छ।\n\nतपाईंको पोर्टफोलियोमा यो कम्पनीको सेयर छ कि छैन?",
+      "hashtags": [
+        "#HimalayanReinsurance",
+        "#LockInPeriod",
+        "#NEPSE",
+        "#ShareMarketNepal",
+        "#IPOUpdate",
+        "#NepaliShare",
+        "#StockMarketNepal",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "29713237458292806",
+          "remoteUrl": "https://www.facebook.com/1656693764183459/videos/29713237458292806",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Unauthorized"
+        }
+      ],
+      "telegramMessageId": 289,
+      "createdAt": "2026-12-25T17:53:24.259Z",
+      "publishedAt": "2026-12-25T17:53:17.583Z"
     }
   ]
 }
