@@ -3,7 +3,8 @@
   "seenKeys": [
     "nepal-ipo:515:nearing",
     "url:cbc3c4c323627e",
-    "url:6a08c9f8db6730"
+    "url:6a08c9f8db6730",
+    "url:dc718769eae839"
   ],
   "jobs": [
     {
@@ -186,6 +187,51 @@
       "telegramMessageId": 261,
       "createdAt": "2026-12-24T23:10:13.990Z",
       "publishedAt": "2026-12-24T23:10:03.812Z"
+    },
+    {
+      "jobId": "jy2f24a3vwv",
+      "channelId": "nepal-ipo-news",
+      "slug": "nepal-ipo-news-context-continue-reading-jy2f24a3vwv",
+      "title": "मंगलबार नेप्सेमा हरियाली! कति पुग्यो परिसूचक? #Shorts",
+      "topic": "मंगलबार ७.५२ अंकले बढ्यो नेप्से परिसूचक, बजार २५६८.७५ बिन्दुमा",
+      "sourceKind": "rss",
+      "sourceRef": "https://arthasarokar.com/2026/12/on-tuesday-the-nepse-index-rose-by-7-52-points-with-the-market-at-2568-75-points.html",
+      "dedupeKey": "url:dc718769eae839",
+      "status": "published",
+      "caption": "मंगलबार सेयर बजारमा फेरि हरियाली छाएको छ, जहाँ नेप्से परिसूचक २५६८.७५ बिन्दुमा पुगेको छ। ३ अर्ब ५३ करोड रुपैयाँभन्दा बढीको कारोबारले लगानीकर्तामा उत्साह जगाएको छ।\n\nआजको बजारको अवस्थालाई तपाईले कसरी लिनुभएको छ?",
+      "hashtags": [
+        "#Nepse",
+        "#ShareMarketNepal",
+        "#NepseUpdate",
+        "#StockMarketNepal",
+        "#IpoPulse",
+        "#NepaliShare",
+        "#FinancialNews",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "2008719727178592",
+          "remoteUrl": "https://www.facebook.com/1656693764183459/videos/2008719727178592",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Unauthorized"
+        }
+      ],
+      "telegramMessageId": 268,
+      "createdAt": "2026-12-25T03:17:05.263Z",
+      "publishedAt": "2026-12-25T03:16:57.314Z"
     }
   ]
 }

@@ -3,7 +3,8 @@
   "seenKeys": [
     "title:0f4da2d3d4a807",
     "title:962a05724a2028",
-    "title:24a37a20497fe8"
+    "title:24a37a20497fe8",
+    "title:b721b9d92453bc"
   ],
   "jobs": [
     {
@@ -506,6 +507,36 @@
       "telegramMessageId": 263,
       "createdAt": "2026-12-24T23:17:41.460Z",
       "publishedAt": "2026-12-25T00:40:41.437Z"
+    },
+    {
+      "jobId": "jy2f673ki75",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-create-an-engaging-60-second-nepali-top-3--jy2f673ki75",
+      "title": "नेपालका ३ ठूला समाचार: डेटा सेन्टरदेखि संसद अधिवेशनसम्म #Shorts",
+      "topic": "HF Nepali News — National & Politics: Top 3 NATIONAL & POLITICS Highlights (2026-12-25)",
+      "sourceKind": "api",
+      "sourceRef": "https://www.news24nepal.com/detail/14326",
+      "dedupeKey": "title:b721b9d92453bc",
+      "status": "pending_approval",
+      "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/nepal-news-pulse_jy2f673ki75.mp4",
+      "stagedAssetId": 938251891,
+      "caption": "नेपालका ३ प्रमुख राजनीतिक र विकासका ताजा अपडेटहरू अब ६० सेकेन्डमै!\nसंसदको विशेष अधिवेशन, मनाङको डेटा सेन्टर र रास्वपाभित्रको शक्ति संघर्षबारे जान्नुहोस्।\nतपाईलाई यीमध्ये कुन खबरले बढी चकित बनायो? कमेन्ट गर्नुहोस्!",
+      "hashtags": [
+        "#NepalNews",
+        "#NepaliNews",
+        "#ManangDataCenter",
+        "#RSP",
+        "#NepalPolitics",
+        "#Shorts",
+        "#NepalNewsPulse"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [],
+      "telegramMessageId": 270,
+      "createdAt": "2026-12-25T03:21:01.261Z"
     }
   ]
 }
