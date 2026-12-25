@@ -468,9 +468,7 @@
       "sourceKind": "api",
       "sourceRef": "https://www.news24nepal.com/detail/14318",
       "dedupeKey": "title:24a37a20497fe8",
-      "status": "pending_approval",
-      "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/nepal-news-pulse_jy26cqnctxo.mp4",
-      "stagedAssetId": 937279279,
+      "status": "published",
       "caption": "नेपालको बिजनेस र टेक संसारमा भइरहेका यी ३ ठूला अपडेटबारे जान्नुहोस्।\nयाडिया डिलर्स मिटदेखि एमएडब्लू कार्निभल र द होटल एक्स्पोसम्मका मुख्य समाचारहरू!\nतपाईलाई यीमध्ये कुन अपडेट सबैभन्दा रोचक लाग्यो?",
       "hashtags": [
         "#NepalBusiness",
@@ -487,9 +485,27 @@
         "facebook",
         "youtube"
       ],
-      "platformResults": [],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1738209620985740",
+          "remoteUrl": "https://www.facebook.com/1491994937333895/videos/1738209620985740",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": true,
+          "status": "published",
+          "remoteId": "8QPYh87ErWU",
+          "remoteUrl": "https://youtube.com/shorts/8QPYh87ErWU",
+          "message": "Published to YouTube (https://youtube.com/shorts/8QPYh87ErWU)"
+        }
+      ],
       "telegramMessageId": 263,
-      "createdAt": "2026-12-24T23:17:41.460Z"
+      "createdAt": "2026-12-24T23:17:41.460Z",
+      "publishedAt": "2026-12-25T00:40:41.437Z"
     }
   ]
 }
