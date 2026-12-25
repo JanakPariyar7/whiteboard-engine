@@ -6,7 +6,8 @@
     "url:6a08c9f8db6730",
     "url:dc718769eae839",
     "url:1be8ac386e9ea3",
-    "url:f80e45b13c5766"
+    "url:f80e45b13c5766",
+    "url:2b9f303d0c4b16"
   ],
   "jobs": [
     {
@@ -325,6 +326,51 @@
       "telegramMessageId": 289,
       "createdAt": "2026-12-25T17:53:24.259Z",
       "publishedAt": "2026-12-25T17:53:17.583Z"
+    },
+    {
+      "jobId": "jy3lku7x1el",
+      "channelId": "nepal-ipo-news",
+      "slug": "nepal-ipo-news-editorial-why-sebon-needs-to-speed-up-ipo--jy3lku7x1el",
+      "title": "आईपीओ स्वीकृतिमा किन भयो यति धेरै ढिलाइ? #Shorts",
+      "topic": "Editorial | Why Sebon needs to speed up IPO approvals - The Kathmandu Post",
+      "sourceKind": "rss",
+      "sourceRef": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOS0E1XzB0emJaQlV3clViTHFMSmlLdXJRTDdqOVNwYXJtYnREREhLclVNSGUxa2xsNngzSDJ0REh4aGZjX2tsNnEwY0xfV0x0aXpQdWFhV0NxX1Q1MmlVck9hUUpfc09GdDFqeXpVMndhWTBtX0VzNGtoV1A0dUxoaElPMnRLcWFUU1A4M3dFNkpYUQ?oc=5",
+      "dedupeKey": "url:2b9f303d0c4b16",
+      "status": "published",
+      "caption": "नेपाल धितोपत्र बोर्ड (Sebon) को ढिलासुस्तीले सेयर बजारमा अरबौं रुपैयाँ अलपत्र परेको छ। यसले कम्पनीहरूको वित्तीय योजना बिग्रनुका साथै लगानीकर्ताहरूलाई निराश बनाएको छ।\n\nतपाईंको विचारमा यो ढिलासुस्ती हटाउन अब कस्तो कदम चाल्नुपर्छ?",
+      "hashtags": [
+        "#IPO",
+        "#SEBON",
+        "#NEPSE",
+        "#ShareMarketNepal",
+        "#NepaleseEconomy",
+        "#IPOPulse",
+        "#StockMarketNepal",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1148970918204496",
+          "remoteUrl": "https://www.facebook.com/1656693764183459/videos/1148970918204496",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Unauthorized"
+        }
+      ],
+      "telegramMessageId": 293,
+      "createdAt": "2026-12-25T23:11:19.568Z",
+      "publishedAt": "2026-12-25T23:11:13.767Z"
     }
   ]
 }
