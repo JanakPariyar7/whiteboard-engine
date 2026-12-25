@@ -4,7 +4,7 @@
   "niche": "EK Patro: Nepali Calendar Hub — Organic App Growth, Pain-Point Fixes & Feature Demos",
   "description": "Automated Play Store app marketing channel for EK Patro: Nepali Calendar Hub (com.ekpatro.app) with animated phone mockups, 8 real screenshots, and a 30-video 5-pillar content queue.",
   "enabled": true,
-  "autonomyMode": "approval",
+  "autonomyMode": "autopilot",
   "telegramTopicId": 203,
   "secretAliases": [
     "ek-patro-app",
@@ -85,5 +85,5 @@
     "youtube"
   ],
   "createdAt": "2026-12-23T16:17:41.183Z",
-  "updatedAt": "2026-12-23T16:47:38.035Z"
+  "updatedAt": "2026-12-25T05:16:42.111Z"
 }
