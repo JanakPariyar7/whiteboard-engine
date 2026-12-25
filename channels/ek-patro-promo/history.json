@@ -53,9 +53,7 @@
       "sourceKind": "queue",
       "sourceRef": "queue.csv",
       "dedupeKey": "title:354e938b9110fa",
-      "status": "pending_approval",
-      "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/ek-patro-promo_jy1uy2qtyn3.mp4",
-      "stagedAssetId": 935947227,
+      "status": "published",
       "caption": "स्कुल र बैंकका छरिएका नोटिफिकेसनले वाक्क हुनुहुन्छ? अब यी सबै सूचनाहरूलाई 'EK Patro' मार्फत एकै ठाउँमा सजिलै व्यवस्थित गर्नुहोस्। आजै यो एप डाउनलोड गरी आफ्नो मोबाइलको स्क्रिन क्लिन राख्नुहोस्!\n\nतपाईंको फोनमा पनि यस्तै नोटिफिकेसनको भिडभाड हुन्छ कि हुन्न?",
       "hashtags": [
         "#EKPatro",
@@ -72,9 +70,25 @@
         "facebook",
         "youtube"
       ],
-      "platformResults": [],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1104777459241773",
+          "remoteUrl": "https://www.facebook.com/1337362452801630/videos/1104777459241773",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "skipped",
+          "message": "YouTube OAuth credentials not configured for this channel"
+        }
+      ],
       "telegramMessageId": 257,
-      "createdAt": "2026-12-24T17:54:21.954Z"
+      "createdAt": "2026-12-24T17:54:21.954Z",
+      "publishedAt": "2026-12-25T00:40:11.520Z"
     }
   ]
 }
