@@ -517,9 +517,7 @@
       "sourceKind": "api",
       "sourceRef": "https://www.news24nepal.com/detail/14326",
       "dedupeKey": "title:b721b9d92453bc",
-      "status": "pending_approval",
-      "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/nepal-news-pulse_jy2f673ki75.mp4",
-      "stagedAssetId": 938251891,
+      "status": "published",
       "caption": "नेपालका ३ प्रमुख राजनीतिक र विकासका ताजा अपडेटहरू अब ६० सेकेन्डमै!\nसंसदको विशेष अधिवेशन, मनाङको डेटा सेन्टर र रास्वपाभित्रको शक्ति संघर्षबारे जान्नुहोस्।\nतपाईलाई यीमध्ये कुन खबरले बढी चकित बनायो? कमेन्ट गर्नुहोस्!",
       "hashtags": [
         "#NepalNews",
@@ -534,9 +532,27 @@
         "facebook",
         "youtube"
       ],
-      "platformResults": [],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1128083670266859",
+          "remoteUrl": "https://www.facebook.com/1491994937333895/videos/1128083670266859",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": true,
+          "status": "published",
+          "remoteId": "zq6z36p57Vs",
+          "remoteUrl": "https://youtube.com/shorts/zq6z36p57Vs",
+          "message": "Published to YouTube (https://youtube.com/shorts/zq6z36p57Vs)"
+        }
+      ],
       "telegramMessageId": 270,
-      "createdAt": "2026-12-25T03:21:01.261Z"
+      "createdAt": "2026-12-25T03:21:01.261Z",
+      "publishedAt": "2026-12-25T05:14:15.188Z"
     }
   ]
 }
