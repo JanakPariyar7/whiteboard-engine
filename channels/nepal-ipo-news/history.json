@@ -4,7 +4,8 @@
     "nepal-ipo:515:nearing",
     "url:cbc3c4c323627e",
     "url:6a08c9f8db6730",
-    "url:dc718769eae839"
+    "url:dc718769eae839",
+    "url:1be8ac386e9ea3"
   ],
   "jobs": [
     {
@@ -232,6 +233,52 @@
       "telegramMessageId": 268,
       "createdAt": "2026-12-25T03:17:05.263Z",
       "publishedAt": "2026-12-25T03:16:57.314Z"
+    },
+    {
+      "jobId": "jy2vh55vhx4",
+      "channelId": "nepal-ipo-news",
+      "slug": "nepal-ipo-news-context-continue-reading-jy2vh55vhx4",
+      "title": "सोमबार नेप्सेमा गिरावट! आज बजारको अवस्था कस्तो रह्यो? #Shorts",
+      "topic": "सोमबार १०.१४ अंकले घट्यो नेप्से परिसूचक, बजार २५६१.२३ बिन्दुमा",
+      "sourceKind": "rss",
+      "sourceRef": "https://arthasarokar.com/2026/12/on-monday-the-nepse-index-dropped-by-10-14-points-with-the-market-at-2561-23-points.html",
+      "dedupeKey": "url:1be8ac386e9ea3",
+      "status": "published",
+      "caption": "साताको पहिलो दिन सोमबार नेप्से परिसूचक १०.१४ अंकले घटेर २५६१.२३ बिन्दुमा सीमित भएको छ। आज ३ अर्ब १४ करोडभन्दा बढीको सेयर कारोबार भयो।\n\nआज तपाईंको पोर्टफोलियोमा कस्तो असर पर्यੋ?",
+      "hashtags": [
+        "#NEPSE",
+        "#ShareMarketNepal",
+        "#NepseUpdate",
+        "#StockMarketNepal",
+        "#IPO",
+        "#NepaliShare",
+        "#FinanceNepal",
+        "#ShareBazar",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1945882663242650",
+          "remoteUrl": "https://www.facebook.com/1656693764183459/videos/1945882663242650",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Unauthorized"
+        }
+      ],
+      "telegramMessageId": 285,
+      "createdAt": "2026-12-25T10:56:58.531Z",
+      "publishedAt": "2026-12-25T10:56:53.679Z"
     }
   ]
 }

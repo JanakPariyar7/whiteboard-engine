@@ -2,7 +2,8 @@
   "channelId": "ek-patro-promo",
   "seenKeys": [
     "play-whatsnew:cefeb96d50228a",
-    "title:354e938b9110fa"
+    "title:354e938b9110fa",
+    "title:acc2807ef75fb8"
   ],
   "jobs": [
     {
@@ -89,6 +90,52 @@
       "telegramMessageId": 257,
       "createdAt": "2026-12-24T17:54:21.954Z",
       "publishedAt": "2026-12-25T00:40:11.520Z"
+    },
+    {
+      "jobId": "jy2vbpwu2wb",
+      "channelId": "ek-patro-promo",
+      "slug": "ek-patro-promo-before-after-creative-direction-show-a-spl-jy2vbpwu2wb",
+      "title": "पहिले र अहिले: मेरो व्यस्त दैनिकी #Shorts",
+      "topic": "[before-after] पहिले र अहिले: मेरो व्यस्त दैनिकी",
+      "sourceKind": "queue",
+      "sourceRef": "queue.csv",
+      "dedupeKey": "title:acc2807ef75fb8",
+      "status": "published",
+      "caption": "कागजको अस्तव्यस्त तालिकाबाट डिजिटल ईके पात्रोसम्मको यो सहज यात्राले मेरो जीवन कसरी सजिलो बनायो? अब नेपाली पात्रो २०८३ का सबै चाडपर्व र अफिसका कामहरू मोबाइलमै सुरक्षित छन्!\n\nतपाईं आफ्नो दैनिक तालिका कसरी व्यवस्थित गर्नुहुन्छ?",
+      "hashtags": [
+        "#EKPatro",
+        "#NepaliCalendar",
+        "#NepaliPatro2083",
+        "#DigitalNepal",
+        "#Productivity",
+        "#TimeManagement",
+        "#FreeApp",
+        "#Nepal",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1626102649573684",
+          "remoteUrl": "https://www.facebook.com/1337362452801630/videos/1626102649573684",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "skipped",
+          "message": "YouTube OAuth credentials not configured for this channel"
+        }
+      ],
+      "telegramMessageId": 283,
+      "createdAt": "2026-12-25T10:53:29.825Z",
+      "publishedAt": "2026-12-25T10:53:23.228Z"
     }
   ]
 }
