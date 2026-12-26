@@ -7,7 +7,8 @@
     "title:b721b9d92453bc",
     "title:90d9f5881e4b2f",
     "title:70220a25cedccf",
-    "title:a74e174c7867c1"
+    "title:a74e174c7867c1",
+    "title:d40eebbcf0e7e3"
   ],
   "jobs": [
     {
@@ -697,6 +698,53 @@
       "telegramMessageId": 297,
       "createdAt": "2026-12-26T03:22:45.762Z",
       "publishedAt": "2026-12-26T03:22:39.207Z"
+    },
+    {
+      "jobId": "jy49x9r8sza",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-create-an-engaging-60-second-nepali-top-3--jy49x9r8sza",
+      "title": "नेपाल न्युज पल्स: आजका ३ ठूला समाचार #Shorts",
+      "topic": "HF Nepali News — National & Politics: Top 3 NATIONAL & POLITICS Highlights (2026-12-26)",
+      "sourceKind": "api",
+      "sourceRef": "https://www.news24nepal.com/detail/14341",
+      "dedupeKey": "title:d40eebbcf0e7e3",
+      "status": "published",
+      "caption": "नेपाली कांग्रेसको फुटको सम्भावना, ७६ हजार सहकारी पीडितको जोखिममा रहेको ४५ अर्ब बचत र एमालेभित्र चुलिँदो शक्ति संघर्षको ६० सेकेन्डको विशेष रिपोर्ट।\n\nआजको राजनीतिक अपडेटबारे तपाईको विचार के छ?",
+      "hashtags": [
+        "#NepalNewsPulse",
+        "#NepaliCongress",
+        "#CooperativeVictims",
+        "#CPN_UML",
+        "#NepalPolitics",
+        "#NewsIn60Seconds",
+        "#NepaliNews",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "966364069775804",
+          "remoteUrl": "https://www.facebook.com/reel/966364069775804",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": true,
+          "status": "published",
+          "remoteId": "c-O75B9svDA",
+          "remoteUrl": "https://youtube.com/shorts/c-O75B9svDA",
+          "message": "Published to YouTube (https://youtube.com/shorts/c-O75B9svDA)"
+        }
+      ],
+      "telegramMessageId": 303,
+      "createdAt": "2026-12-26T10:33:41.866Z",
+      "publishedAt": "2026-12-26T10:33:33.934Z"
     }
   ]
 }

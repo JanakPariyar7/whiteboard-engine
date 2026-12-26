@@ -8,7 +8,8 @@
     "url:1be8ac386e9ea3",
     "url:f80e45b13c5766",
     "url:2b9f303d0c4b16",
-    "url:b26f847c8edb01"
+    "url:b26f847c8edb01",
+    "url:efb4aa9d0aff6e"
   ],
   "jobs": [
     {
@@ -418,6 +419,51 @@
       "telegramMessageId": 295,
       "createdAt": "2026-12-26T03:13:05.790Z",
       "publishedAt": "2026-12-26T03:12:59.639Z"
+    },
+    {
+      "jobId": "jy49t9luovd",
+      "channelId": "nepal-ipo-news",
+      "slug": "nepal-ipo-news-nepse-to-distribute-75-percent-cash-divide-jy49t9luovd",
+      "title": "नेप्सेको ७५ प्रतिशत लाभांश र सरकारको हिस्सा! #Shorts",
+      "topic": "NEPSE to distribute 75 percent cash dividend, govt to get Rs 439.95 million - myRepublica",
+      "sourceKind": "rss",
+      "sourceRef": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQc0puT3U4Z3J1NExjUnd1ZFNuRWJ2QnVzbzN0VFV3VUtXcHh5R0NqcXNQTnZFY2o0VU96S0UyeGozVHVZaDBfSllwNEVSX0U5U2kzc1k1RXlXZUE0TTZhX1EwdEI0NGp1aENKRlFjNXVVQTh6YzJSTzMyOTFWZFd6SmIwZEhNbFN1VFV2Yjc1SE1RRnVWOWVIbTh4c0gwTGZQTUR0Smo4dDlmd0lHUlZLdWVFNC1TdjRFZWNoQmlBOC0yMHJMZnlBTVVla2c?oc=5",
+      "dedupeKey": "url:efb4aa9d0aff6e",
+      "status": "published",
+      "caption": "नेपाल स्टक एक्सचेन्ज (NEPSE) ले आफ्ना सेयरधनीहरूलाई ७५ प्रतिशत नगद लाभांश वितरण गर्ने घोषणा गरेको छ। यसबाट मात्रै सरकारको भागमा ४३ करोडभन्दा बढी रुपैयाँ पर्नेछ!\nतपाईंको विचारमा यो लाभांशले सेयर बजारमा कस्तो प्रभाव पार्ला?",
+      "hashtags": [
+        "#NEPSE",
+        "#ShareMarketNepal",
+        "#IPOPulse",
+        "#NepaliStockMarket",
+        "#StockUpdate",
+        "#NepalGovernment",
+        "#FinancialNews",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1178869244510667",
+          "remoteUrl": "https://www.facebook.com/reel/1178869244510667",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Unauthorized"
+        }
+      ],
+      "telegramMessageId": 301,
+      "createdAt": "2026-12-26T10:25:43.073Z",
+      "publishedAt": "2026-12-26T10:25:37.444Z"
     }
   ]
 }

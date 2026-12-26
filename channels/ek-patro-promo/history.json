@@ -3,7 +3,8 @@
   "seenKeys": [
     "play-whatsnew:cefeb96d50228a",
     "title:354e938b9110fa",
-    "title:acc2807ef75fb8"
+    "title:acc2807ef75fb8",
+    "title:fac46e957323fa"
   ],
   "jobs": [
     {
@@ -136,6 +137,52 @@
       "telegramMessageId": 283,
       "createdAt": "2026-12-25T10:53:29.825Z",
       "publishedAt": "2026-12-25T10:53:23.228Z"
+    },
+    {
+      "jobId": "jy49mzy327f",
+      "channelId": "ek-patro-promo",
+      "slug": "ek-patro-promo-feature-spotlight-bs-ad-creative-direction-jy49mzy327f",
+      "title": "मिति कन्भर्ट गर्न अब सजिलो - EK Patro #Shorts",
+      "topic": "[feature-spotlight] BS र AD मिति कन्भर्ट गर्न अब सजिलो",
+      "sourceKind": "queue",
+      "sourceRef": "queue.csv",
+      "dedupeKey": "title:fac46e957323fa",
+      "status": "published",
+      "caption": "सरकारी कागजात होस् वा विद्यालयको काम, अब मिति परिवर्तन गर्न झन्झट मान्नु पर्दैन।\nEK Patro को मिति कन्भर्टर प्रयोग गरी एकै ट्यापमा सही मिति पत्ता लगाउनुहोस्।\nतपाईँ पनि मितի कन्भर्ट गर्न कुन तरिका अपनाउनुहुन्छ?",
+      "hashtags": [
+        "#EKPatro",
+        "#NepaliCalendar",
+        "#DateConverter",
+        "#NepaliPatro2083",
+        "#SmartApp",
+        "#NepalTech",
+        "#ProductivityApps",
+        "#NepaliApp",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1195142573056369",
+          "remoteUrl": "https://www.facebook.com/reel/1195142573056369",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "skipped",
+          "message": "YouTube OAuth credentials not configured for this channel"
+        }
+      ],
+      "telegramMessageId": 299,
+      "createdAt": "2026-12-26T10:22:36.255Z",
+      "publishedAt": "2026-12-26T10:22:28.411Z"
     }
   ]
 }
