@@ -6,7 +6,8 @@
     "title:24a37a20497fe8",
     "title:b721b9d92453bc",
     "title:90d9f5881e4b2f",
-    "title:70220a25cedccf"
+    "title:70220a25cedccf",
+    "title:a74e174c7867c1"
   ],
   "jobs": [
     {
@@ -649,6 +650,53 @@
       "telegramMessageId": 291,
       "createdAt": "2026-12-25T18:01:10.611Z",
       "publishedAt": "2026-12-25T18:01:03.847Z"
+    },
+    {
+      "jobId": "jy3ugwzlamx",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-create-an-engaging-60-second-nepali-top-3--jy3ugwzlamx",
+      "title": "नेपालका ३ प्रमुख राष्ट्रिय समाचार | ६० सेकेन्डमा #Shorts",
+      "topic": "HF Nepali News — National & Politics: Top 3 NATIONAL & POLITICS Highlights (2026-12-26)",
+      "sourceKind": "api",
+      "sourceRef": "https://www.news24nepal.com/detail/14340",
+      "dedupeKey": "title:a74e174c7867c1",
+      "status": "published",
+      "caption": "सहकारी घोटाला, एमालेभित्रको शक्ति संघर्ष र पूर्वप्रधानन्यायाधीशविरुद्धको फौजदारी मुद्दाको ६० सेकेन्डको सारांश।\nतपाईलाई यीमध्ये कुन घटनाले सबैभन्दा बढी चकित बनायो? कमेन्ट गर्नुहोस्।",
+      "hashtags": [
+        "#NepalNews",
+        "#NepaliNews",
+        "#NepalNewsPulse",
+        "#CooperativeScam",
+        "#CPN1",
+        "#SupremeCourtNepal",
+        "#NewsUpdate",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "3760710214105443",
+          "remoteUrl": "https://www.facebook.com/1491994937333895/videos/3760710214105443",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": true,
+          "status": "published",
+          "remoteId": "LVudagO50Ys",
+          "remoteUrl": "https://youtube.com/shorts/LVudagO50Ys",
+          "message": "Published to YouTube (https://youtube.com/shorts/LVudagO50Ys)"
+        }
+      ],
+      "telegramMessageId": 297,
+      "createdAt": "2026-12-26T03:22:45.762Z",
+      "publishedAt": "2026-12-26T03:22:39.207Z"
     }
   ]
 }

@@ -7,7 +7,8 @@
     "url:dc718769eae839",
     "url:1be8ac386e9ea3",
     "url:f80e45b13c5766",
-    "url:2b9f303d0c4b16"
+    "url:2b9f303d0c4b16",
+    "url:b26f847c8edb01"
   ],
   "jobs": [
     {
@@ -371,6 +372,52 @@
       "telegramMessageId": 293,
       "createdAt": "2026-12-25T23:11:19.568Z",
       "publishedAt": "2026-12-25T23:11:13.767Z"
+    },
+    {
+      "jobId": "jy3ub6jz878",
+      "channelId": "nepal-ipo-news",
+      "slug": "nepal-ipo-news-nepse-hits-lowest-level-since-september-as-jy3ub6jz878",
+      "title": "नेप्सेमा भारी गिरावट: सेप्टेम्बरयताकै तल्लो बिन्दुमा बजार #Shorts",
+      "topic": "NEPSE hits lowest level since September as all sectoral indices decline - The Farsight Nepal",
+      "sourceKind": "rss",
+      "sourceRef": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOdEkzUHNwcjdQLXJyWjRkWjEzaWZlM21fZWpNWWJNd0ZGOVRpWm9rV29vN2pEbXVwYUNFMk1ncDlBNFVmaWFYZExGUC0yc3c2WFMwRGlOWmRnbEV2VUZ1aDN4QVhVbl9NU182SDZkbEhxTExST1hRc1Y2RGNPcjlGajZoc2htOHBmQUlIWF9fN0llUDhaSUFyZjV3MExucmp1MUwzQWVR?oc=5",
+      "dedupeKey": "url:b26f847c8edb01",
+      "status": "published",
+      "caption": "नेप्से परिसूचक सेप्टेम्बर यताकै सबैभन्दा तल्लो बिन्दुमा झर्दा बजारका सबै उपसूचकहरूमा व्यापक गिरावट आएको छ। लगानीकर्ताको मनोबल कमजोर हुँदा कारोबार रकम पनि सुक्दै गएको छ।\n\nआजको बजारको यो अवस्थालाई तपाईंले कसरी लिनुभएको छ?",
+      "hashtags": [
+        "#Nepse",
+        "#ShareMarketNepal",
+        "#StockMarketNepal",
+        "#NepseUpdate",
+        "#IpoPulse",
+        "#NepaliShare",
+        "#FinanceNepal",
+        "#ShareBazar",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1739415181084407",
+          "remoteUrl": "https://www.facebook.com/1656693764183459/videos/1739415181084407",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Unauthorized"
+        }
+      ],
+      "telegramMessageId": 295,
+      "createdAt": "2026-12-26T03:13:05.790Z",
+      "publishedAt": "2026-12-26T03:12:59.639Z"
     }
   ]
 }
