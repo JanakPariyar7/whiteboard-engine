@@ -347,6 +347,7 @@ export async function runAutonomousChannel(options: {
       hashtags,
       videoPath: finalVideoPath,
       publicVideoUrl: staged?.publicUrl,
+      videoFormat: channel.video.videoFormat,
       platforms: channel.platforms,
       secrets,
     });
@@ -463,6 +464,7 @@ export async function approvePendingChannelJob(
       hashtags: job.hashtags,
       videoPath,
       publicVideoUrl: job.stagedVideoUrl,
+      videoFormat: channel.video.videoFormat,
       platforms: targets,
       secrets,
     });

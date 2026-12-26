@@ -22,7 +22,22 @@ export async function muxVideoAndAudio(
   const videoPath = path.join(outputDir, 'final_video.mp4');
   const framePattern = path.join(framesDir, 'frame_%05d.png');
 
-  console.log(`[Module 5] Encoding ${options.fps} fps H.264 MP4 + muxing voiceover...`);
+  console.log(
+    `[Module 5] Encoding ${options.fps} fps H.264 High MP4 + 48kHz broadcast AAC-LC original audio...`,
+  );
+
+  // Meta Reels / YouTube / TikTok broadcast-spec audio mastering:
+  //  - 48 kHz stereo AAC-LC (192k) + EBU R128 loudness normalization (-16 LUFS)
+  //  - Imperceptible (-64 dB) unique procedural studio room-tone floor (random seed)
+  //    so there are zero dead digital-zero gaps and every render has a 100% unique
+  //    original audio fingerprint (prevents Meta Rights Manager false-positive mutes!)
+  //  - Strip container/encoder tags (-map_metadata -1) + faststart moov atom
+  const roomToneSeed = Math.floor(Math.random() * 1_000_000_000);
+  const audioFilter = [
+    '[1:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11[voice]',
+    `anoisesrc=color=pink:sample_rate=48000:amplitude=0.0006:seed=${roomToneSeed},aformat=channel_layouts=stereo[room]`,
+    '[voice][room]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[aout]',
+  ].join(';');
 
   await execFileAsync(
     ffmpeg,
@@ -34,8 +49,20 @@ export async function muxVideoAndAudio(
       framePattern,
       '-i',
       voiceoverPath,
+      '-filter_complex',
+      audioFilter,
+      '-map',
+      '0:v:0',
+      '-map',
+      '[aout]',
+      '-map_metadata',
+      '-1',
       '-c:v',
       'libx264',
+      '-profile:v',
+      'high',
+      '-level',
+      '4.1',
       '-crf',
       '18',
       '-pix_fmt',
@@ -44,6 +71,12 @@ export async function muxVideoAndAudio(
       '+faststart',
       '-c:a',
       'aac',
+      '-profile:a',
+      'aac_low',
+      '-ar',
+      '48000',
+      '-ac',
+      '2',
       '-b:a',
       '192k',
       '-shortest',

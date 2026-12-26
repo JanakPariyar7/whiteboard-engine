@@ -221,6 +221,101 @@ export async function publishToYouTubeDirect(
 
 // ── 2. Meta Direct (Facebook Page Direct Binary + Instagram Reels) ──
 
+/**
+ * Publishes a vertical (9:16) Facebook Page Reel using Meta's official 3-step Reels Publishing API
+ * (`/{pageId}/video_reels` -> `rupload.facebook.com` binary -> `upload_phase=finish`),
+ * preserving 100% original embedded voiceover audio cleanly without legacy `/videos` auto-conversion glitches!
+ */
+async function publishToFacebookReelsDirect(
+  post: ScheduledPost,
+  videoPath: string,
+  pageId: string,
+  token: string,
+): Promise<PlatformPublishResult> {
+  const videoBytes = readFileSync(videoPath);
+  const description = combineCaptionAndTags(post.caption || post.description, post.hashtags).slice(0, 2200);
+
+  // Step 1: Start Reels upload session
+  const startRes = await fetch(
+    `https://graph.facebook.com/v21.0/${encodeURIComponent(pageId)}/video_reels`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        upload_phase: 'start',
+        access_token: token,
+      }).toString(),
+    },
+  );
+  const startData = (await startRes.json().catch(() => ({}))) as {
+    video_id?: string;
+    upload_url?: string;
+    error?: { message?: string };
+  };
+  if (!startRes.ok || !startData.video_id || !startData.upload_url) {
+    throw new Error(
+      `Facebook Reels start failed (${startRes.status}): ${startData.error?.message || 'unknown error'}`,
+    );
+  }
+
+  // Step 2: Upload raw MP4 binary directly to rupload.facebook.com
+  const uploadRes = await fetch(startData.upload_url, {
+    method: 'POST',
+    headers: {
+      Authorization: `OAuth ${token}`,
+      offset: '0',
+      file_size: String(videoBytes.byteLength),
+      'Content-Type': 'application/octet-stream',
+    },
+    body: videoBytes,
+  });
+  const uploadData = (await uploadRes.json().catch(() => ({}))) as {
+    success?: boolean;
+    error?: { message?: string };
+  };
+  if (!uploadRes.ok || uploadData.success === false) {
+    throw new Error(
+      `Facebook Reels binary upload failed (${uploadRes.status}): ${uploadData.error?.message || uploadRes.statusText}`,
+    );
+  }
+
+  // Step 3: Publish Reel with original audio
+  const finishRes = await fetch(
+    `https://graph.facebook.com/v21.0/${encodeURIComponent(pageId)}/video_reels`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        upload_phase: 'finish',
+        video_id: startData.video_id,
+        video_state: 'PUBLISHED',
+        description,
+        title: post.title.slice(0, 200),
+        access_token: token,
+      }).toString(),
+    },
+  );
+  const finishData = (await finishRes.json().catch(() => ({}))) as {
+    success?: boolean;
+    post_id?: string;
+    error?: { message?: string };
+  };
+  if (!finishRes.ok || finishData.success === false) {
+    throw new Error(
+      `Facebook Reels finish failed (${finishRes.status}): ${finishData.error?.message || finishRes.statusText}`,
+    );
+  }
+
+  return {
+    ok: true,
+    via: 'facebook-reels-direct',
+    status: 'published',
+    remoteId: startData.video_id,
+    postUrl: `https://www.facebook.com/reel/${startData.video_id}`,
+    timestamp: new Date().toISOString(),
+  };
+}
+
 export async function publishToFacebookDirect(
   post: ScheduledPost,
   videoPath: string,
@@ -231,6 +326,22 @@ export async function publishToFacebookDirect(
     throw new Error('Set META_ACCESS_TOKEN and META_FB_PAGE_ID to publish directly to Facebook');
   }
 
+  // Facebook native cloud scheduling requires timestamp >= 10 minutes in the future
+  const schedMs = post.scheduledAtIso ? Date.parse(post.scheduledAtIso) : 0;
+  const isRemoteScheduled =
+    post.scheduleMode === 'scheduled' && schedMs > Date.now() + 10 * 60_000;
+
+  // Use official Facebook Page Reels API for vertical 9:16 Reels (instant publish)
+  if (!isRemoteScheduled && post.videoFormat === '9:16') {
+    try {
+      return await publishToFacebookReelsDirect(post, videoPath, pageId, token);
+    } catch (reelErr) {
+      console.warn(
+        `[Facebook] Official /video_reels API failed (${reelErr instanceof Error ? reelErr.message : String(reelErr)}); falling back to /videos...`,
+      );
+    }
+  }
+
   const videoBytes = readFileSync(videoPath);
   const form = new FormData();
   form.append('access_token', token);
@@ -238,10 +349,6 @@ export async function publishToFacebookDirect(
   form.append('description', combineCaptionAndTags(post.caption || post.description, post.hashtags));
   form.append('source', new Blob([videoBytes], { type: 'video/mp4' }), path.basename(videoPath));
 
-  // Facebook native cloud scheduling requires timestamp >= 10 minutes in the future
-  const schedMs = post.scheduledAtIso ? Date.parse(post.scheduledAtIso) : 0;
-  const isRemoteScheduled =
-    post.scheduleMode === 'scheduled' && schedMs > Date.now() + 10 * 60_000;
   if (isRemoteScheduled) {
     form.append('published', 'false');
     form.append('scheduled_publish_time', String(Math.floor(schedMs / 1000)));
@@ -886,6 +993,7 @@ export async function publishChannelVideoToTargets(params: {
   hashtags: string[];
   videoPath: string;
   publicVideoUrl?: string;
+  videoFormat?: ScheduledPost['videoFormat'];
   platforms: ChannelPlatform[];
   secrets: ChannelSecrets;
 }): Promise<
@@ -903,7 +1011,7 @@ export async function publishChannelVideoToTargets(params: {
     id: `${params.channelId}_${Date.now()}`,
     slug: params.slug,
     projectTitle: params.title,
-    videoFormat: '9:16',
+    videoFormat: params.videoFormat || '9:16',
     language: 'en',
     platforms: ['facebook'],
     title: params.title,
