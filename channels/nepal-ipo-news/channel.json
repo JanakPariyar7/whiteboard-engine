@@ -154,8 +154,9 @@
   },
   "platforms": [
     "facebook",
-    "youtube"
+    "youtube",
+    "tiktok_draft"
   ],
   "createdAt": "2026-12-23T11:30:00.000Z",
-  "updatedAt": "2026-12-23T16:21:47.513Z"
+  "updatedAt": "2026-12-26T18:23:28.059Z"
 }
