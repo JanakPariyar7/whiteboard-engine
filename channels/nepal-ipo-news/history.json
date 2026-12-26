@@ -10,7 +10,8 @@
     "url:2b9f303d0c4b16",
     "url:b26f847c8edb01",
     "url:efb4aa9d0aff6e",
-    "url:535d4765b067f8"
+    "url:535d4765b067f8",
+    "url:425a1156fec7d3"
   ],
   "jobs": [
     {
@@ -511,6 +512,59 @@
       "telegramMessageId": 305,
       "createdAt": "2026-12-26T16:38:24.682Z",
       "publishedAt": "2026-12-26T16:38:17.047Z"
+    },
+    {
+      "jobId": "jy4wjwkfmwx",
+      "channelId": "nepal-ipo-news",
+      "slug": "nepal-ipo-news-nepse-gains-7-52-points-as-turnover-reache-jy4wjwkfmwx",
+      "title": "NEPSE मा उत्साहजनक वृद्धि: बजारमा हरियाली र बढ्यो कारोबार! #Shorts",
+      "topic": "NEPSE gains 7.52 points as turnover reaches Rs 3.53 billion - Khabarhub",
+      "sourceKind": "rss",
+      "sourceRef": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBoNlNubkh4UVFxNDZMVmJBbFJ4aVE4dzZXU0JlVWZ6ZXM3aE1OeWx6d3hQdGpNY3BRQm1qXzNTWS0xWmNxLU1WY1hkb2g5SzFUbFVEbldXWjk?oc=5",
+      "dedupeKey": "url:425a1156fec7d3",
+      "status": "published",
+      "caption": "नेपाल स्टक एक्सचेन्जमा ७.५२ अंकको वृद्धि हुँदा ३ अर्ब ५३ करोडभन्दा बढीको कारोबार भएको छ।\nलगानीकर्ताहरूमा बजारप्रतिको विश्वास पुनः फर्किँदै गरेको यो सकारात्मक संकेत हो।\nतपाईंको आजको सेयर कारोबार कस्तो रह्यो? कमेन्टमा बताउनुहोस्!",
+      "hashtags": [
+        "#NEPSE",
+        "#ShareMarketNepal",
+        "#StockMarketNepal",
+        "#IPO",
+        "#NepaliShare",
+        "#FinanceNepal",
+        "#BusinessNews",
+        "#Investment",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube",
+        "tiktok_draft"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1978905760097580",
+          "remoteUrl": "https://www.facebook.com/reel/1978905760097580",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Unauthorized"
+        },
+        {
+          "platform": "tiktok_draft",
+          "ok": false,
+          "status": "skipped",
+          "message": "TIKTOK_REFRESH_TOKEN / TIKTOK_ACCESS_TOKEN not configured for this channel"
+        }
+      ],
+      "telegramMessageId": 311,
+      "createdAt": "2026-12-26T21:07:24.145Z",
+      "publishedAt": "2026-12-26T21:07:17.121Z"
     }
   ]
 }

@@ -8,7 +8,8 @@
     "title:90d9f5881e4b2f",
     "title:70220a25cedccf",
     "title:a74e174c7867c1",
-    "title:d40eebbcf0e7e3"
+    "title:d40eebbcf0e7e3",
+    "title:416091afbae0e5"
   ],
   "jobs": [
     {
@@ -745,6 +746,54 @@
       "telegramMessageId": 303,
       "createdAt": "2026-12-26T10:33:41.866Z",
       "publishedAt": "2026-12-26T10:33:33.934Z"
+    },
+    {
+      "jobId": "jy4wuhdgtpw",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-create-a-crisp-60-second-nepali-business-t-jy4wuhdgtpw",
+      "title": "नेपाल बिजनेस र टेक अपडेट: हिमालयन बुलियन, याडिया र एमएडब्लू वृद्धि #Shorts",
+      "topic": "HF Nepali News — Business & Economy: Top 3 BUSINESS & TECHNOLOGY Highlights (2026-12-26)",
+      "sourceKind": "api",
+      "sourceRef": "https://www.news24nepal.com/detail/14320",
+      "dedupeKey": "title:416091afbae0e5",
+      "status": "published",
+      "caption": "आजका ३ प्रमुख बिजनेस र टेक अपडेटहरू: हिमालयन बुलियनको खण्डन, याडिया नेपालको डिलर्स मिट र एमएडब्लू वृद्धिको मेगा एक्सचेन्ज कार्निभल!\nतपाईं कुन चाहिँ अपडेटको बारेमा बढी जान्न चाहनुहुन्छ?\nकमेन्टमा लेख्नुहोस्!",
+      "hashtags": [
+        "#NepalBusiness",
+        "#TechUpdate",
+        "#HimalayanBullion",
+        "#YadeaNepal",
+        "#MAWVriddhi",
+        "#ElectricVehicles",
+        "#BusinessNews",
+        "#NepalNewsPulse",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1074254965761619",
+          "remoteUrl": "https://www.facebook.com/reel/1074254965761619",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": true,
+          "status": "published",
+          "remoteId": "DlE1OrolZGY",
+          "remoteUrl": "https://youtube.com/shorts/DlE1OrolZGY",
+          "message": "Published to YouTube (https://youtube.com/shorts/DlE1OrolZGY)"
+        }
+      ],
+      "telegramMessageId": 313,
+      "createdAt": "2026-12-26T21:19:24.315Z",
+      "publishedAt": "2026-12-26T21:19:16.926Z"
     }
   ]
 }
