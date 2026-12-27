@@ -12,7 +12,8 @@
     "url:efb4aa9d0aff6e",
     "url:535d4765b067f8",
     "url:425a1156fec7d3",
-    "url:e58842a43067cd"
+    "url:e58842a43067cd",
+    "url:dae162ba727339"
   ],
   "jobs": [
     {
@@ -619,6 +620,58 @@
       "telegramMessageId": 324,
       "createdAt": "2026-12-27T15:34:03.645Z",
       "publishedAt": "2026-12-27T15:33:59.099Z"
+    },
+    {
+      "jobId": "jy6bkduj56t",
+      "channelId": "nepal-ipo-news",
+      "slug": "nepal-ipo-news-investors-gain-rs-36-billion-as-nepse-impr-jy6bkduj56t",
+      "title": "नेप्सेमा सामान्य वृद्धि तर ३६ अर्ब फाइदा #Shorts",
+      "topic": "Investors gain Rs 36 billion as NEPSE improves slightly by 2.20 points - myRepublica",
+      "sourceKind": "rss",
+      "sourceRef": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNNWJJMUc2SWZvMHljU2ZIdjBEck1VaGdra1FRRWMxZFhwRklsV2hUbFJTQ3BKMTAxNnUxSVdseDRpYktQc0lvc2dYN21LWGVTci1BS01jekZ6LTRwdTVaVm96Y2tSem1hV3EzYkFrOXBYRHI4WXFialJYRzNfcmp5MEE4R055Y0MzZGFhM1FCaHlia3lDNEYxUEJrMUZic2ZDQXhRa1pocFNUc0FQWmMxTS1iaHJuNGpfY0xrdjctVmNjdw?oc=5",
+      "dedupeKey": "url:dae162ba727339",
+      "status": "published",
+      "caption": "बजार जम्मा २.२० अंकले मात्र बढ्दा लगानीकर्ताले कसरी ३६ अर्ब रुपैयाँ कमाए? जान्नुहोस् नेप्सेको यो रोचक गणितीय रहस्य।\n\nतपाईंको विचारमा आगामी दिनमा बजारको गति कस्तो रहला?",
+      "hashtags": [
+        "#NEPSE",
+        "#ShareMarketNepal",
+        "#StockMarketNepal",
+        "#NepalShare",
+        "#IPO",
+        "#FinanceNepal",
+        "#Investing",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube",
+        "tiktok_draft"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1177138538456831",
+          "remoteUrl": "https://www.facebook.com/reel/1177138538456831",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Unauthorized"
+        },
+        {
+          "platform": "tiktok_draft",
+          "ok": false,
+          "status": "skipped",
+          "message": "TIKTOK_REFRESH_TOKEN / TIKTOK_ACCESS_TOKEN not configured for this channel"
+        }
+      ],
+      "telegramMessageId": 328,
+      "createdAt": "2026-12-27T20:52:49.182Z",
+      "publishedAt": "2026-12-27T20:52:41.889Z"
     }
   ]
 }

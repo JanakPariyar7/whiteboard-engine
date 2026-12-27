@@ -11,7 +11,8 @@
     "title:d40eebbcf0e7e3",
     "title:416091afbae0e5",
     "title:f9e4a7020fdda8",
-    "title:111702e17e4c2d"
+    "title:111702e17e4c2d",
+    "title:7e0ec3b302915d"
   ],
   "jobs": [
     {
@@ -891,6 +892,53 @@
       "telegramMessageId": 326,
       "createdAt": "2026-12-27T15:42:12.115Z",
       "publishedAt": "2026-12-27T15:41:56.836Z"
+    },
+    {
+      "jobId": "jy6brkwxxi8",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-create-an-energetic-60-second-nepali-sport-jy6brkwxxi8",
+      "title": "नेपाली खेलकुद समाचार हाइलाइट्स | ६० सेकेन्डमा #Shorts",
+      "topic": "HF Nepali News — Sports Highlights: Top 3 SPORTS Highlights (2026-12-27)",
+      "sourceKind": "api",
+      "sourceRef": "https://www.news24nepal.com/detail/14334",
+      "dedupeKey": "title:7e0ec3b302915d",
+      "status": "published",
+      "caption": "नेपाल फुटबल लिगको लोगो सार्वजनिकदेखि नामिबियाविरुद्धको ऐतिहासिक जितसम्मका मुख्य खेलकुद अपडेट्स!\nसन्दीप लामिछाने र कप्तान रोहित पौडेलको उत्कृष्ट प्रदर्शनले नेपाली खेलकुदमा नयाँ उमङ्ग छाएको छ।\nतपाईलाई आजको खेलकुद अपडेटमा कुन खबर सबैभन्दा राम्रो लाग्यो?",
+      "hashtags": [
+        "#NepaliSports",
+        "#NepalFootball",
+        "#CricketNepal",
+        "#SandeepLamichhane",
+        "#RohitPaudel",
+        "#SportsNews",
+        "#NepalNewsPulse",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "4549409468723078",
+          "remoteUrl": "https://www.facebook.com/reel/4549409468723078",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": true,
+          "status": "published",
+          "remoteId": "SyVBOFEVZHs",
+          "remoteUrl": "https://youtube.com/shorts/SyVBOFEVZHs",
+          "message": "Published to YouTube (https://youtube.com/shorts/SyVBOFEVZHs)"
+        }
+      ],
+      "telegramMessageId": 330,
+      "createdAt": "2026-12-27T21:03:23.773Z",
+      "publishedAt": "2026-12-27T21:03:15.600Z"
     }
   ]
 }
