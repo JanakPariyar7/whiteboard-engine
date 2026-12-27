@@ -9,7 +9,8 @@
     "title:70220a25cedccf",
     "title:a74e174c7867c1",
     "title:d40eebbcf0e7e3",
-    "title:416091afbae0e5"
+    "title:416091afbae0e5",
+    "title:f9e4a7020fdda8"
   ],
   "jobs": [
     {
@@ -794,6 +795,54 @@
       "telegramMessageId": 313,
       "createdAt": "2026-12-26T21:19:24.315Z",
       "publishedAt": "2026-12-26T21:19:16.926Z"
+    },
+    {
+      "jobId": "jy5iwiq53el",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-create-an-engaging-60-second-nepali-top-3--jy5iwiq53el",
+      "title": "नेपालका तीन ठूला समाचार: राजनीतिमा नयाँ उथलपुथल र घटनाक्रम #Shorts",
+      "topic": "HF Nepali News — National & Politics: Top 3 NATIONAL & POLITICS Highlights (2026-12-27)",
+      "sourceKind": "api",
+      "sourceRef": "https://www.news24nepal.com/detail/14349",
+      "dedupeKey": "title:f9e4a7020fdda8",
+      "status": "published",
+      "caption": "नेपालको राजनीतिक मैदानमा देखिएका नयाँ उथलपुथल र मुख्य घटनाक्रमहरूको संक्षिप्त विश्लेषण।\nएमालेको आत्मसमीक्षादेखि चार दलको मोर्चाबन्दी र प्रधानमन्त्री बालेनको चितवन भ्रमणसम्म।\nतपाईलाई यीमध्ये कुन घटनाले सबैभन्दा बढी अचम्मित तुल्यायो?",
+      "hashtags": [
+        "#NepalNewsPulse",
+        "#NepaliPolitics",
+        "#NepalNews",
+        "#BalenShah",
+        "#CPNUML",
+        "#CurrentAffairs",
+        "#NewsShorts",
+        "#Nepal",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1468458835451074",
+          "remoteUrl": "https://www.facebook.com/reel/1468458835451074",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": true,
+          "status": "published",
+          "remoteId": "XPy68o8En1k",
+          "remoteUrl": "https://youtube.com/shorts/XPy68o8En1k",
+          "message": "Published to YouTube (https://youtube.com/shorts/XPy68o8En1k)"
+        }
+      ],
+      "telegramMessageId": 320,
+      "createdAt": "2026-12-27T07:31:18.993Z",
+      "publishedAt": "2026-12-27T07:31:12.791Z"
     }
   ]
 }
