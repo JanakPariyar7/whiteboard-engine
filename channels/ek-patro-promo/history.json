@@ -4,7 +4,8 @@
     "play-whatsnew:cefeb96d50228a",
     "title:354e938b9110fa",
     "title:acc2807ef75fb8",
-    "title:fac46e957323fa"
+    "title:fac46e957323fa",
+    "title:2d53f90502fa20"
   ],
   "jobs": [
     {
@@ -183,6 +184,49 @@
       "telegramMessageId": 299,
       "createdAt": "2026-12-26T10:22:36.255Z",
       "publishedAt": "2026-12-26T10:22:28.411Z"
+    },
+    {
+      "jobId": "jy6066i9k8v",
+      "channelId": "ek-patro-promo",
+      "slug": "ek-patro-promo-social-proof-ek-patro-creative-direction-i-jy6066i9k8v",
+      "title": "विद्यार्थीका लागि ईके पात्रो #Shorts",
+      "topic": "[social-proof] के विद्यार्थीहरूका लागि EK Patro आवश्यक छ?",
+      "sourceKind": "queue",
+      "sourceRef": "queue.csv",
+      "dedupeKey": "title:2d53f90502fa20",
+      "status": "published",
+      "caption": "विद्यार्थीका लागि ईके पात्रो\n\nपरीक्षा रुटिन र स्कुल सूचना अब एकै ठाउँमा सजिलै हेर्न सकिने डिजिटल समाधान।\n\nEK Patro: Nepali Calendar Hub — Nepali Patro 2083: All your school, bank & office calendars \n\nतपाईंको विचार कमेन्टमा लेख्नुहोस्!",
+      "hashtags": [
+        "#नेपाली",
+        "#ह्वाइटबोर्ड",
+        "#शिक्षा",
+        "#जानकारी",
+        "#Shorts",
+        "#Reels"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1497134363488873",
+          "remoteUrl": "https://www.facebook.com/reel/1497134363488873",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "skipped",
+          "message": "YouTube OAuth credentials not configured for this channel"
+        }
+      ],
+      "telegramMessageId": 322,
+      "createdAt": "2026-12-27T15:31:21.367Z",
+      "publishedAt": "2026-12-27T15:31:15.136Z"
     }
   ]
 }

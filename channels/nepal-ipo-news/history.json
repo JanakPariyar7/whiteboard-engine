@@ -11,7 +11,8 @@
     "url:b26f847c8edb01",
     "url:efb4aa9d0aff6e",
     "url:535d4765b067f8",
-    "url:425a1156fec7d3"
+    "url:425a1156fec7d3",
+    "url:e58842a43067cd"
   ],
   "jobs": [
     {
@@ -565,6 +566,59 @@
       "telegramMessageId": 311,
       "createdAt": "2026-12-26T21:07:24.145Z",
       "publishedAt": "2026-12-26T21:07:17.121Z"
+    },
+    {
+      "jobId": "jy60a6c959b",
+      "channelId": "nepal-ipo-news",
+      "slug": "nepal-ipo-news-context-jy60a6c959b",
+      "title": "अर्घाखाँची सिमेन्टको साधारणसभा घोषणा! #Shorts",
+      "topic": "अर्घाखाँची सिमेन्टले बोलायो साधारणसभा",
+      "sourceKind": "rss",
+      "sourceRef": "https://arthasansar.com/news/84912",
+      "dedupeKey": "url:e58842a43067cd",
+      "status": "published",
+      "caption": "अर्घाखाँची सिमेन्ट लिमिटेडले आगामी पुस ३० गते भैरहवामा २८औँ वार्षिक साधारणसभा बोलाएको छ। सभामा लाभांश वितरणको प्रस्तावसहित महत्त्वपूर्ण एजेन्सीहरूमाथि छलफल हुँदैछ। तपाइँको पोर्टफोलियोमा यो कम्पनीको सेयर छ कि छैन?",
+      "hashtags": [
+        "#ArghakhanchiCement",
+        "#AGM",
+        "#NepaliShareMarket",
+        "#NEPSE",
+        "#IPOPulse",
+        "#ShareBazar",
+        "#Dividend",
+        "#NepalFinance",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube",
+        "tiktok_draft"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1488929952735811",
+          "remoteUrl": "https://www.facebook.com/reel/1488929952735811",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Unauthorized"
+        },
+        {
+          "platform": "tiktok_draft",
+          "ok": false,
+          "status": "skipped",
+          "message": "TIKTOK_REFRESH_TOKEN / TIKTOK_ACCESS_TOKEN not configured for this channel"
+        }
+      ],
+      "telegramMessageId": 324,
+      "createdAt": "2026-12-27T15:34:03.645Z",
+      "publishedAt": "2026-12-27T15:33:59.099Z"
     }
   ]
 }

@@ -10,7 +10,8 @@
     "title:a74e174c7867c1",
     "title:d40eebbcf0e7e3",
     "title:416091afbae0e5",
-    "title:f9e4a7020fdda8"
+    "title:f9e4a7020fdda8",
+    "title:111702e17e4c2d"
   ],
   "jobs": [
     {
@@ -843,6 +844,53 @@
       "telegramMessageId": 320,
       "createdAt": "2026-12-27T07:31:18.993Z",
       "publishedAt": "2026-12-27T07:31:12.791Z"
+    },
+    {
+      "jobId": "jy60dnk1zo3",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-create-a-crisp-60-second-nepali-business-t-jy60dnk1zo3",
+      "title": "नेपाल व्यापार तथा प्रविधि हाइलाइट्स #Shorts",
+      "topic": "HF Nepali News — Business & Economy: Top 3 BUSINESS & TECHNOLOGY Highlights (2026-12-27)",
+      "sourceKind": "api",
+      "sourceRef": "https://www.news24nepal.com/detail/14320",
+      "dedupeKey": "title:111702e17e4c2d",
+      "status": "published",
+      "caption": "हिमालयन बुलियनको स्पष्टीकरण, याडिया नेपालको पहिलो डिलर्स मिट र एमएडब्लू वृद्धि मेगा एक्सचेन्ज कार्निभलका मुख्य खबरहरू।\nतपाईं कुन ब्रान्डको विद्युतीय गाडी चलाउन चाहनुहुन्छ? कमेन्टमा बताउनुहोस्!",
+      "hashtags": [
+        "#NepalBusiness",
+        "#TechNewsNepal",
+        "#HimalayanBullion",
+        "#YadeaNepal",
+        "#MAWVriddhi",
+        "#ElectricVehicles",
+        "#NepalNewsPulse",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "29579273645032592",
+          "remoteUrl": "https://www.facebook.com/reel/29579273645032592",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": true,
+          "status": "published",
+          "remoteId": "zdiR3KMRBi4",
+          "remoteUrl": "https://youtube.com/shorts/zdiR3KMRBi4",
+          "message": "Published to YouTube (https://youtube.com/shorts/zdiR3KMRBi4)"
+        }
+      ],
+      "telegramMessageId": 326,
+      "createdAt": "2026-12-27T15:42:12.115Z",
+      "publishedAt": "2026-12-27T15:41:56.836Z"
     }
   ]
 }
