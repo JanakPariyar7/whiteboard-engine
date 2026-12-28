@@ -5,7 +5,8 @@
     "title:354e938b9110fa",
     "title:acc2807ef75fb8",
     "title:fac46e957323fa",
-    "title:2d53f90502fa20"
+    "title:2d53f90502fa20",
+    "title:154a296eee8e50"
   ],
   "jobs": [
     {
@@ -227,6 +228,51 @@
       "telegramMessageId": 322,
       "createdAt": "2026-12-27T15:31:21.367Z",
       "publishedAt": "2026-12-27T15:31:15.136Z"
+    },
+    {
+      "jobId": "jy73tnn8eaa",
+      "channelId": "ek-patro-promo",
+      "slug": "ek-patro-promo-niche-value-creative-direction-show-someon-jy73tnn8eaa",
+      "title": "नेपाली चाडपर्व अब खल्तीमै | EK Patro #Shorts",
+      "topic": "[niche-value] नेपाली चाडपर्व र तिथि-मिति अब खल्तीमा",
+      "sourceKind": "queue",
+      "sourceRef": "queue.csv",
+      "dedupeKey": "title:154a296eee8e50",
+      "status": "published",
+      "caption": "चाडपर्वको सही मितի थाहा नपाएर अलमल्ल पर्नुहुन्छ? अब बैंक, विद्यालय र अफिसका सबै क्यालेन्डरहरू पाउनुहोस् एकै ठाउँमा। आजै डाउनलोड गर्नुहोस्!\n\nतपाईं कुन चाडपर्वको सबैभन्दा बढी प्रतीक्षा गर्नुहुन्छ?",
+      "hashtags": [
+        "#EKPatro",
+        "#NepaliCalendar",
+        "#NepaliFestivals",
+        "#NepaliPatro",
+        "#NepaliCulture",
+        "#SmartNepal",
+        "#AppDownload",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1700863304823274",
+          "remoteUrl": "https://www.facebook.com/reel/1700863304823274",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "skipped",
+          "message": "YouTube OAuth credentials not configured for this channel"
+        }
+      ],
+      "telegramMessageId": 332,
+      "createdAt": "2026-12-28T10:01:24.960Z",
+      "publishedAt": "2026-12-28T10:01:18.837Z"
     }
   ]
 }

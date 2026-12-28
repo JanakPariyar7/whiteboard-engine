@@ -12,7 +12,8 @@
     "title:416091afbae0e5",
     "title:f9e4a7020fdda8",
     "title:111702e17e4c2d",
-    "title:7e0ec3b302915d"
+    "title:7e0ec3b302915d",
+    "title:49b3fe6e375fbf"
   ],
   "jobs": [
     {
@@ -939,6 +940,53 @@
       "telegramMessageId": 330,
       "createdAt": "2026-12-27T21:03:23.773Z",
       "publishedAt": "2026-12-27T21:03:15.600Z"
+    },
+    {
+      "jobId": "jy743o2i8tj",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-create-an-engaging-60-second-nepali-top-3--jy743o2i8tj",
+      "title": "नेपाली राजनीति: तीन प्रमुख घटना | Nepal News Pulse #Shorts",
+      "topic": "HF Nepali News — National & Politics: Top 3 NATIONAL & POLITICS Highlights (2026-12-28)",
+      "sourceKind": "api",
+      "sourceRef": "https://www.news24nepal.com/detail/14350",
+      "dedupeKey": "title:49b3fe6e375fbf",
+      "status": "published",
+      "caption": "बालेनको राजनीतिक यात्रा, एमालेको हारको समीक्षा र विप्लवको नयाँ मोर्चाबारे ६० सेकेन्डको ताजा समाचार।\nराजनीतिको यो नयाँ खेलले सत्ता समीकरण कसरी बदल्दैछ?\nतपाईको विचारमा अबको राजनीतिक निकास के हो?",
+      "hashtags": [
+        "#NepalNewsPulse",
+        "#NepaliPolitics",
+        "#BalenShah",
+        "#CPN_UML",
+        "#Biplav",
+        "#NepalNews",
+        "#Shorts",
+        "#NewsUpdate"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "4202456029889676",
+          "remoteUrl": "https://www.facebook.com/reel/4202456029889676",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": true,
+          "status": "published",
+          "remoteId": "LXShOI0OSpE",
+          "remoteUrl": "https://youtube.com/shorts/LXShOI0OSpE",
+          "message": "Published to YouTube (https://youtube.com/shorts/LXShOI0OSpE)"
+        }
+      ],
+      "telegramMessageId": 336,
+      "createdAt": "2026-12-28T10:12:06.664Z",
+      "publishedAt": "2026-12-28T10:11:59.241Z"
     }
   ]
 }

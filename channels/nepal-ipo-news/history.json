@@ -13,7 +13,8 @@
     "url:535d4765b067f8",
     "url:425a1156fec7d3",
     "url:e58842a43067cd",
-    "url:dae162ba727339"
+    "url:dae162ba727339",
+    "url:93188b69b9be7f"
   ],
   "jobs": [
     {
@@ -672,6 +673,56 @@
       "telegramMessageId": 328,
       "createdAt": "2026-12-27T20:52:49.182Z",
       "publishedAt": "2026-12-27T20:52:41.889Z"
+    },
+    {
+      "jobId": "jy73xq03u70",
+      "channelId": "nepal-ipo-news",
+      "slug": "nepal-ipo-news-context-continue-reading-jy73xq03u70",
+      "title": "सोमबार नेप्सेमा सकारात्मक सुधार #Shorts",
+      "topic": "सोमबार २.७१ अंकले बढ्यो नेप्से परिसूचक, बजार २५७६.२९ बिन्दुमा",
+      "sourceKind": "rss",
+      "sourceRef": "https://arthasarokar.com/2026/12/on-monday-the-nepse-index-rose-by-2-71-points-with-the-market-at-2576-29-points.html",
+      "dedupeKey": "url:93188b69b9be7f",
+      "status": "published",
+      "caption": "सोमबार नेप्सेमा सकारात्मक सुधार\n\nकारोबारको पहिलो दिन नेप्से परिसूचक सामान्य अंकले बढेर २५७६.२९ बिन्दुमा पुगेको छ।\n\nNEPSE & IPO Pulse — NEPSE • IPO • सेयर बजार अपडेट\n\nतपाईंको विचार कमेन्टमा लेख्नुहोस्!",
+      "hashtags": [
+        "#नेपाली",
+        "#ह्वाइटबोर्ड",
+        "#शिक्षा",
+        "#जानकारी",
+        "#Shorts",
+        "#Reels"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube",
+        "tiktok_draft"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "2277295816188695",
+          "remoteUrl": "https://www.facebook.com/reel/2277295816188695",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Unauthorized"
+        },
+        {
+          "platform": "tiktok_draft",
+          "ok": false,
+          "status": "skipped",
+          "message": "TIKTOK_REFRESH_TOKEN / TIKTOK_ACCESS_TOKEN not configured for this channel"
+        }
+      ],
+      "telegramMessageId": 334,
+      "createdAt": "2026-12-28T10:06:02.391Z",
+      "publishedAt": "2026-12-28T10:05:56.566Z"
     }
   ]
 }
