@@ -13,7 +13,8 @@
     "title:f9e4a7020fdda8",
     "title:111702e17e4c2d",
     "title:7e0ec3b302915d",
-    "title:49b3fe6e375fbf"
+    "title:49b3fe6e375fbf",
+    "title:1440f8df84cafa"
   ],
   "jobs": [
     {
@@ -987,6 +988,51 @@
       "telegramMessageId": 336,
       "createdAt": "2026-12-28T10:12:06.664Z",
       "publishedAt": "2026-12-28T10:11:59.241Z"
+    },
+    {
+      "jobId": "jy7spm26ltl",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-create-a-crisp-60-second-nepali-business-t-jy7spm26ltl",
+      "title": "नेपाल बिजनेस एण्ड टेक अपडेट: हिमालयन बुलियन, याडिया र MAW का खबर #Shorts",
+      "topic": "HF Nepali News — Business & Economy: Top 3 BUSINESS & TECHNOLOGY Highlights (2026-12-28)",
+      "sourceKind": "api",
+      "sourceRef": "https://www.news24nepal.com/detail/14320",
+      "dedupeKey": "title:1440f8df84cafa",
+      "status": "published",
+      "caption": "आजका मुख्य तीन व्यापारिक तथा प्रविधि समाचारहरू अब मात्र ६० सेकेन्डमा!\nहिमालयन बुलियनको खण्डनदेखि MAW को मेगा एक्सचेन्ज कार्निभलसम्मका सबै ताजा अपडेटहरू।\nतपाईँलाई यीमध्ये कुन खबर सबैभन्दा रोचक लाग्यो? तल कमेन्ट गर्नुहोस्!",
+      "hashtags": [
+        "#NepalBusiness",
+        "#TechUpdate",
+        "#HimalayanBullion",
+        "#YadeaNepal",
+        "#MAWVriddhi",
+        "#ElectricVehicles",
+        "#NepalNews",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1490871436595692",
+          "remoteUrl": "https://www.facebook.com/reel/1490871436595692",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Token has been expired or revoked."
+        }
+      ],
+      "telegramMessageId": 340,
+      "createdAt": "2026-12-28T21:44:31.933Z",
+      "publishedAt": "2026-12-28T21:44:24.862Z"
     }
   ]
 }
