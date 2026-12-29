@@ -15,7 +15,8 @@
     "url:e58842a43067cd",
     "url:dae162ba727339",
     "url:93188b69b9be7f",
-    "url:31b3c401e585ec"
+    "url:31b3c401e585ec",
+    "url:9b6d987a1e6653"
   ],
   "jobs": [
     {
@@ -774,6 +775,59 @@
       "telegramMessageId": 338,
       "createdAt": "2026-12-28T21:34:57.001Z",
       "publishedAt": "2026-12-28T21:34:49.320Z"
+    },
+    {
+      "jobId": "jy8609i1nty",
+      "channelId": "nepal-ipo-news",
+      "slug": "nepal-ipo-news-create-a-crisp-60-second-nepali-nepse-shar-jy8609i1nty",
+      "title": "न्याय बिक्रीमा? अदालतभित्रको सेटिङ #Shorts",
+      "topic": "इनम-चोलेन्द्रविरुद्धको अभियोग पत्रले उजागर गरेको न्यायालयभित्रको सेटिङ",
+      "sourceKind": "api",
+      "sourceRef": "https://ekantipur.com/news/2026/12/28/the-setting-within-the-court-as-revealed-by-the-indictment-against-inam-cholendra-28-52.html",
+      "dedupeKey": "url:9b6d987a1e6653",
+      "status": "published",
+      "caption": "मासिक ४० हजारको जागिर खाने व्यक्ति कसरी बने करोडौँको मालिक?\nन्यायालयभित्रको यो सेटिङ प्रकरणले देशको न्याय प्रणालीमा ल्यायो ठूलो हलचल।\nअदालतको मुद्दामा चलखेल गर्ने इनम सापकोटा र चोलेन्द्रशमशेर जबराविरुद्धको यो पर्दाफास तपाईंलाई कस्तो लाग्यो?",
+      "hashtags": [
+        "#NepalCourt",
+        "#SupremeCourtNepal",
+        "#NepaliNews",
+        "#AntiCorruption",
+        "#JusticeSystem",
+        "#TrendingNepal",
+        "#InamSapkota",
+        "#CholendraShumsher",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube",
+        "tiktok_draft"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1189952523392044",
+          "remoteUrl": "https://www.facebook.com/reel/1189952523392044",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Unauthorized"
+        },
+        {
+          "platform": "tiktok_draft",
+          "ok": false,
+          "status": "skipped",
+          "message": "TIKTOK_REFRESH_TOKEN / TIKTOK_ACCESS_TOKEN not configured for this channel"
+        }
+      ],
+      "telegramMessageId": 342,
+      "createdAt": "2026-12-29T03:52:51.058Z",
+      "publishedAt": "2026-12-29T03:52:43.253Z"
     }
   ]
 }

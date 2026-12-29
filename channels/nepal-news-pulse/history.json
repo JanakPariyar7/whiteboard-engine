@@ -14,7 +14,8 @@
     "title:111702e17e4c2d",
     "title:7e0ec3b302915d",
     "title:49b3fe6e375fbf",
-    "title:1440f8df84cafa"
+    "title:1440f8df84cafa",
+    "title:23687fe0b53dcb"
   ],
   "jobs": [
     {
@@ -1033,6 +1034,50 @@
       "telegramMessageId": 340,
       "createdAt": "2026-12-28T21:44:31.933Z",
       "publishedAt": "2026-12-28T21:44:24.862Z"
+    },
+    {
+      "jobId": "jy867lh1zb1",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-create-an-engaging-60-second-nepali-top-3--jy867lh1zb1",
+      "title": "नेपालका मुख्य ३ राजनीतिक समाचार - रवि-बालेन एकता र मोर्चाबन्दी #Shorts",
+      "topic": "HF Nepali News — National & Politics: Top 3 NATIONAL & POLITICS Highlights (2026-12-29)",
+      "sourceKind": "api",
+      "sourceRef": "https://www.news24nepal.com/detail/14350",
+      "dedupeKey": "title:23687fe0b53dcb",
+      "status": "published",
+      "caption": "आजका मुख्य तीन राजनीतिक घटनाक्रमबारे ६० सेकेन्डमा जानकारी लिऔं। रवि-बालेन एकताको एक वर्ष, एमालेको कमजोरी स्वीकारोक्ति र चार दलको संयुक्त मोर्चाको घोषणा।\nतपाईलाई यी राजनीतिक घटनाक्रमहरू कस्तो लाग्दैछ?",
+      "hashtags": [
+        "#NepalNewsPulse",
+        "#NepaliNews",
+        "#RaviLamichhane",
+        "#BalenShah",
+        "#CPNEmale",
+        "#NepalPolitics",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1186679807199241",
+          "remoteUrl": "https://www.facebook.com/reel/1186679807199241",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Token has been expired or revoked."
+        }
+      ],
+      "telegramMessageId": 344,
+      "createdAt": "2026-12-29T03:58:35.438Z",
+      "publishedAt": "2026-12-29T03:58:28.618Z"
     }
   ]
 }
