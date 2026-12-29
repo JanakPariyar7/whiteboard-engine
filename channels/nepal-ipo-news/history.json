@@ -16,7 +16,8 @@
     "url:dae162ba727339",
     "url:93188b69b9be7f",
     "url:31b3c401e585ec",
-    "url:9b6d987a1e6653"
+    "url:9b6d987a1e6653",
+    "url:add9799e504d34"
   ],
   "jobs": [
     {
@@ -828,6 +829,59 @@
       "telegramMessageId": 342,
       "createdAt": "2026-12-29T03:52:51.058Z",
       "publishedAt": "2026-12-29T03:52:43.253Z"
+    },
+    {
+      "jobId": "jy8pfwwvuo6",
+      "channelId": "nepal-ipo-news",
+      "slug": "nepal-ipo-news-context-continue-reading-jy8pfwwvuo6",
+      "title": "३ करोडको अवैध उधारो कारोबार! ब्रोकर ६२ को पोल खुल्यो #Shorts",
+      "topic": "इनमको नाममा क्यापिटल म्याक्सबाट ३ करोडको उधारो कारोबार, खाता खोलेको भोलिपल्टै किनेथे सेयर !",
+      "sourceKind": "rss",
+      "sourceRef": "https://arthasarokar.com/2026/12/a-loan-transaction-worth-30-million-from-capital-max-in-inams-name-shares-were-bought-the-very-next-day-after-opening-the-account.html",
+      "dedupeKey": "url:add9799e504d34",
+      "status": "published",
+      "caption": "ब्रोकर नम्बर ६२ बाट नियम विपरीत ३ करोडभन्दा बढीको सेयर उधारो कारोबार भएको खुलासा भएको छ।\nबैंक खाता खोलेको भोलिपल्टै बिना सुरक्षण कसरी भयो यो कारोबार?\nतपाईंको विचारमा यस्ता ब्रोकरलाई कस्तो कारबाही हुनुपर्छ?",
+      "hashtags": [
+        "#NEPSE",
+        "#ShareMarketNepal",
+        "#Broker62",
+        "#CapitalMax",
+        "#IllegalTrading",
+        "#IPO",
+        "#NepalShare",
+        "#StockMarketNepal",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube",
+        "tiktok_draft"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1224909046537483",
+          "remoteUrl": "https://www.facebook.com/reel/1224909046537483",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Unauthorized"
+        },
+        {
+          "platform": "tiktok_draft",
+          "ok": false,
+          "status": "skipped",
+          "message": "TIKTOK_REFRESH_TOKEN / TIKTOK_ACCESS_TOKEN not configured for this channel"
+        }
+      ],
+      "telegramMessageId": 348,
+      "createdAt": "2026-12-29T12:57:56.074Z",
+      "publishedAt": "2026-12-29T12:57:49.495Z"
     }
   ]
 }

@@ -6,7 +6,8 @@
     "title:acc2807ef75fb8",
     "title:fac46e957323fa",
     "title:2d53f90502fa20",
-    "title:154a296eee8e50"
+    "title:154a296eee8e50",
+    "title:d3de5e90378ede"
   ],
   "jobs": [
     {
@@ -273,6 +274,51 @@
       "telegramMessageId": 332,
       "createdAt": "2026-12-28T10:01:24.960Z",
       "publishedAt": "2026-12-28T10:01:18.837Z"
+    },
+    {
+      "jobId": "jy8pawif7pb",
+      "channelId": "ek-patro-promo",
+      "slug": "ek-patro-promo-pain-point-creative-direction-film-a-stude-jy8pawif7pb",
+      "title": "परीक्षाको रुटिन खोज्ने झन्झट अन्त्य - EK Patro #Shorts",
+      "topic": "[pain-point] एक्जाम रुटिन हराएर हैरान हुनुहुन्छ?",
+      "sourceKind": "queue",
+      "sourceRef": "queue.csv",
+      "dedupeKey": "title:d3de5e90378ede",
+      "status": "published",
+      "caption": "कागजको परीक्षा रुटिन हराएर वा च्यातिને हैरान हुनुहुन्छ? अब EK Patro एपबाट एकै क्लिकमा आफ्ना सबै रुटिनहरू हेर्नुहोस् सजिलै। आजै यो एप डाउनलोड गरी आफ्नो परीक्षाको तनाव सधैंको लागि हटाउनुहोस्!\n\nतपाईं परीक्षाको रुटिन कसरी हेर्नुहुन्छ? कमेन्टमा बताउनुहोस्!",
+      "hashtags": [
+        "#EKPatro",
+        "#ExamRoutine",
+        "#NepaliCalendar",
+        "#StudentLife",
+        "#DigitalNepal",
+        "#StudyTips",
+        "#NepaliApp",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "2044365586971223",
+          "remoteUrl": "https://www.facebook.com/reel/2044365586971223",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "skipped",
+          "message": "YouTube OAuth credentials not configured for this channel"
+        }
+      ],
+      "telegramMessageId": 346,
+      "createdAt": "2026-12-29T12:51:11.836Z",
+      "publishedAt": "2026-12-29T12:51:04.244Z"
     }
   ]
 }
