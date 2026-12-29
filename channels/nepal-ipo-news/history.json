@@ -17,7 +17,8 @@
     "url:93188b69b9be7f",
     "url:31b3c401e585ec",
     "url:9b6d987a1e6653",
-    "url:add9799e504d34"
+    "url:add9799e504d34",
+    "url:1dcb17c5d7c75f"
   ],
   "jobs": [
     {
@@ -882,6 +883,56 @@
       "telegramMessageId": 348,
       "createdAt": "2026-12-29T12:57:56.074Z",
       "publishedAt": "2026-12-29T12:57:49.495Z"
+    },
+    {
+      "jobId": "jy96nhmst2q",
+      "channelId": "nepal-ipo-news",
+      "slug": "nepal-ipo-news-context-continue-reading-jy96nhmst2q",
+      "title": "अर्थसमितिमा सेयर बजार #Shorts",
+      "topic": "अर्थसमितिको बैठकमा सेयर बजारका कुरा, कुन सांसदले के भने ?",
+      "sourceKind": "rss",
+      "sourceRef": "https://arthasarokar.com/2026/12/in-the-finance-committee-meeting-stock-market-matters-which-mp-said-what.html",
+      "dedupeKey": "url:1dcb17c5d7c75f",
+      "status": "published",
+      "caption": "अर्थसमितिमा सेयर बजार\n\nसांसदहरूले नेप्से प्रमुखसँग पुँजीबजारको प्रविधि र सुधारबारे गरेका प्रश्नहरूको सार।\n\nNEPSE & IPO Pulse — NEPSE • IPO • सेयर बजार अपडेट\n\nतपाईंको विचार कमेन्टमा लेख्नुहोस्!",
+      "hashtags": [
+        "#नेपाली",
+        "#ह्वाइटबोर्ड",
+        "#शिक्षा",
+        "#जानकारी",
+        "#Shorts",
+        "#Reels"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube",
+        "tiktok_draft"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1200715009023983",
+          "remoteUrl": "https://www.facebook.com/reel/1200715009023983",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Token has been expired or revoked."
+        },
+        {
+          "platform": "tiktok_draft",
+          "ok": false,
+          "status": "skipped",
+          "message": "TIKTOK_REFRESH_TOKEN / TIKTOK_ACCESS_TOKEN not configured for this channel"
+        }
+      ],
+      "telegramMessageId": 352,
+      "createdAt": "2026-12-29T21:01:57.078Z",
+      "publishedAt": "2026-12-29T21:01:50.629Z"
     }
   ]
 }

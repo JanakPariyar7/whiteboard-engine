@@ -16,7 +16,8 @@
     "title:49b3fe6e375fbf",
     "title:1440f8df84cafa",
     "title:23687fe0b53dcb",
-    "title:60bf8a2fd392f2"
+    "title:60bf8a2fd392f2",
+    "title:9d91b7934049e7"
   ],
   "jobs": [
     {
@@ -1124,6 +1125,52 @@
       "telegramMessageId": 350,
       "createdAt": "2026-12-29T13:05:52.586Z",
       "publishedAt": "2026-12-29T13:05:45.203Z"
+    },
+    {
+      "jobId": "jy96z10a75d",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-create-an-energetic-60-second-nepali-sport-jy96z10a75d",
+      "title": "नेपाली खेलकुदमा नयाँ आशा र डेढ अर्बको लगानी! #Shorts",
+      "topic": "HF Nepali News — Sports Highlights: Top 3 SPORTS Highlights (2026-12-29)",
+      "sourceKind": "api",
+      "sourceRef": "https://www.news24nepal.com/detail/14352",
+      "dedupeKey": "title:9d91b7934049e7",
+      "status": "published",
+      "caption": "रुपन्देहीमा क्रिकेट प्रतियोगिताको उमंग र नेपाली फुटबलमा आएको डेढ अर्बको ऐतिहासिक प्रायोजनले खेलकुदमा नयाँ तरंग ल्याएको छ। के यो लगानीले खेलाडीहरूको भविष्य सुरक्षित गर्ला?\nतपाईंलाई यो नयाँ लिगबाट कस्तो अपेक्षा छ? कमेन्ट गर्नुहोस्!",
+      "hashtags": [
+        "#NepaliSports",
+        "#CricketNepal",
+        "#NepaliFootball",
+        "#NFL",
+        "#Lumbini",
+        "#SportsNews",
+        "#NepalNewsPulse",
+        "#Trending",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1070149376128231",
+          "remoteUrl": "https://www.facebook.com/reel/1070149376128231",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Token has been expired or revoked."
+        }
+      ],
+      "telegramMessageId": 354,
+      "createdAt": "2026-12-29T21:13:25.396Z",
+      "publishedAt": "2026-12-29T21:13:18.370Z"
     }
   ]
 }
