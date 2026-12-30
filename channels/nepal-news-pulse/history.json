@@ -19,7 +19,8 @@
     "title:60bf8a2fd392f2",
     "title:9d91b7934049e7",
     "title:a54f29d4f5f2b3",
-    "title:5b33a28c1d1ad4"
+    "title:5b33a28c1d1ad4",
+    "title:6e18fcaeba456c"
   ],
   "jobs": [
     {
@@ -1260,6 +1261,51 @@
       "telegramMessageId": 364,
       "createdAt": "2026-12-30T18:00:58.572Z",
       "publishedAt": "2026-12-30T18:00:48.451Z"
+    },
+    {
+      "jobId": "jyasi3x5u12",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-create-an-energetic-60-second-nepali-sport-jyasi3x5u12",
+      "title": "नेपाली खेलकुदका मुख्य समाचार: क्रिकेटदेखि डेढ अर्बको प्रायोजनसम्म #Shorts",
+      "topic": "HF Nepali News — Sports Highlights: Top 3 SPORTS Highlights (2026-12-30)",
+      "sourceKind": "api",
+      "sourceRef": "https://www.news24nepal.com/detail/14352",
+      "dedupeKey": "title:6e18fcaeba456c",
+      "status": "published",
+      "caption": "रुपन्देहीमा क्रिकेटको रौनक र डेढ अर्बको ऐतिहासिक एनएफएल फुटबल प्रायोजनको विशेष रिपोर्ट। के यो लगानीले नेपाली फुटबलको साख जोगाउन सक्ला?\nतपाईंलाई के लाग्छ, कमेन्ट गर्नुहोस्!",
+      "hashtags": [
+        "#NepalSports",
+        "#NepaliCricket",
+        "#NFLFootball",
+        "#RupandehiCricket",
+        "#NepalNewsPulse",
+        "#SportsNews",
+        "#NepaliFootball",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1649967610234633",
+          "remoteUrl": "https://www.facebook.com/reel/1649967610234633",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Token has been expired or revoked."
+        }
+      ],
+      "telegramMessageId": 368,
+      "createdAt": "2026-12-30T23:58:01.287Z",
+      "publishedAt": "2026-12-30T23:57:55.036Z"
     }
   ]
 }

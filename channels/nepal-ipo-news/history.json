@@ -20,7 +20,8 @@
     "url:add9799e504d34",
     "url:1dcb17c5d7c75f",
     "nepal-ipo:517:nearing",
-    "nepal-ipo:518:nearing"
+    "nepal-ipo:518:nearing",
+    "url:b5468cea57b041"
   ],
   "jobs": [
     {
@@ -1040,6 +1041,58 @@
       "telegramMessageId": 362,
       "createdAt": "2026-12-30T17:53:07.818Z",
       "publishedAt": "2026-12-30T17:53:00.570Z"
+    },
+    {
+      "jobId": "jyasbuzseik",
+      "channelId": "nepal-ipo-news",
+      "slug": "nepal-ipo-news-context-continue-reading-jyasbuzseik",
+      "title": "मंगलबार नेप्सेमा गिरावट: कति भयो कारोबार? #Shorts",
+      "topic": "मंगलबार १९.९८ अंकले घट्यो नेप्से परिसूचक, बजार २५५६.३१ बिन्दुमा",
+      "sourceKind": "rss",
+      "sourceRef": "https://arthasarokar.com/2026/12/on-tuesday-the-nepse-index-dropped-by-19-98-points-with-the-market-at-2556-31-points.html",
+      "dedupeKey": "url:b5468cea57b041",
+      "status": "published",
+      "caption": "मंगलबार नेप्से परिसूचक १९.९८ अंकले घटेर २५५६.३१ बिन्दुमा पुगेको छ। आज ३५९ कम्पनीको ४ अर्ब ६७ करोडभन्दा बढीको सेयर कारोबार भएको छ।\nतपाईंको आजको लगानी कस्तो रह्यो?",
+      "hashtags": [
+        "#Nepse",
+        "#ShareMarketNepal",
+        "#NepseUpdate",
+        "#IpoPulse",
+        "#StockMarketNepal",
+        "#NepaliShareMarket",
+        "#FinanceNepal",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube",
+        "tiktok_draft"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1187003797209072",
+          "remoteUrl": "https://www.facebook.com/reel/1187003797209072",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Token has been expired or revoked."
+        },
+        {
+          "platform": "tiktok_draft",
+          "ok": false,
+          "status": "skipped",
+          "message": "TIKTOK_REFRESH_TOKEN / TIKTOK_ACCESS_TOKEN not configured for this channel"
+        }
+      ],
+      "telegramMessageId": 366,
+      "createdAt": "2026-12-30T23:52:25.429Z",
+      "publishedAt": "2026-12-30T23:52:19.266Z"
     }
   ]
 }
