@@ -19,7 +19,8 @@
     "url:9b6d987a1e6653",
     "url:add9799e504d34",
     "url:1dcb17c5d7c75f",
-    "nepal-ipo:517:nearing"
+    "nepal-ipo:517:nearing",
+    "nepal-ipo:518:nearing"
   ],
   "jobs": [
     {
@@ -986,6 +987,59 @@
       "telegramMessageId": 358,
       "createdAt": "2026-12-30T09:43:53.599Z",
       "publishedAt": "2026-12-30T09:43:45.950Z"
+    },
+    {
+      "jobId": "jyaffmgpaf8",
+      "channelId": "nepal-ipo-news",
+      "slug": "nepal-ipo-news-create-an-accurate-crisp-60-second-nepali--jyaffmgpaf8",
+      "title": "एनसी एग्रो टेकको आईपीओ अपडेट: वैदेशिक रोजगारीमा रहेकाहरूका लागि अवसर #Shorts",
+      "topic": "NC Agro Tech Industries Limited (NCAT) IPO — Nearing",
+      "sourceKind": "api",
+      "sourceRef": "https://www.nepalipaisa.com/ipo",
+      "dedupeKey": "nepal-ipo:518:nearing",
+      "status": "published",
+      "caption": "वैदेशिक रोजगारीमा रहेका नेपालीहरूका लागि एनसी एग्रो टेक इन्डस्ट्रिजको आईपीओ आउँदैछ!\nप्रति कित्ता १०० रुपैयाँको दरमा आवेदन दिन सकिने यस निष्कासनको मिति र सम्पूर्ण विवरण जान्नुहोस्।\nतपाईं यो आईपीओमा आवेदन दिँदै हुनुहुन्छ?",
+      "hashtags": [
+        "#NCAgroTech",
+        "#IPOUpdate",
+        "#NepaliIPO",
+        "#ForeignEmployment",
+        "#ShareMarketNepal",
+        "#NEPSE",
+        "#GlobalIMECapital",
+        "#IPOPulse",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube",
+        "tiktok_draft"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1821854055562328",
+          "remoteUrl": "https://www.facebook.com/reel/1821854055562328",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Token has been expired or revoked."
+        },
+        {
+          "platform": "tiktok_draft",
+          "ok": false,
+          "status": "skipped",
+          "message": "TIKTOK_REFRESH_TOKEN / TIKTOK_ACCESS_TOKEN not configured for this channel"
+        }
+      ],
+      "telegramMessageId": 362,
+      "createdAt": "2026-12-30T17:53:07.818Z",
+      "publishedAt": "2026-12-30T17:53:00.570Z"
     }
   ]
 }

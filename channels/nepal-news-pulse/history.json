@@ -18,7 +18,8 @@
     "title:23687fe0b53dcb",
     "title:60bf8a2fd392f2",
     "title:9d91b7934049e7",
-    "title:a54f29d4f5f2b3"
+    "title:a54f29d4f5f2b3",
+    "title:5b33a28c1d1ad4"
   ],
   "jobs": [
     {
@@ -1216,6 +1217,49 @@
       "telegramMessageId": 360,
       "createdAt": "2026-12-30T09:49:49.519Z",
       "publishedAt": "2026-12-30T09:49:41.406Z"
+    },
+    {
+      "jobId": "jyafo1ylcin",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-create-a-crisp-60-second-nepali-business-t-jyafo1ylcin",
+      "title": "नेपाल बिजनेस तथा टेक हाइलाइट्स #Shorts",
+      "topic": "HF Nepali News — Business & Economy: Top 3 BUSINESS & TECHNOLOGY Highlights (2026-12-30)",
+      "sourceKind": "api",
+      "sourceRef": "https://www.news24nepal.com/detail/14320",
+      "dedupeKey": "title:5b33a28c1d1ad4",
+      "status": "published",
+      "caption": "नेपाल बिजनेस तथा टेक हाइलाइट्स\n\nहिमालयन बुलियनको खण्डन, याडिया डिलर्स मिट र एमएडब्लू वृद्धिको मेगा एक्सचेन्ज कार्निभलबारे जानकारी।\n\nNepal News Pulse — आजका मुख्य समाचार • ६० सेकेन्डमा\n\nतपाईंको विचार कमेन्टमा लेख्नुहोस्!",
+      "hashtags": [
+        "#नेपाली",
+        "#ह्वाइटबोर्ड",
+        "#शिक्षा",
+        "#जानकारी",
+        "#Shorts",
+        "#Reels"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1035282095833894",
+          "remoteUrl": "https://www.facebook.com/reel/1035282095833894",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Token has been expired or revoked."
+        }
+      ],
+      "telegramMessageId": 364,
+      "createdAt": "2026-12-30T18:00:58.572Z",
+      "publishedAt": "2026-12-30T18:00:48.451Z"
     }
   ]
 }
