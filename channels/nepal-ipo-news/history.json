@@ -18,7 +18,8 @@
     "url:31b3c401e585ec",
     "url:9b6d987a1e6653",
     "url:add9799e504d34",
-    "url:1dcb17c5d7c75f"
+    "url:1dcb17c5d7c75f",
+    "nepal-ipo:517:nearing"
   ],
   "jobs": [
     {
@@ -933,6 +934,58 @@
       "telegramMessageId": 352,
       "createdAt": "2026-12-29T21:01:57.078Z",
       "publishedAt": "2026-12-29T21:01:50.629Z"
+    },
+    {
+      "jobId": "jy9xy2vr3r3",
+      "channelId": "nepal-ipo-news",
+      "slug": "nepal-ipo-news-create-an-accurate-crisp-60-second-nepali--jy9xy2vr3r3",
+      "title": "एनसी एग्रो टेक आईपीओ अपडेट #Shorts",
+      "topic": "NC Agro Tech Industries Limited (NCAT) IPO — Nearing",
+      "sourceKind": "api",
+      "sourceRef": "https://www.nepalipaisa.com/ipo",
+      "dedupeKey": "nepal-ipo:517:nearing",
+      "status": "published",
+      "caption": "एनसी एग्रो टेक इन्डस्ट्रिज लिमिटेडको आईपीओ विवरण सार्वजनिक भएको छ। पुस २८ देखि माघ १२ गतेसम्म आवेदन दिन सकिने यस आईपीओमा प्रति कित्ता १०० रुपैयाँ रहेको छ।\nतपाईं यो आईपीओमा आवेदन दिँदै हुनुहुन्छ?",
+      "hashtags": [
+        "#NCAgroTech",
+        "#IPOUpdate",
+        "#NepalShareMarket",
+        "#NEPSE",
+        "#IPOPulse",
+        "#ShareBazar",
+        "#InvestmentNepal",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube",
+        "tiktok_draft"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "3372345179822323",
+          "remoteUrl": "https://www.facebook.com/reel/3372345179822323",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Token has been expired or revoked."
+        },
+        {
+          "platform": "tiktok_draft",
+          "ok": false,
+          "status": "skipped",
+          "message": "TIKTOK_REFRESH_TOKEN / TIKTOK_ACCESS_TOKEN not configured for this channel"
+        }
+      ],
+      "telegramMessageId": 358,
+      "createdAt": "2026-12-30T09:43:53.599Z",
+      "publishedAt": "2026-12-30T09:43:45.950Z"
     }
   ]
 }

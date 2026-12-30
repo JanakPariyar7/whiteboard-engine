@@ -17,7 +17,8 @@
     "title:1440f8df84cafa",
     "title:23687fe0b53dcb",
     "title:60bf8a2fd392f2",
-    "title:9d91b7934049e7"
+    "title:9d91b7934049e7",
+    "title:a54f29d4f5f2b3"
   ],
   "jobs": [
     {
@@ -1171,6 +1172,50 @@
       "telegramMessageId": 354,
       "createdAt": "2026-12-29T21:13:25.396Z",
       "publishedAt": "2026-12-29T21:13:18.370Z"
+    },
+    {
+      "jobId": "jy9y6w3n7gc",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-create-an-engaging-60-second-nepali-top-3--jy9y6w3n7gc",
+      "title": "आजका मुख्य समाचार हाइलाइट्स - ६० सेकेन्डमा #Shorts",
+      "topic": "HF Nepali News — National & Politics: Top 3 NATIONAL & POLITICS Highlights (2026-12-30)",
+      "sourceKind": "api",
+      "sourceRef": "https://www.news24nepal.com/detail/14362",
+      "dedupeKey": "title:a54f29d4f5f2b3",
+      "status": "published",
+      "caption": "नेपालका तीन प्रमुख राष्ट्रिय समाचारहरूको ६० सेकेन्डको छोटो सारांश। शिक्षकको सम्पत्ति रहस्यदेखि विपक्षीहरूको आन्दोलनको चेतावनीसम्म।\n\nतपाईलाई यी घटनाक्रमहरू मध्ये कुन चाहिँ विषय सबैभन्दा गम्भीर लाग््यो?",
+      "hashtags": [
+        "#NepalNews",
+        "#NepaliNews",
+        "#NewsHighlights",
+        "#NepalNewsPulse",
+        "#CurrentAffairs",
+        "#Shorts",
+        "#NepaliUpdate"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1757288199247854",
+          "remoteUrl": "https://www.facebook.com/reel/1757288199247854",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Token has been expired or revoked."
+        }
+      ],
+      "telegramMessageId": 360,
+      "createdAt": "2026-12-30T09:49:49.519Z",
+      "publishedAt": "2026-12-30T09:49:41.406Z"
     }
   ]
 }

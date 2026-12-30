@@ -7,7 +7,8 @@
     "title:fac46e957323fa",
     "title:2d53f90502fa20",
     "title:154a296eee8e50",
-    "title:d3de5e90378ede"
+    "title:d3de5e90378ede",
+    "title:e8c07eda128a4e"
   ],
   "jobs": [
     {
@@ -319,6 +320,52 @@
       "telegramMessageId": 346,
       "createdAt": "2026-12-29T12:51:11.836Z",
       "publishedAt": "2026-12-29T12:51:04.244Z"
+    },
+    {
+      "jobId": "jy9xtbkwuck",
+      "channelId": "ek-patro-promo",
+      "slug": "ek-patro-promo-before-after-creative-direction-show-someo-jy9xtbkwuck",
+      "title": "मल्टिपल क्यालेन्डर एप्स भर्दा मेमोरी फूल? #Shorts",
+      "topic": "[before-after] मल्टिपल क्यालेन्डर एप्स भर्दा मेमोरी फूल?",
+      "sourceKind": "queue",
+      "sourceRef": "queue.csv",
+      "dedupeKey": "title:e8c07eda128a4e",
+      "status": "published",
+      "caption": "फोनमा बैंक, स्कुल र अफिसको लागि छुट्टाछुट्टै क्यालेन्डर एप डाउनलोड गर्दा स्टोरेज फूल भयो?\nअब यी सबैको एउटै समाधान 'एक पात्रो' एपमार्फत पाउनुहोस्।\nतपाईंको फोनमा अहिले कतिवटा क्यालेन्डर एप्स छन्?",
+      "hashtags": [
+        "#EkPatro",
+        "#NepaliCalendar",
+        "#NepaliPatro2083",
+        "#NepaliApp",
+        "#StorageSaver",
+        "#SmartPhone",
+        "#TechNepali",
+        "#NepaliCommunity",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "3568353323346103",
+          "remoteUrl": "https://www.facebook.com/reel/3568353323346103",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "skipped",
+          "message": "YouTube OAuth credentials not configured for this channel"
+        }
+      ],
+      "telegramMessageId": 356,
+      "createdAt": "2026-12-30T09:37:02.484Z",
+      "publishedAt": "2026-12-30T09:36:54.353Z"
     }
   ]
 }
