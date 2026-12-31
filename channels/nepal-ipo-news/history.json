@@ -1300,9 +1300,7 @@
       "title": "सेयर बजारमा कसरी गर्ने सुरुआत? शुरुआतीहरूका लागि पूर्ण मार्गदर्शन #Shorts",
       "topic": "Starting of share market",
       "sourceKind": "telegram",
-      "status": "pending_approval",
-      "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/nepal-ipo-news_jybueijb243.mp4",
-      "stagedAssetId": 979357173,
+      "status": "published",
       "caption": "नेपालको सेयर बजारमा पहिलो पाइला कसरी चाल्ने भन्ने बारेमा जान्नुहोस्। डिम्याट खातादेखि आईपीओ र ब्रोकर खाता खोल्नेसम्मका सम्पूर्ण सरल प्रक्रियाहरू।\nतपाईंले भर्खरै सेयर बजार सुरु गर्दै हुनुहुन्छ वा गर्दै हुनुहुन्छ? कमेन्टमा बताउनुहोस्!",
       "hashtags": [
         "#ShareMarketNepal",
@@ -1320,9 +1318,31 @@
         "youtube",
         "tiktok_draft"
       ],
-      "platformResults": [],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1616546843838452",
+          "remoteUrl": "https://www.facebook.com/reel/1616546843838452",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Token has been expired or revoked."
+        },
+        {
+          "platform": "tiktok_draft",
+          "ok": false,
+          "status": "skipped",
+          "message": "TIKTOK_REFRESH_TOKEN / TIKTOK_ACCESS_TOKEN not configured for this channel"
+        }
+      ],
       "telegramMessageId": 408,
-      "createdAt": "2026-12-31T17:36:41.892Z"
+      "createdAt": "2026-12-31T17:36:41.892Z",
+      "publishedAt": "2026-12-31T17:37:38.716Z"
     }
   ]
 }
