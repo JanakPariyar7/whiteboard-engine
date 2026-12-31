@@ -1292,6 +1292,37 @@
       "telegramMessageId": 399,
       "createdAt": "2026-12-31T17:30:22.974Z",
       "publishedAt": "2026-12-31T17:30:15.676Z"
+    },
+    {
+      "jobId": "jybueijb243",
+      "channelId": "nepal-ipo-news",
+      "slug": "nepal-ipo-news-starting-of-share-market-jybueijb243",
+      "title": "सेयर बजारमा कसरी गर्ने सुरुआत? शुरुआतीहरूका लागि पूर्ण मार्गदर्शन #Shorts",
+      "topic": "Starting of share market",
+      "sourceKind": "telegram",
+      "status": "pending_approval",
+      "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/nepal-ipo-news_jybueijb243.mp4",
+      "stagedAssetId": 979357173,
+      "caption": "नेपालको सेयर बजारमा पहिलो पाइला कसरी चाल्ने भन्ने बारेमा जान्नुहोस्। डिम्याट खातादेखि आईपीओ र ब्रोकर खाता खोल्नेसम्मका सम्पूर्ण सरल प्रक्रियाहरू।\nतपाईंले भर्खरै सेयर बजार सुरु गर्दै हुनुहुन्छ वा गर्दै हुनुहुन्छ? कमेन्टमा बताउनुहोस्!",
+      "hashtags": [
+        "#ShareMarketNepal",
+        "#NEPSE",
+        "#IPO",
+        "#DematAccount",
+        "#MeroShare",
+        "#StockMarketNepal",
+        "#NepseUpdate",
+        "#InvestingNepal",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube",
+        "tiktok_draft"
+      ],
+      "platformResults": [],
+      "telegramMessageId": 408,
+      "createdAt": "2026-12-31T17:36:41.892Z"
     }
   ]
 }
