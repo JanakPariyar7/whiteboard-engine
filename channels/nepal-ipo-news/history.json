@@ -1145,6 +1145,55 @@
       "telegramMessageId": 370,
       "createdAt": "2026-12-31T06:58:03.740Z",
       "publishedAt": "2026-12-31T06:57:56.929Z"
+    },
+    {
+      "jobId": "jybptr75hb6",
+      "channelId": "nepal-ipo-news",
+      "slug": "nepal-ipo-news-why-we-should-apply-for-an-ipo-jybptr75hb6",
+      "title": "किन आईपीओमा आवेदन दिने? | सुरक्षित लगानीको तरिका #Shorts",
+      "topic": "Why we should apply for an IPO",
+      "sourceKind": "telegram",
+      "status": "published",
+      "caption": "आईपीओमा लगानी गर्नु जुवा होइन, करोडपति बन्ने पहिलो कानुनी बाटो हो।\nन्यूनतम लगानीमै कम्पनीको मालिक बन्ने यो अवसर नगुमाउनुहोस्।\nतपाईंले अहिलेसम्म कुन-कुन कम्पनीको आईपीओमा आवेदन दिनुभएको छ?",
+      "hashtags": [
+        "#IPO",
+        "#NEPSE",
+        "#ShareMarketNepal",
+        "#Investing",
+        "#FinancialFreedom",
+        "#NepaliShareMarket",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube",
+        "tiktok_draft"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1723859629189046",
+          "remoteUrl": "https://www.facebook.com/reel/1723859629189046",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Token has been expired or revoked."
+        },
+        {
+          "platform": "tiktok_draft",
+          "ok": false,
+          "status": "skipped",
+          "message": "TIKTOK_REFRESH_TOKEN / TIKTOK_ACCESS_TOKEN not configured for this channel"
+        }
+      ],
+      "telegramMessageId": 379,
+      "createdAt": "2026-12-31T15:28:16.782Z",
+      "publishedAt": "2026-12-31T15:28:09.505Z"
     }
   ]
 }
