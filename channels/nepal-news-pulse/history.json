@@ -21,7 +21,8 @@
     "title:a54f29d4f5f2b3",
     "title:5b33a28c1d1ad4",
     "title:6e18fcaeba456c",
-    "title:03837c01cb7ddc"
+    "title:03837c01cb7ddc",
+    "title:f9fc34c7030f3d"
   ],
   "jobs": [
     {
@@ -1351,6 +1352,51 @@
       "telegramMessageId": 372,
       "createdAt": "2026-12-31T07:09:04.234Z",
       "publishedAt": "2026-12-31T07:08:55.803Z"
+    },
+    {
+      "jobId": "jyc418xfyam",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-create-a-crisp-60-second-nepali-business-t-jyc418xfyam",
+      "title": "नेपाल बिजनेस अपडेट्स: चाँदी विवाददेखि EV कार्निभलसम्म | #Shorts",
+      "topic": "HF Nepali News — Business & Economy: Top 3 BUSINESS & TECHNOLOGY Highlights (2026-12-31)",
+      "sourceKind": "api",
+      "sourceRef": "https://www.news24nepal.com/detail/14320",
+      "dedupeKey": "title:f9fc34c7030f3d",
+      "status": "published",
+      "caption": "नेपालको व्यापार बजारका ३ मुख्य र ताजा अपडेट्स ६० सेकेन्डमै!\nचाँदी कारोबार विवादको सत्यता, याडिया डिलर्स मिट र एमएडब्लू एक्सचेन्ज कार्निभलबारे जान्नुहोस्।\nतपाईलाई यी अपडेट्स मध्ये कुन चाहिँ सबैभन्दा रोचक लाग्यो?",
+      "hashtags": [
+        "#NepalBusiness",
+        "#BusinessUpdates",
+        "#SilverControversy",
+        "#YadeaNepal",
+        "#MAWVriddhi",
+        "#EVNepal",
+        "#NepalNewsPulse",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "2984284171964799",
+          "remoteUrl": "https://www.facebook.com/reel/2984284171964799",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Token has been expired or revoked."
+        }
+      ],
+      "telegramMessageId": 433,
+      "createdAt": "2026-12-31T22:10:49.373Z",
+      "publishedAt": "2026-12-31T22:10:41.298Z"
     }
   ]
 }

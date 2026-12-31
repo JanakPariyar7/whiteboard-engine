@@ -8,7 +8,8 @@
     "title:2d53f90502fa20",
     "title:154a296eee8e50",
     "title:d3de5e90378ede",
-    "title:e8c07eda128a4e"
+    "title:e8c07eda128a4e",
+    "title:9fd0c54f203822"
   ],
   "jobs": [
     {
@@ -366,6 +367,51 @@
       "telegramMessageId": 356,
       "createdAt": "2026-12-30T09:37:02.484Z",
       "publishedAt": "2026-12-30T09:36:54.353Z"
+    },
+    {
+      "jobId": "jyc3v3ph3hk",
+      "channelId": "ek-patro-promo",
+      "slug": "ek-patro-promo-feature-spotlight-creative-direction-show--jyc3v3ph3hk",
+      "title": "इन्टरनेट बिना पनि चल्छ EK Patro! #Shorts",
+      "topic": "[feature-spotlight] अफलाइन मोड: इन्टरनेट नहुँदा पनि काम गर्छ",
+      "sourceKind": "queue",
+      "sourceRef": "queue.csv",
+      "dedupeKey": "title:9fd0c54f203822",
+      "status": "published",
+      "caption": "इन्टरनेट छैन भनेर अब चिन्ता लिनै पर्दैन, किनकि EK Patro मा छ शानदार अफलाइन मोड।\nइन्टरनेट नभएको बेला पनि तपाईं आफ्नो क्यालेन्डर र तिथि सहजै हेर्न सक्नुहुन्छ।\nतपाईंले अहिले कुन ठाउँबाट यो भिडियो हेर्दै हुनुहुन्छ?",
+      "hashtags": [
+        "#EKPatro",
+        "#NepaliCalendar",
+        "#NepaliPatro2083",
+        "#OfflineMode",
+        "#NepaliApp",
+        "#SmartCalendar",
+        "#Nepal",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1479206950948973",
+          "remoteUrl": "https://www.facebook.com/reel/1479206950948973",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "skipped",
+          "message": "YouTube OAuth credentials not configured for this channel"
+        }
+      ],
+      "telegramMessageId": 431,
+      "createdAt": "2026-12-31T22:03:00.333Z",
+      "publishedAt": "2026-12-31T22:01:20.079Z"
     }
   ]
 }
