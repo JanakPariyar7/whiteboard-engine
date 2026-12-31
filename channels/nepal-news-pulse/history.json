@@ -20,7 +20,8 @@
     "title:9d91b7934049e7",
     "title:a54f29d4f5f2b3",
     "title:5b33a28c1d1ad4",
-    "title:6e18fcaeba456c"
+    "title:6e18fcaeba456c",
+    "title:03837c01cb7ddc"
   ],
   "jobs": [
     {
@@ -1306,6 +1307,50 @@
       "telegramMessageId": 368,
       "createdAt": "2026-12-30T23:58:01.287Z",
       "publishedAt": "2026-12-30T23:57:55.036Z"
+    },
+    {
+      "jobId": "jyb7phepaoe",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-create-an-engaging-60-second-nepali-top-3--jyb7phepaoe",
+      "title": "नेपालका मुख्य ३ राष्ट्रिय घटनाहरू #Shorts",
+      "topic": "HF Nepali News — National & Politics: Top 3 NATIONAL & POLITICS Highlights (2026-12-31)",
+      "sourceKind": "api",
+      "sourceRef": "https://www.news24nepal.com/detail/14362",
+      "dedupeKey": "title:03837c01cb7ddc",
+      "status": "published",
+      "caption": "मासिक ४० हजार तलब खाने शिक्षकको खातामा करोडौँको कारोबार र संसद्को विशेष अधिवेशनबारे ६० सेकेन्डको विश्लेषण।\n\nतपाईँको विचारमा यो सम्पत्ति छानबिन निष्पक्ष होला त?",
+      "hashtags": [
+        "#NepalNewsPulse",
+        "#NepaliNews",
+        "#CurrentAffairs",
+        "#NepalPolitics",
+        "#Shorts",
+        "#NewsUpdate",
+        "#Nepal"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1999655394340012",
+          "remoteUrl": "https://www.facebook.com/reel/1999655394340012",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Bad Request"
+        }
+      ],
+      "telegramMessageId": 372,
+      "createdAt": "2026-12-31T07:09:04.234Z",
+      "publishedAt": "2026-12-31T07:08:55.803Z"
     }
   ]
 }

@@ -21,7 +21,8 @@
     "url:1dcb17c5d7c75f",
     "nepal-ipo:517:nearing",
     "nepal-ipo:518:nearing",
-    "url:b5468cea57b041"
+    "url:b5468cea57b041",
+    "url:45945d705c68e9"
   ],
   "jobs": [
     {
@@ -1093,6 +1094,57 @@
       "telegramMessageId": 366,
       "createdAt": "2026-12-30T23:52:25.429Z",
       "publishedAt": "2026-12-30T23:52:19.266Z"
+    },
+    {
+      "jobId": "jyb7d7pqf0m",
+      "channelId": "nepal-ipo-news",
+      "slug": "nepal-ipo-news-create-a-crisp-60-second-nepali-nepse-shar-jyb7d7pqf0m",
+      "title": "लघुवित्तको सेयरमा भारी दबाब! किन घट्दैछ मूल्य? #Shorts",
+      "topic": "खराब कर्जा बढ्दा र लाभांश घट्दा लघुवित्तको सेयरमा दबाब",
+      "sourceKind": "api",
+      "sourceRef": "https://ekantipur.com/business/2026/12/31/pressure-on-microfinance-stocks-as-bad-loans-rise-and-dividends-fall-40-30.html",
+      "dedupeKey": "url:45945d705c68e9",
+      "status": "published",
+      "caption": "बढ्दो खराब कर्जा र घट्दो लाभांशका कारण लघुवित्त कम्पनीहरूको सेयर मूल्यमा भारी दबाब देखिएको छ। एक वर्षको अवधिमा अधिकांश कम्पनीको सेयर मूल्य र लाभांश क्षमतामा ठूलो गिरावट आएको छ।\nतपाईंसँग पनि लघुवित्तको सेयर छ? कमेन्टमा बताउनुहोस्!",
+      "hashtags": [
+        "#Laghubitta",
+        "#Nepse",
+        "#ShareMarketNepal",
+        "#StockMarketNepal",
+        "#NepseUpdate",
+        "#FinanceNepal",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube",
+        "tiktok_draft"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "2030020234625055",
+          "remoteUrl": "https://www.facebook.com/reel/2030020234625055",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Token has been expired or revoked."
+        },
+        {
+          "platform": "tiktok_draft",
+          "ok": false,
+          "status": "skipped",
+          "message": "TIKTOK_REFRESH_TOKEN / TIKTOK_ACCESS_TOKEN not configured for this channel"
+        }
+      ],
+      "telegramMessageId": 370,
+      "createdAt": "2026-12-31T06:58:03.740Z",
+      "publishedAt": "2026-12-31T06:57:56.929Z"
     }
   ]
 }
