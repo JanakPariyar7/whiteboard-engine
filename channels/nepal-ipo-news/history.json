@@ -1194,6 +1194,54 @@
       "telegramMessageId": 379,
       "createdAt": "2026-12-31T15:28:16.782Z",
       "publishedAt": "2026-12-31T15:28:09.505Z"
+    },
+    {
+      "jobId": "jybt4pgtqm3",
+      "channelId": "nepal-ipo-news",
+      "slug": "nepal-ipo-news-why-we-need-to-apply-for-an-ipo-jybt4pgtqm3",
+      "title": "आईपीओमा किन आवेदन दिने? #Shorts",
+      "topic": "Why we need to apply for an IPO",
+      "sourceKind": "telegram",
+      "status": "published",
+      "caption": "आईपीओमा किन आवेदन दिने?\n\nआईपीओमा लगानी गर्दा पाइने फाइदा र दीर्घकालीन अवसरहरूको जानकारी।\n\nNEPSE & IPO Pulse — NEPSE • IPO • सेयर बजार अपडेट\n\nतपाईंको विचार कमेन्टमा लेख्नुहोस्!",
+      "hashtags": [
+        "#नेपाली",
+        "#ह्वाइटबोर्ड",
+        "#शिक्षा",
+        "#जानकारी",
+        "#Shorts",
+        "#Reels"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube",
+        "tiktok_draft"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "2360201304829687",
+          "remoteUrl": "https://www.facebook.com/reel/2360201304829687",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Token has been expired or revoked."
+        },
+        {
+          "platform": "tiktok_draft",
+          "ok": false,
+          "status": "skipped",
+          "message": "TIKTOK_REFRESH_TOKEN / TIKTOK_ACCESS_TOKEN not configured for this channel"
+        }
+      ],
+      "telegramMessageId": 393,
+      "createdAt": "2026-12-31T17:00:50.985Z",
+      "publishedAt": "2026-12-31T17:00:43.980Z"
     }
   ]
 }
