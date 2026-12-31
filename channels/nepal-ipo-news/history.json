@@ -1401,7 +1401,7 @@
       "title": "२०२७ मा सफल नेप्से ट्रेडर बन्ने १० अचूक रणनीतिहरू #Shorts",
       "topic": "How to be good NEPSE trader in 2027",
       "sourceKind": "telegram",
-      "status": "pending_approval",
+      "status": "published",
       "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/nepal-ipo-news_jybvwtmnt8i.mp4",
       "stagedAssetId": 979544562,
       "caption": "नेपालको सेयर बजारमा सफल ट्रेडर बन्न आधुनिक विश्लेषण, जोखिम व्यवस्थापन र अनुशासन अपरिहार्य छ।\nलोभ र डरलाई छाडेर रणनीतिक योजनाका साथ अगाडि बढ्नुहोस्।\nतपाईँ सन् २०२७ को लागि कसरी तयारी गर्दै हुनुहुन्छ?",
@@ -1421,9 +1421,19 @@
         "youtube",
         "tiktok_draft"
       ],
-      "platformResults": [],
+      "platformResults": [
+        {
+          "platform": "tiktok_draft",
+          "ok": true,
+          "status": "published",
+          "remoteId": "v_inbox_file~v2.7725534628508911634",
+          "remoteUrl": "https://www.tiktok.com/tiktokstudio",
+          "message": "Uploaded to TikTok Creator Inbox Drafts (open TikTok app to add sound & post!)"
+        }
+      ],
       "telegramMessageId": 428,
-      "createdAt": "2026-12-31T18:19:41.361Z"
+      "createdAt": "2026-12-31T18:19:41.361Z",
+      "publishedAt": "2026-12-31T18:20:39.133Z"
     }
   ]
 }
