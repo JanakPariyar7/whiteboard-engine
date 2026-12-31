@@ -1242,6 +1242,56 @@
       "telegramMessageId": 393,
       "createdAt": "2026-12-31T17:00:50.985Z",
       "publishedAt": "2026-12-31T17:00:43.980Z"
+    },
+    {
+      "jobId": "jybu6utgufm",
+      "channelId": "nepal-ipo-news",
+      "slug": "nepal-ipo-news-how-to-be-cautious-in-secondary-market-jybu6utgufm",
+      "title": "सेकेन्डरी बजारमा लगानी गर्दै हुनुहुन्छ? यी कुरामा ध्यान दिनुहोस् #Shorts",
+      "topic": "How to be cautious in secondary market",
+      "sourceKind": "telegram",
+      "status": "published",
+      "caption": "सेकेन्डरी बजारमा अन्धाधुन्ध लगानी गर्दा तपाईंको पैसा किन डुबिरहेको छ? सही ज्ञान र बुद्धिमानी रणनीति विनाको लगानी जुवा खेल सरह हो।\nतपाईं सेयर बजारमा लगानी गर्दा के कुरामा सबैभन्दा बढी ध्यान दिनुहुन्छ?",
+      "hashtags": [
+        "#SecondaryMarket",
+        "#Nepse",
+        "#ShareMarketNepal",
+        "#SmartInvestor",
+        "#NepseUpdate",
+        "#StockMarketNepal",
+        "#FinancialEducation",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube",
+        "tiktok_draft"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1201858745555947",
+          "remoteUrl": "https://www.facebook.com/reel/1201858745555947",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Token has been expired or revoked."
+        },
+        {
+          "platform": "tiktok_draft",
+          "ok": false,
+          "status": "skipped",
+          "message": "TIKTOK_REFRESH_TOKEN / TIKTOK_ACCESS_TOKEN not configured for this channel"
+        }
+      ],
+      "telegramMessageId": 399,
+      "createdAt": "2026-12-31T17:30:22.974Z",
+      "publishedAt": "2026-12-31T17:30:15.676Z"
     }
   ]
 }
