@@ -452,9 +452,14 @@ export function resolveChannelSecrets(channelId: string): ChannelSecrets {
     }
   }
 
+  const perChUpper: Record<string, string> = {};
+  for (const [k, v] of Object.entries(perChJson)) {
+    if (typeof v === 'string') perChUpper[k.trim().toUpperCase()] = v.trim();
+  }
+
   const pick = (key: keyof ChannelSecrets): string | undefined => {
     const v =
-      perChJson[key]?.trim() ||
+      perChUpper[key] ||
       process.env[`${envPrefix}${key}`]?.trim() ||
       process.env[key]?.trim();
     return v || undefined;
@@ -478,7 +483,7 @@ export function resolveChannelSecrets(channelId: string): ChannelSecrets {
 
   // Safe diagnostic log (prints ONLY key names & yes/no flags — NEVER secret values!)
   console.log(
-    `[channels] Secrets lookup for @${id}: matched=${matchedKey ? `"${matchedKey}"` : 'NONE'} | FB=${Boolean(resolved.META_ACCESS_TOKEN && resolved.META_FB_PAGE_ID) ? 'yes' : 'no'} YT=${Boolean(resolved.YOUTUBE_CLIENT_ID && resolved.YOUTUBE_CLIENT_SECRET && resolved.YOUTUBE_REFRESH_TOKEN) ? 'yes' : 'no'} TT=${Boolean(resolved.TIKTOK_REFRESH_TOKEN || resolved.TIKTOK_ACCESS_TOKEN) ? 'yes' : 'no'} | available keys=[${bundleKeys.join(', ')}]`,
+    `[channels] Secrets lookup for @${id}: matched=${matchedKey ? `"${matchedKey}"` : 'NONE'} | fields=[${Object.keys(perChJson).join(', ')}] | FB=${Boolean(resolved.META_ACCESS_TOKEN && resolved.META_FB_PAGE_ID) ? 'yes' : 'no'} YT=${Boolean(resolved.YOUTUBE_CLIENT_ID && resolved.YOUTUBE_CLIENT_SECRET && resolved.YOUTUBE_REFRESH_TOKEN) ? 'yes' : 'no'} TT=${Boolean(resolved.TIKTOK_REFRESH_TOKEN || resolved.TIKTOK_ACCESS_TOKEN) ? 'yes' : 'no'} | available keys=[${bundleKeys.join(', ')}]`,
   );
 
   return resolved;
