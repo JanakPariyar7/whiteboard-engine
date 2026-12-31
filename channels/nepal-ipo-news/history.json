@@ -1351,9 +1351,7 @@
       "title": "नेप्से २०२७: सफल ट्रेडिङका नियम #Shorts",
       "topic": "Do these things to be better at Trading in NEPSE in 2027",
       "sourceKind": "telegram",
-      "status": "pending_approval",
-      "stagedVideoUrl": "https://github.com/JanakPariyar7/whiteboard-engine/releases/download/media-staging/nepal-ipo-news_jybv5ruba76.mp4",
-      "stagedAssetId": 979457484,
+      "status": "published",
       "caption": "नेप्से २०२७: सफल ट्रेडिङका नियम\n\nसन् २०२७ मा नेप्सेमा सफल बन्न अपनाउनुपर्ने महत्वपूर्ण रणनीतिहरू।\n\nNEPSE & IPO Pulse — NEPSE • IPO • सेयर बजार अपडेट\n\nतपाईंको विचार कमेन्टमा लेख्नुहोस्!",
       "hashtags": [
         "#नेपाली",
@@ -1368,9 +1366,33 @@
         "youtube",
         "tiktok_draft"
       ],
-      "platformResults": [],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1509343450695257",
+          "remoteUrl": "https://www.facebook.com/reel/1509343450695257",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": true,
+          "status": "published",
+          "remoteId": "UTyDecFN1IA",
+          "remoteUrl": "https://youtube.com/shorts/UTyDecFN1IA",
+          "message": "Published to YouTube (https://youtube.com/shorts/UTyDecFN1IA)"
+        },
+        {
+          "platform": "tiktok_draft",
+          "ok": false,
+          "status": "skipped",
+          "message": "TIKTOK_REFRESH_TOKEN / TIKTOK_ACCESS_TOKEN not configured for this channel"
+        }
+      ],
       "telegramMessageId": 419,
-      "createdAt": "2026-12-31T17:59:31.657Z"
+      "createdAt": "2026-12-31T17:59:31.657Z",
+      "publishedAt": "2026-12-31T18:00:24.637Z"
     }
   ]
 }
