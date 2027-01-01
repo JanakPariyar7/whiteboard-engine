@@ -22,7 +22,8 @@
     "title:5b33a28c1d1ad4",
     "title:6e18fcaeba456c",
     "title:03837c01cb7ddc",
-    "title:f9fc34c7030f3d"
+    "title:f9fc34c7030f3d",
+    "title:0542d512a65887"
   ],
   "jobs": [
     {
@@ -1397,6 +1398,50 @@
       "telegramMessageId": 433,
       "createdAt": "2026-12-31T22:10:49.373Z",
       "publishedAt": "2026-12-31T22:10:41.298Z"
+    },
+    {
+      "jobId": "jycecwlvbi9",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-create-an-engaging-60-second-nepali-top-3--jycecwlvbi9",
+      "title": "नेपालका आजका मुख्य समाचार र राजनीतिक सरगर्मी #Shorts",
+      "topic": "HF Nepali News — National & Politics: Top 3 NATIONAL & POLITICS Highlights (2027-01-01)",
+      "sourceKind": "api",
+      "sourceRef": "https://www.news24nepal.com/detail/14362",
+      "dedupeKey": "title:0542d512a65887",
+      "status": "published",
+      "caption": "मासिक चालिस हजार तलब खाने शिक्षकको बैंकमा करोडौंको रहस्यमय कारोबार!\nयता राजनीतिक वृत्तमा विशेष अधिवेशन र नयाँ समीकरणले हलचल ल्याएको छ।\nतपाईलाई के लाग्छ, यो राजनीतिक सरगर्मीले देशलाई कितातिर लैजाला?",
+      "hashtags": [
+        "#NepalNews",
+        "#NepaliNews",
+        "#BreakingNewsNepal",
+        "#NepalPolitics",
+        "#NewsUpdate",
+        "#NepalNewsPulse",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1014556894726269",
+          "remoteUrl": "https://www.facebook.com/reel/1014556894726269",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Token has been expired or revoked."
+        }
+      ],
+      "telegramMessageId": 438,
+      "createdAt": "2027-01-01T02:56:52.518Z",
+      "publishedAt": "2027-01-01T02:56:45.112Z"
     }
   ]
 }
