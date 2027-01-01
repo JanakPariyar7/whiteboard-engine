@@ -23,7 +23,8 @@
     "title:6e18fcaeba456c",
     "title:03837c01cb7ddc",
     "title:f9fc34c7030f3d",
-    "title:0542d512a65887"
+    "title:0542d512a65887",
+    "title:8fc27878897d6b"
   ],
   "jobs": [
     {
@@ -1442,6 +1443,52 @@
       "telegramMessageId": 438,
       "createdAt": "2027-01-01T02:56:52.518Z",
       "publishedAt": "2027-01-01T02:56:45.112Z"
+    },
+    {
+      "jobId": "jycx0c1jgj4",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-create-a-crisp-60-second-nepali-business-t-jycx0c1jgj4",
+      "title": "नेपाल बिजनेस हाइलाइट्स: बजारका ३ ठूला ताजा अपडेट्स #Shorts",
+      "topic": "HF Nepali News — Business & Economy: Top 3 BUSINESS & TECHNOLOGY Highlights (2027-01-01)",
+      "sourceKind": "api",
+      "sourceRef": "https://www.news24nepal.com/detail/14320",
+      "dedupeKey": "title:8fc27878897d6b",
+      "status": "published",
+      "caption": "हिमालयन बुलियनको खण्डन, याडिया नेपालको डिलर्स मिट र एमएडब्लू वृद्धिको मेगा एक्सचेन्ज कार्निभल!\nनेपाली व्यापार र प्रविधिका यी ताजा खबरहरूले बजारलाई कस्तो दिशा दिइरहेका छन्?\nतपाईंलाई यीमध्ये कुन अपडेट सबैभन्दा रोचक लाग्यो? कमेन्ट गर्नुहोस्!",
+      "hashtags": [
+        "#NepalBusiness",
+        "#BusinessNews",
+        "#NepalNews",
+        "#YadeaNepal",
+        "#MAWVriddhi",
+        "#HimalayanBullion",
+        "#ElectricVehicles",
+        "#NepalNewsPulse",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1928259918532851",
+          "remoteUrl": "https://www.facebook.com/reel/1928259918532851",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Token has been expired or revoked."
+        }
+      ],
+      "telegramMessageId": 444,
+      "createdAt": "2027-01-01T11:42:43.164Z",
+      "publishedAt": "2027-01-01T11:42:35.470Z"
     }
   ]
 }

@@ -22,7 +22,8 @@
     "nepal-ipo:517:nearing",
     "nepal-ipo:518:nearing",
     "url:b5468cea57b041",
-    "url:45945d705c68e9"
+    "url:45945d705c68e9",
+    "url:564fff6d3866c7"
   ],
   "jobs": [
     {
@@ -1434,6 +1435,60 @@
       "telegramMessageId": 428,
       "createdAt": "2026-12-31T18:19:41.361Z",
       "publishedAt": "2026-12-31T18:20:39.133Z"
+    },
+    {
+      "jobId": "jycwuxolqd6",
+      "channelId": "nepal-ipo-news",
+      "slug": "nepal-ipo-news-context-continue-reading-jycwuxolqd6",
+      "title": "शुक्रबार घट्यो नेप्से परिसूचक! कतिमा रोकियो बजार? #Shorts",
+      "topic": "शुक्रबार ७.४९ अंकले घट्यो नेप्से परिसूचक, बजार २५३१.०५ बिन्दुमा",
+      "sourceKind": "rss",
+      "sourceRef": "https://arthasarokar.com/2027/01/on-friday-the-nepse-index-dropped-by-7-49-points-with-the-market-at-2531-05-points.html",
+      "dedupeKey": "url:564fff6d3866c7",
+      "status": "published",
+      "caption": "साताको अन्तिम दिन शुक्रबार नेप्से परिसूचक ७.४९ अंकले घटेर २५३१.०५ बिन्दुमा बन्द भएको छ। आज ३ अर्ब ८९ करोडभन्दा बढीको सेयर कारोबार भएको छ।\n\nतपाईंको पोर्टफोलियोमा आज कस्तो प्रभाव पर्यो?",
+      "hashtags": [
+        "#NEPSE",
+        "#ShareMarketNepal",
+        "#StockMarketNepal",
+        "#NepseUpdate",
+        "#IPOPulse",
+        "#NepaliShareMarket",
+        "#FinanceNepal",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube",
+        "tiktok_draft"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "2436299310439959",
+          "remoteUrl": "https://www.facebook.com/reel/2436299310439959",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": true,
+          "status": "published",
+          "remoteId": "VS3m-gXJdBA",
+          "remoteUrl": "https://youtube.com/shorts/VS3m-gXJdBA",
+          "message": "Published to YouTube (https://youtube.com/shorts/VS3m-gXJdBA)"
+        },
+        {
+          "platform": "tiktok_draft",
+          "ok": false,
+          "status": "failed",
+          "message": "TikTok token refresh failed: Refresh token is invalid or expired."
+        }
+      ],
+      "telegramMessageId": 442,
+      "createdAt": "2027-01-01T11:34:06.579Z",
+      "publishedAt": "2027-01-01T11:34:00.480Z"
     }
   ]
 }

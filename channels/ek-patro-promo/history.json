@@ -9,7 +9,8 @@
     "title:154a296eee8e50",
     "title:d3de5e90378ede",
     "title:e8c07eda128a4e",
-    "title:9fd0c54f203822"
+    "title:9fd0c54f203822",
+    "title:4f41aa346837d0"
   ],
   "jobs": [
     {
@@ -412,6 +413,52 @@
       "telegramMessageId": 431,
       "createdAt": "2026-12-31T22:03:00.333Z",
       "publishedAt": "2026-12-31T22:01:20.079Z"
+    },
+    {
+      "jobId": "jycwpq3zofv",
+      "channelId": "ek-patro-promo",
+      "slug": "ek-patro-promo-social-proof-creative-direction-an-office--jycwpq3zofv",
+      "title": "अफिसको काम अब सजिलो - EK Patro | #Shorts",
+      "topic": "[social-proof] मेरो अफिसको काम अब अझै सजिलो",
+      "sourceKind": "queue",
+      "sourceRef": "queue.csv",
+      "dedupeKey": "title:4f41aa346837d0",
+      "status": "published",
+      "caption": "अफिसका छुटेका नोटिस र अपडेटले तनाव दिइरहेको छ?\nसबै कर्पोरेट नोटिस र क्यालेन्डरहरू अब एउटै डिजिटल हबमा पाउनुहोस्।\nतपाईंको अफिसको कामलाई आजै सजिलो र व्यवस्थित बनाउनुहोस्!\nतपाईं कुन एपबाट अफिसका अपडेटहरू हेर्नुहुन्छ?",
+      "hashtags": [
+        "#EKPatro",
+        "#NepaliCalendar",
+        "#OfficeWork",
+        "#DigitalHub",
+        "#Productivity",
+        "#NepaliApp",
+        "#OfficeManagement",
+        "#SmartOffice",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1186415280702391",
+          "remoteUrl": "https://www.facebook.com/reel/1186415280702391",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "skipped",
+          "message": "YouTube OAuth credentials not configured for this channel"
+        }
+      ],
+      "telegramMessageId": 440,
+      "createdAt": "2027-01-01T11:29:54.689Z",
+      "publishedAt": "2027-01-01T11:29:46.747Z"
     }
   ]
 }
