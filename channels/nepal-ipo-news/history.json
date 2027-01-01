@@ -23,7 +23,8 @@
     "nepal-ipo:518:nearing",
     "url:b5468cea57b041",
     "url:45945d705c68e9",
-    "url:564fff6d3866c7"
+    "url:564fff6d3866c7",
+    "nepal-ipo:515:open"
   ],
   "jobs": [
     {
@@ -1489,6 +1490,61 @@
       "telegramMessageId": 442,
       "createdAt": "2027-01-01T11:34:06.579Z",
       "publishedAt": "2027-01-01T11:34:00.480Z"
+    },
+    {
+      "jobId": "jydf56i3ppf",
+      "channelId": "nepal-ipo-news",
+      "slug": "nepal-ipo-news-create-an-accurate-crisp-60-second-nepali--jydf56i3ppf",
+      "title": "कान्तिपुर फर्मास्युटिकल्स ल्याबको आईपीओ खुला! #Shorts",
+      "topic": "Kantipur Pharmaceuticals Lab Limited (KPL) IPO — Open",
+      "sourceKind": "api",
+      "sourceRef": "https://www.nepalipaisa.com/ipo",
+      "dedupeKey": "nepal-ipo:515:open",
+      "status": "published",
+      "caption": "कान्तिपुर फर्मास्युटिकल्स ल्याब लिमिटेडको आईपीओ खुला भएको छ, जसमा १० कित्तादेखि आवेदन दिन सकिन्छ। पौष २२ गतेसम्म आवेदन दिन पाइने यस आईपीओको सम्पूर्ण विवरण भिडियोमा हेर्नुहोस्।\nतपाईं यो आईपीओमा आवेदन दिँदै हुनुहुन्छ?",
+      "hashtags": [
+        "#KantipurPharmaceuticals",
+        "#IPOUpdate",
+        "#NepalShareMarket",
+        "#NEPSE",
+        "#MuktinathCapital",
+        "#ShareBazarNepal",
+        "#IPONepal",
+        "#InvestingNepal",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube",
+        "tiktok_draft"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1712095650457652",
+          "remoteUrl": "https://www.facebook.com/reel/1712095650457652",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": true,
+          "status": "published",
+          "remoteId": "ObAfdhzkQNw",
+          "remoteUrl": "https://youtube.com/shorts/ObAfdhzkQNw",
+          "message": "Published to YouTube (https://youtube.com/shorts/ObAfdhzkQNw)"
+        },
+        {
+          "platform": "tiktok_draft",
+          "ok": false,
+          "status": "failed",
+          "message": "TikTok token refresh failed: Refresh token is invalid or expired."
+        }
+      ],
+      "telegramMessageId": 446,
+      "createdAt": "2027-01-01T20:08:46.190Z",
+      "publishedAt": "2027-01-01T20:08:38.547Z"
     }
   ]
 }

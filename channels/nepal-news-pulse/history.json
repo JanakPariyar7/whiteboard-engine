@@ -24,7 +24,8 @@
     "title:03837c01cb7ddc",
     "title:f9fc34c7030f3d",
     "title:0542d512a65887",
-    "title:8fc27878897d6b"
+    "title:8fc27878897d6b",
+    "title:8dd53aa777a03d"
   ],
   "jobs": [
     {
@@ -1489,6 +1490,52 @@
       "telegramMessageId": 444,
       "createdAt": "2027-01-01T11:42:43.164Z",
       "publishedAt": "2027-01-01T11:42:35.470Z"
+    },
+    {
+      "jobId": "jydfe6wilku",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-create-an-energetic-60-second-nepali-sport-jydfe6wilku",
+      "title": "रुपन्देहीमा क्रिकेट महाकुम्भ र फुटबलमा डेढ अर्बको प्रायोजन #Shorts",
+      "topic": "HF Nepali News — Sports Highlights: Top 3 SPORTS Highlights (2027-01-01)",
+      "sourceKind": "api",
+      "sourceRef": "https://www.news24nepal.com/detail/14352",
+      "dedupeKey": "title:8dd53aa777a03d",
+      "status": "published",
+      "caption": "रुपन्देहीमा सुरु हुँदैछ तेस्रो जय ट्रफी क्रिकेट महाकुम्भ!\nउता डेढ अर्बको विशाल प्रायोजनले नेपाली फुटबलमा नयाँ तरंग ल्याएको छ।\nके यो लगानीले नेपाली खेलकुदको मुहार फेर्न सक्ला?\nआफ्नो विचार तल कमेन्ट गर्नुहोस्।",
+      "hashtags": [
+        "#NepaliCricket",
+        "#NepalFootball",
+        "#JayTrophy",
+        "#NFL",
+        "#NepalNewsPulse",
+        "#SportsNews",
+        "#NepaliSports",
+        "#RupandehiCricket",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "3764427150398974",
+          "remoteUrl": "https://www.facebook.com/reel/3764427150398974",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Token has been expired or revoked."
+        }
+      ],
+      "telegramMessageId": 448,
+      "createdAt": "2027-01-01T20:15:27.041Z",
+      "publishedAt": "2027-01-01T20:15:18.978Z"
     }
   ]
 }
