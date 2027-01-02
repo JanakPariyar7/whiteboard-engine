@@ -10,7 +10,8 @@
     "title:d3de5e90378ede",
     "title:e8c07eda128a4e",
     "title:9fd0c54f203822",
-    "title:4f41aa346837d0"
+    "title:4f41aa346837d0",
+    "title:57af7e5441aff7"
   ],
   "jobs": [
     {
@@ -459,6 +460,52 @@
       "telegramMessageId": 440,
       "createdAt": "2027-01-01T11:29:54.689Z",
       "publishedAt": "2027-01-01T11:29:46.747Z"
+    },
+    {
+      "jobId": "jyewfga45pl",
+      "channelId": "ek-patro-promo",
+      "slug": "ek-patro-promo-niche-value-creative-direction-show-someon-jyewfga45pl",
+      "title": "बैंकको किस्ता तिर्ने सहि मिति अब कहिल्यै छुट्दैन | EK Patro #Shorts",
+      "topic": "[niche-value] बैंकको किस्ता तिर्ने मिति अब भुल्नुहुन्न",
+      "sourceKind": "queue",
+      "sourceRef": "queue.csv",
+      "dedupeKey": "title:57af7e5441aff7",
+      "status": "published",
+      "caption": "बैंकको किस्ता तिर्ने मिति बिर्सिने समस्याबाट अब छुटकारा पाउनुहोस्। EK Patro प्रयोग गरेर समयमै सही मिति थाहा पाउनुहोस् र जरिवाना तिर्नबाट बच्नुहोस्।\n\nतपाईं कुन बैंकको किस्ता तिर्दै हुनुहुन्छ?",
+      "hashtags": [
+        "#EKPatro",
+        "#NepaliCalendar",
+        "#BankEMI",
+        "#SmartApp",
+        "#NepaliPatro",
+        "#FinanceTips",
+        "#FreeApp",
+        "#Nepal",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1502823765390000",
+          "remoteUrl": "https://www.facebook.com/reel/1502823765390000",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "skipped",
+          "message": "YouTube OAuth credentials not configured for this channel"
+        }
+      ],
+      "telegramMessageId": 458,
+      "createdAt": "2027-01-02T20:55:56.812Z",
+      "publishedAt": "2027-01-02T20:55:50.120Z"
     }
   ]
 }

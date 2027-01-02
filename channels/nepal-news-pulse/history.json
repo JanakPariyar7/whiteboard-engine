@@ -27,7 +27,8 @@
     "title:8fc27878897d6b",
     "title:8dd53aa777a03d",
     "title:e02ccdcabe2f47",
-    "title:05fb0f45112baf"
+    "title:05fb0f45112baf",
+    "title:23069e9d1cacb0"
   ],
   "jobs": [
     {
@@ -1629,6 +1630,51 @@
       "telegramMessageId": 456,
       "createdAt": "2027-01-02T15:37:37.517Z",
       "publishedAt": "2027-01-02T15:37:31.848Z"
+    },
+    {
+      "jobId": "jyewjkcaz0e",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-create-an-energetic-60-second-nepali-sport-jyewjkcaz0e",
+      "title": "नेपाली खेलकुद ताजा अपडेट: एनएफएल अक्सन र क्रिकेट महाकुम्भ #Shorts",
+      "topic": "HF Nepali News — Sports Highlights: Top 3 SPORTS Highlights (2027-01-02)",
+      "sourceKind": "api",
+      "sourceRef": "https://www.news24nepal.com/detail/14373",
+      "dedupeKey": "title:23069e9d1cacb0",
+      "status": "published",
+      "caption": "नेपाल फुटबल लिगको अक्सन र रुपन्देही क्रिकेट महाकुम्भका मुख्य खेल समाचारहरू ६० सेकेन्डमा!\nतपाईंलाई यीमध्ये कुन खेलकुद अपडेट सबैभन्दा रोचक लाग्यो?\nकमेन्टमा लेख्नुहोला।",
+      "hashtags": [
+        "#NepaliSports",
+        "#NepalFootballLeague",
+        "#CricketNepal",
+        "#SportsUpdate",
+        "#NepalNewsPulse",
+        "#RupandehiCricket",
+        "#FootballAuction",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1535960538492795",
+          "remoteUrl": "https://www.facebook.com/reel/1535960538492795",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Token has been expired or revoked."
+        }
+      ],
+      "telegramMessageId": 461,
+      "createdAt": "2027-01-02T21:05:14.374Z",
+      "publishedAt": "2027-01-02T21:05:06.094Z"
     }
   ]
 }
