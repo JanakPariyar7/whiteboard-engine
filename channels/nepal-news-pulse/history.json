@@ -26,7 +26,8 @@
     "title:0542d512a65887",
     "title:8fc27878897d6b",
     "title:8dd53aa777a03d",
-    "title:e02ccdcabe2f47"
+    "title:e02ccdcabe2f47",
+    "title:05fb0f45112baf"
   ],
   "jobs": [
     {
@@ -1582,6 +1583,52 @@
       "telegramMessageId": 451,
       "createdAt": "2027-01-02T08:08:03.629Z",
       "publishedAt": "2027-01-02T08:07:53.800Z"
+    },
+    {
+      "jobId": "jyekyt2iva6",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-create-a-crisp-60-second-nepali-business-t-jyekyt2iva6",
+      "title": "नेपालका तीन प्रमुख व्यापारिक अपडेटहरू! #Shorts",
+      "topic": "HF Nepali News — Business & Economy: Top 3 BUSINESS & TECHNOLOGY Highlights (2027-01-02)",
+      "sourceKind": "api",
+      "sourceRef": "https://www.news24nepal.com/detail/14320",
+      "dedupeKey": "title:05fb0f45112baf",
+      "status": "published",
+      "caption": "हिमालयन बुलियनको स्पष्टीकरण, याडियाको डिलर्स मिट र एमएडब्लू वृद्धिको मेगा कार्निभलका मुख्य खबरहरू।\nतपाईलाई यी तीन अपडेटमध्ये कुन चाहिँ सबैभन्दा रोचक लाग्यो?\nतल कमेन्टमा लेख्नुहोस्!",
+      "hashtags": [
+        "#NepalBusiness",
+        "#HimalayanBullion",
+        "#YadeaNepal",
+        "#MAWVriddhi",
+        "#ElectricVehicles",
+        "#BusinessNewsNepal",
+        "#ShortsNepal",
+        "#NepalNewsPulse",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "1184174804256742",
+          "remoteUrl": "https://www.facebook.com/reel/1184174804256742",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Token has been expired or revoked."
+        }
+      ],
+      "telegramMessageId": 456,
+      "createdAt": "2027-01-02T15:37:37.517Z",
+      "publishedAt": "2027-01-02T15:37:31.848Z"
     }
   ]
 }
