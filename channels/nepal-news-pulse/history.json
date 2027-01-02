@@ -25,7 +25,8 @@
     "title:f9fc34c7030f3d",
     "title:0542d512a65887",
     "title:8fc27878897d6b",
-    "title:8dd53aa777a03d"
+    "title:8dd53aa777a03d",
+    "title:e02ccdcabe2f47"
   ],
   "jobs": [
     {
@@ -1536,6 +1537,51 @@
       "telegramMessageId": 448,
       "createdAt": "2027-01-01T20:15:27.041Z",
       "publishedAt": "2027-01-01T20:15:18.978Z"
+    },
+    {
+      "jobId": "jye4ox6lddh",
+      "channelId": "nepal-news-pulse",
+      "slug": "nepal-news-pulse-create-an-engaging-60-second-nepali-top-3--jye4ox6lddh",
+      "title": "नेपाल राष्ट्रिय समाचार हाइलाइट्स: ३ ठूला राजनीतिक खबरहरू #Shorts",
+      "topic": "HF Nepali News — National & Politics: Top 3 NATIONAL & POLITICS Highlights (2027-01-02)",
+      "sourceKind": "api",
+      "sourceRef": "https://www.news24nepal.com/detail/14381",
+      "dedupeKey": "title:e02ccdcabe2f47",
+      "status": "published",
+      "caption": "पछिल्लो दुई साताका तीन प्रमुख राजनीतिक तथा प्रशासनिक घटनाहरूको ताजा अपडेट।\nजान्नुहोस् बालेन सरकारको काम, रवि-बालेन सम्बन्ध र विचौलियाको कारबाहीबारे।\nतपाईँको विचारमा सरकारको यो कदम कस्तो छ?",
+      "hashtags": [
+        "#NepalNews",
+        "#NepaliNews",
+        "#BalenShah",
+        "#RaviLamichhane",
+        "#CurrentAffairs",
+        "#NepalPolitics",
+        "#NewsUpdate",
+        "#Shorts"
+      ],
+      "platforms": [
+        "facebook",
+        "youtube"
+      ],
+      "platformResults": [
+        {
+          "platform": "facebook",
+          "ok": true,
+          "status": "published",
+          "remoteId": "2431999467534314",
+          "remoteUrl": "https://www.facebook.com/reel/2431999467534314",
+          "message": "Published to Facebook Page"
+        },
+        {
+          "platform": "youtube",
+          "ok": false,
+          "status": "failed",
+          "message": "YouTube token refresh failed: Token has been expired or revoked."
+        }
+      ],
+      "telegramMessageId": 451,
+      "createdAt": "2027-01-02T08:08:03.629Z",
+      "publishedAt": "2027-01-02T08:07:53.800Z"
     }
   ]
 }
